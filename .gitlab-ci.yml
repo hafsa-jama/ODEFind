@@ -1,0 +1,20 @@
+stages:
+  - test
+
+backend-tests:
+  stage: test
+  image: gradle:8.0-jdk17
+  script:
+    - echo "Running backend placeholder tests..."
+    - gradle --version
+  only:
+    - main
+
+frontend-tests:
+  stage: test
+  image: node:18
+  script:
+    - echo "Running frontend placeholder tests..."
+    - npm --version
+  only:
+    - main
