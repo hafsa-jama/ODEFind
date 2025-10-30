@@ -8,7 +8,7 @@ backend-tests:
     - echo "Running backend placeholder tests..."
     - gradle --version
   only:
-    - main
+    - merge_requests
 
 frontend-tests:
   stage: test
@@ -17,4 +17,4 @@ frontend-tests:
     - echo "Running frontend placeholder tests..."
     - npm --version
   only:
-    - main
+    - merge_requests
