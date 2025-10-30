@@ -1,0 +1,4 @@
+### Backend bin files ###
+backend/bin/
+backend/build/
+backend/.gradle/
