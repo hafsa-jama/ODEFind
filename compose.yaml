@@ -52,8 +52,8 @@ services:  # Defines the services that make up the application
 
   ingestor: # The Python ingestor service
     build: ./ingestor
-    image: yatdl-ingestor
-    container_name: yatdl-ingestor
+    image: data-ingestor
+    container_name: data-ingestor
 
 volumes:
   mariadb_data:  # Defines a named volume 'mariadb_data' for the MySQL service to use for data persistence
