@@ -6,7 +6,7 @@ services:
     ports:
       - "3000:3000"  # Exposes port 3000 on the host and maps it to port 3000 in the container
     volumes:
-      - ./frontend:/app            # mount your source code
-      - /app/node_modules          # prevent overwriting installed deps
-    environment: # Environment variable for the React service
+      - ./frontend:/app  # mount source code
+      - /app/node_modules  # prevent overwriting installed deps
+    environment:
       - CHOKIDAR_USEPOLLING=true  # Allow hot reloads
