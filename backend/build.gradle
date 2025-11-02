@@ -16,10 +16,10 @@ checkstyle {
 }
 
 group = 'com.example.cis4900.spring'
-version = '1.0'
-// archivesBaseName="notes-app"
+version = '0.0.1-SNAPSHOT'
+// archivesBaseName="app"
 base {
-     archivesName = "notes-app"
+     archivesName = "app"
 }
 
 tasks.withType(Checkstyle).configureEach {
