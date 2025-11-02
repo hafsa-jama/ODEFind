@@ -1,20 +1,59 @@
 stages:
+  - lint
   - test
 
-backend-tests:
+#Frontend linter
+frontend-lint:
+  stage: lint
+  image: node:18
+  before_script:
+    - cd frontend
+    - npm install
+  script:
+    - npm run lint -- --max-warnings=0 
+  only:
+    - merge_requests
+    - branches
+
+#Backend Linter
+backend-lint:
+  stage: lint
+  image: gradle:8.0-jdk17  #Java 17 Gradle
+  before_script:
+    - cd backend
+  script:
+    - ./gradlew check
+  only:
+    - merge_requests
+    - branches
+
+# ---------- TESTS ----------
+backend-test:
   stage: test
   image: gradle:8.0-jdk17
+  before_script:
+    - cd backend
   script:
-    - echo "Running backend placeholder tests..."
-    - gradle --version
-  only:
-    - merge_requests
+    - chmod +x ./gradlew
+    - ./gradlew clean test jacocoTestReport
+    - echo "=== Backend Coverage Summary ==="
+    - grep -A 3 "TOTAL" build/reports/jacoco/test/html/index.html || echo "Coverage report generated"
+  artifacts:
+    when: always
+    paths:
+      - backend/build/reports/jacoco/test/html/
+    expire_in: 1 week
 
-frontend-tests:
+frontend-test:
   stage: test
   image: node:18
+  before_script:
+    - cd frontend
+    - npm ci
   script:
-    - echo "Running frontend placeholder tests..."
-    - npm --version
-  only:
-    - merge_requests
+    - npm test -- --watchAll=false --coverage
+  artifacts:
+    when: always
+    paths:
+      - frontend/coverage/
+    expire_in: 1 week

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+  "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+  "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+
+  <!-- Tests will often use mutable locals and other imports -->
+  <suppress files="src/test/java/.*" checks="FinalLocalVariable"/>
+  <suppress files="src/test/java/.*" checks="AvoidStarImport"/>
+  <suppress files="src/test/java/.*" checks="ImportOrder"/>
+
+  <!-- Mute formatting if any code is generated -->
+  <suppress files="src/generated/.*" checks=".*"/>
+
+</suppressions>

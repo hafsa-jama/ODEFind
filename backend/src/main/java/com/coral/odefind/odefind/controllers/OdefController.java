@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class OdefController {
     
     @GetMapping("/")
-    public String test() {  // test method to show Controller is working - remove when adding Controller functionality
+    // test method to show Controller 
+    //is working - remove when adding Controller functionality
+    public String test() {  
         return "Hello World";
     }
 
