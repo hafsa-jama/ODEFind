@@ -15,7 +15,7 @@ checkstyle {
     ]
 }
 
-group = 'com.example.cis4900.spring'
+group = 'com.coral.odefind'
 version = '0.0.1-SNAPSHOT'
 // archivesBaseName="app"
 base {
