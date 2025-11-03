@@ -14,7 +14,7 @@ services:  # Defines the services that make up the application
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
-      - URL=coral.socs.uoguelph.ca
+      - URL=silver.socs.uoguelph.ca
       - VALIDATION=http
       - STAGING=true #optional
     volumes:
