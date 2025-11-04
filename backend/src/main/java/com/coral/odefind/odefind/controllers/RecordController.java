@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
-public class OdefController {
+public class RecordController {
     
     @GetMapping("/")
     // test method to show Controller 
