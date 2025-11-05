@@ -6,14 +6,16 @@ export type Record = {
     address: string;
     locality: string;
     category: string; // Type TBD in backend. Assume string.
-    french: boolean
-	coords: number[]  // TODO: Clarify which type this will be. GeoJSON?
+    french: boolean;
+	xcoord: number;
+    ycoord: number;
 };
 
 export type PartialRecord = {
     id: string;
     category: string;
-    coords: number[]
+    xcoord: number;
+    ycoord: number;
 };
 
 export type RecordList = PartialRecord[];

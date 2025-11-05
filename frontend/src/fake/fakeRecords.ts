@@ -13,7 +13,8 @@ export const fakeRecords: Record[] = [
         locality: "Arnold's Cove",
         category: "elementary",
         french: false,
-        coords: [-53.9840877, 47.7650123]
+        xcoord: -53.9840877,
+        ycoord: -53.9840877,
     },
     {
         id: "2",
@@ -24,7 +25,8 @@ export const fakeRecords: Record[] = [
         locality: "Bloomfield RR 2",
         category: "elementary",
         french: true,
-        coords: [-64.19676208496094, 46.76805877685547]
+        xcoord: -64.19676208496094,
+        ycoord: 46.76805877685547,
     },
     {
         id: "3",
@@ -35,10 +37,11 @@ export const fakeRecords: Record[] = [
         locality: "Hampton",
         category: "elementary",
         french: true,
-        coords: [-65.8277230672798, 45.534005728807074]
+        xcoord: -65.8277230672798,
+        ycoord: 45.534005728807074
     }
 ];
 
 export const getFakeMapList = (): RecordList => fakeRecords.map(
-    (r): PartialRecord => ({id: r.id, category: r.category, coords: r.coords})
+    (r): PartialRecord => ({id: r.id, category: r.category, xcoord: r.xcoord, ycoord: r.ycoord})
 );
