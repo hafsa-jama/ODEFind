@@ -2,7 +2,7 @@ package com.coral.odefind.odefind.controllers;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import com.coral.odefind.odefind.records.models.Record;
+import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.RecordService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,8 +22,8 @@ public class RecordController {
     }
     
     @GetMapping("/all")
-    private @ResponseBody Iterable<Record> allRecords() {
-        return recordService.allRecords();
+    private @ResponseBody Iterable<RecordSummary> getAllRecords() {
+        return recordService.getAllRecords();
     }
 
 }

@@ -2,7 +2,7 @@ package com.coral.odefind.odefind.records;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.coral.odefind.odefind.records.models.Record;
+import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.dao.RecordDao;
 
 public class RecordServiceImpl implements RecordService {
@@ -14,8 +14,8 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public Iterable<Record> allRecords() {
-        return recordDao.findAll();
+    public Iterable<RecordSummary> getAllRecords() {
+        return recordDao.getAllRecords();
     }
 
 }
