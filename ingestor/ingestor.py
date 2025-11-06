@@ -52,7 +52,7 @@ def get_isced_category(row):
 
     # go through each ISCED column and its level number
     for col, level in levels.items():
-        if row.get(col) == '1': # check if the value is 1 (it means school offers that level)
+        if row.get(col) == 1: # check if the value is 1 (it means school offers that level)
             offered_levels.append(level)
 
     if not offered_levels:
