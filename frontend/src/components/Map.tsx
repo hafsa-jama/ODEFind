@@ -28,12 +28,11 @@ const Map = () => {
         const nav = new maplibregl.NavigationControl();
         map.addControl(nav, "bottom-right");
 
-        // Display records.
+        // Display records as markers on the map.
         // TODO: Replace fake records with real database results on backend completion
         // TODO: Color-code the values based on category
         const records = getFakeMapList();
         records.forEach((record) => {
-            //marker to display based off coordinates
             new maplibregl.Marker({color: "#cc3f35"})
                 .setLngLat([record.xcoord, record.ycoord])
                 .addTo(map);
@@ -42,17 +41,15 @@ const Map = () => {
         return () => map.remove();
     }, []);
 
-    return  <div>
-        <div
-            ref={mapContainer}
-            id="map"
-            style={{
-                height: "100vh",
-                width: "100vw",
-                overflow: "hidden",
-            }}
-        />
-    </div>;
+    return  <div
+        ref={mapContainer}
+        id="map"
+        style={{
+            height: "100vh",
+            width: "100vw",
+            overflow: "hidden",
+        }}
+    />;
 };
 
 export default Map;
