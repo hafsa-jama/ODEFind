@@ -12,10 +12,6 @@ backend/.gradle/
 # testing
 /coverage
 
-# data upload
-ingestor/data/
-*.csv
-
 # production
 /build
 
