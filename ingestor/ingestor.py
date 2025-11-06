@@ -9,6 +9,7 @@ df = pd.read_csv("./data/odef_v3.csv")
 # Convert ISCED columns to numeric (0 or 1)
 isced_cols = ["ISCED010", "ISCED020", "ISCED1", "ISCED2", "ISCED3", "ISCED4Plus"]
 
+# converts the column df[col] into numeric values so we can use later
 for col in isced_cols:
     df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0).astype(int)
 
@@ -46,7 +47,13 @@ def get_isced_category(row):
         "ISCED3": 3,
         "ISCED4Plus": 4
     }
-    offered_levels = [level for col, level in levels.items() if row.get(col) == 1]
+
+    offered_levels = [] # empty list
+
+    # go through each ISCED column and its level number
+    for col, level in levels.items():
+        if row.get(col) == '1': # check if the value is 1 (it means school offers that level)
+            offered_levels.append(level)
 
     if not offered_levels:
         return None
