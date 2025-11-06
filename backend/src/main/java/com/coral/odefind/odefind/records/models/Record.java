@@ -13,11 +13,11 @@ public class Record {
     private Double xCoord;
     private Double yCoord;
 
-    public Record(){
+    public Record() {
 
     }
 
-    public Record(Integer id,String category,Double xCoord,Double yCoord){
+    public Record(Integer id,String category,Double xCoord,Double yCoord) {
         this.id = id;
         this.category = category;
         this.xCoord = xCoord;
