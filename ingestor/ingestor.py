@@ -6,6 +6,12 @@ from sqlalchemy import create_engine
 # load the CSV file into a pandas DataFrame
 df = pd.read_csv("./data/odef_v3.csv")
 
+# Convert ISCED columns to numeric (0 or 1)
+isced_cols = ["ISCED010", "ISCED020", "ISCED1", "ISCED2", "ISCED3", "ISCED4Plus"]
+
+for col in isced_cols:
+    df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0).astype(int)
+
 # extract coordinates if geometry field looks like points in csv file
 # example - "POINT(-34.123 56.456)"
 def extract_coordinates(point):
@@ -40,23 +46,13 @@ def get_isced_category(row):
         "ISCED3": 3,
         "ISCED4Plus": 4
     }
+    offered_levels = [level for col, level in levels.items() if row.get(col) == 1]
 
-    offered_levels = []
-
-    # iterates through each levels and checks if that school’s value for that column is 1
-    # if yes, adds corresponding number to list 
-    for col, level in levels.items():
-        if row.get(col) == 1:
-            offered_levels.append(level)
-
-    # no levels are offered
     if not offered_levels:
         return None
-    
-    # highest ISCED level is offered 
-    highest_level = max(offered_levels)
 
     # convert level number into a readable name 
+    highest_level = max(offered_levels)
     return isced_map[highest_level]
 
 # apply to data frame 
