@@ -1,0 +1,28 @@
+.info-popup {
+    height: 200px;
+    width: 150px;
+    align-content: center;
+    position: absolute;
+    padding: 50px;
+
+    border-radius: 30px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(99, 99, 99);
+
+    /*TODO: adjust colours to match map*/
+    background-color: rgb(179, 179, 179);
+
+    h2 {
+        text-align: center;
+    }
+}
+
+.popup-manager {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}

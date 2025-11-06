@@ -1,5 +1,6 @@
 import React from "react";
 import "./App.css";
+import {PopupManager} from "./components/InfoPopup";
 
 function App() {
     return (
@@ -34,6 +35,7 @@ function App() {
                     evidence-based planning decisions.
                 </p>
             </header>
+            <PopupManager/>
         </div>
     );
 }
