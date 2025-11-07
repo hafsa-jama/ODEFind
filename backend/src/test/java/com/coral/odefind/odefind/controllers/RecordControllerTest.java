@@ -29,20 +29,27 @@ class RecordControllerTest {
     //Returns record by Id
     void returnRecordId() throws Exception {
         //Set up a mock response
-        Record mockRecord = new Record(1,"University",24.67,87.05);
-        when(recordService.getRecordId(1)).thenReturn(mockRecord);
+        Record mockRecord = new Record("1","ON","Ontario Board","Maple School","245 York St",
+                        "Toronto",false,"School",24.67,87.05);
+        when(recordService.getRecordId("1")).thenReturn(mockRecord);
 
         //API call
         mockMvc.perform(get("/records/get/1")
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(1))
-                .andExpect(jsonPath("$.category").value("University"))
+                .andExpect(jsonPath("$.id").value("1"))
+                .andExpect(jsonPath("$.province").value("ON"))
+                .andExpect(jsonPath("$.authName").value("Ontario Board"))
+                .andExpect(jsonPath("$.name").value("Maple School"))
+                .andExpect(jsonPath("$.address").value("245 York St"))
+                .andExpect(jsonPath("$.locality").value("Toronto"))
+                .andExpect(jsonPath("$.french").value(false))
+                .andExpect(jsonPath("$.category").value("School"))
                 .andExpect(jsonPath("$.xcoord").value(24.67))
                 .andExpect(jsonPath("$.ycoord").value(87.05));
                 
 
-        verify(recordService).getRecordId(1);
+        verify(recordService).getRecordId("1");
     }
 
     

@@ -6,6 +6,6 @@ import com.coral.odefind.odefind.records.models.Record;
 public interface RecordService {
     
     public Iterable<RecordSummary> getAllRecords();
-    public Record getRecordId(Integer id);   
+    public Record getRecordId(String id);   
 
 }

@@ -2,12 +2,14 @@ package com.coral.odefind.odefind.records;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.dao.RecordDao;
 import com.coral.odefind.odefind.records.models.Record;
 
 
+@Service
 public class RecordServiceImpl implements RecordService {
 
     @Autowired
@@ -22,7 +24,7 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public Record getRecordId(Integer id) {
+    public Record getRecordId(String id) {
         return recordDao.findById(id).get();
     }
 

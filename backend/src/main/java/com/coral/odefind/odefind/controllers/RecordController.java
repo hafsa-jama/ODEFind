@@ -29,7 +29,7 @@ public class RecordController {
     }
 
     @GetMapping("/get/{id}")
-    private @ResponseBody  Record getRecordById(@PathVariable Integer id) {
+    private @ResponseBody  Record getRecordById(@PathVariable String id) {
         return recordService.getRecordId(id);
     }
 
