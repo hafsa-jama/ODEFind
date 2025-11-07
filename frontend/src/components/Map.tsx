@@ -2,67 +2,54 @@ import { useEffect, useRef } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
+import {getFakeMapList} from "../fake/fakeRecords";
+
 
 const Map = () => {
     const mapContainer = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
-
         if (!mapContainer.current) {
             return;
         }
         
-        // create the map (this is your snippet, React-style)
+        // Create map centered and bound to canada.
         const map = new maplibregl.Map({
-            container: mapContainer.current, // container id
-            style: "https://demotiles.maplibre.org/style.json", //style URL
-            center: [-96.81, 62.24], //lng and lat of canada center
-            zoom: 3.5, //starting zoom 
+            container: mapContainer.current,
+            style: "https://demotiles.maplibre.org/style.json",
+            center: [-96, 58],
+            zoom: 3.3,
+            maxBounds: [
+                [-147.1615842711,40],[-48.0300139772,78.2057974508]
+            ]
         });
 
-        //adding in controls to control zoom + rotation
+        // Add controls
         const nav = new maplibregl.NavigationControl();
         map.addControl(nav, "bottom-right");
 
-        //adding in records
-        import("../fake/fakeRecords").then(({fakeRecords: records}) => {
-            records.forEach((record) => {
-                if (typeof record.xcoord !== "number" ||
-                    typeof record.ycoord !== "number" ||
-                    record.ycoord < 0 //below canada is cut off
-                ){
-                    return;
-                }
-
-                //marker to display based off coordinates
-                new maplibregl.Marker({color: "#cc3f35"})
-                    .setLngLat([record.xcoord, record.ycoord])
-                    .addTo(map);
-
-            });
+        // Display records as markers on the map.
+        // TODO: Replace fake records with real database results on backend completion
+        // TODO: Color-code the values based on category
+        const records = getFakeMapList();
+        records.forEach((record) => {
+            new maplibregl.Marker({color: "#cc3f35"})
+                .setLngLat([record.xcoord, record.ycoord])
+                .addTo(map);
         });
 
-        //cleaning to prevent map stack 
         return () => map.remove();
     }, []);
 
-    return (
-        
-        
-        <div>
-            <div
-                ref={mapContainer}
-                id="map"
-                style={{ 
-                    height: "100vh", 
-                    width: "100%", 
-                    overflow: "hidden",
-                }}
-            />
-
-        </div>
-
-    );
+    return  <div
+        ref={mapContainer}
+        id="map"
+        style={{
+            height: "100vh",
+            width: "100vw",
+            overflow: "hidden",
+        }}
+    />;
 };
 
 export default Map;
