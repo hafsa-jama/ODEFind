@@ -1,6 +1,7 @@
 package com.coral.odefind.odefind.records.models;
 
 import jakarta.persistence.Id;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
@@ -10,18 +11,21 @@ public class Record {
     @Id
     private String id;
     private String province;
+    
+    @Column(name = "auth_name")
     private String authName;
+    
     private String name;
     private String address;
     private String locality;
     private Boolean french;
     private String category;
+    
+    @Column(name = "xCoord")
     private Double xCoord;
+    
+    @Column(name = "yCoord")
     private Double yCoord;
-
-    public Record() {
-
-    }
 
     public Record(String id, String province, String authName, 
                         String name, String address,String locality,
