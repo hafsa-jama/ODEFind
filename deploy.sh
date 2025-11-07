@@ -9,7 +9,7 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 
 if [ "$BRANCH" != "deploy" ]; then
   echo "Wrong branch detected:" $BRANCH " | Please merge your changes to the deploy branch."
-#  exit 1;
+  exit 1;
 fi
 
 read -p "Run compose down? (Are there changes to the database) y\Y: " DODOWN
