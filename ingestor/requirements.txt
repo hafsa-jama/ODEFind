@@ -1,2 +1,5 @@
 packaging==24.2
 requests
+pandas
+sqlalchemy
+pymysql
