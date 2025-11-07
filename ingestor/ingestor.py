@@ -1,1 +1,98 @@
-print("Hello World")  # Temporary proof of successful run
+import sqlite3
+import pandas as pd
+import re
+from sqlalchemy import create_engine
+
+# load the CSV file into a pandas DataFrame
+df = pd.read_csv("./data/odef_v3.csv")
+
+# Convert ISCED columns to numeric (0 or 1)
+isced_cols = ["ISCED010", "ISCED020", "ISCED1", "ISCED2", "ISCED3", "ISCED4Plus"]
+
+# converts the column df[col] into numeric values so we can use later
+for col in isced_cols:
+    df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0).astype(int)
+
+# extract coordinates if geometry field looks like points in csv file
+# example - "POINT(-34.123 56.456)"
+def extract_coordinates(point):
+    if not isinstance(point, str):
+        return None, None
+
+    # use regex to match both "POINT(" and "POINT ("
+    match = re.search(r"POINT\s*\(\s*(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*\)", point)
+    if match:
+        x, y = match.groups()
+        return float(x), float(y)
+    return None, None
+
+# apply to data frame ls    
+df[["xCoord", "yCoord"]] = pd.DataFrame(df["geometry"].apply(extract_coordinates).tolist(), index=df.index)
+
+# map the ISCED levels to human readable names
+isced_map = {
+    0: "Less than primary education",
+    1: "Primary education",
+    2: "Lower secondary education",
+    3: "Upper secondary education",
+    4: "Post-secondary non-tertiary education"
+}
+def get_isced_category(row):
+
+    levels = {
+        "ISCED010": 0,
+        "ISCED020": 0,
+        "ISCED1": 1,
+        "ISCED2": 2,
+        "ISCED3": 3,
+        "ISCED4Plus": 4
+    }
+
+    offered_levels = [] # empty list
+
+    # go through each ISCED column and its level number
+    for col, level in levels.items():
+        if row.get(col) == 1: # check if the value is 1 (it means school offers that level)
+            offered_levels.append(level)
+
+    if not offered_levels:
+        return None
+
+    # convert level number into a readable name 
+    highest_level = max(offered_levels)
+    return isced_map[highest_level]
+
+# apply to data frame 
+df["category"] = df.apply(get_isced_category, axis=1)
+            
+# build simplified table
+df_out = pd.DataFrame({
+    "id": df["unique_id"],
+    "province": df["province_code"],
+    "auth_name": df["authority_name"],
+    "name": df["facility_name"],
+    "address": df["streetAddress"],
+    "locality": df["addressLocality"],
+    "category": df["category"],  
+    "french": df["french_immersion"].fillna(False).astype(bool),
+    "xCoord": df["xCoord"],
+    "yCoord": df["yCoord"]
+})
+
+# connect to database 
+# conn = sqlite3.connect("my_database.db")
+# df_out.to_sql("my_table", conn, if_exists="replace", index=False)
+# close database connection
+#conn.close()
+
+# connect to MariaDB inside Docker
+engine = create_engine("mysql+pymysql://root:pwd@localhost:3306/template_db")
+
+# write the cleaned dataframe to MariaDB
+df_out.to_sql("schools", con=engine, if_exists="replace", index=False)
+
+print("Data successfully loaded into database")
+
+
+
+
