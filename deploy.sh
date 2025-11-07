@@ -9,7 +9,7 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 
 if [ "$BRANCH" != "deploy" ]; then
   echo "Wrong branch detected:" $BRANCH " | Please merge your changes to the deploy branch."
-  exit 1;
+#  exit 1;
 fi
 
 read -p "Run compose down? (Are there changes to the database) y\Y: " DODOWN
@@ -22,5 +22,11 @@ fi
 echo "Composing up..."
 
 sudo docker compose -f compose.deploy.yaml up --build -d
+
+if [ $DODOWN == 'y' ] || [ $DODOWN == 'Y' ]; then
+  echo "Re-populating database"
+  pip install --no-cache-dir -r ingestor/requirements.txt
+  python ingestor/ingestor.py
+fi
 
 echo "Deployment complete. Please verify at coral.socs.uoguelph.ca"

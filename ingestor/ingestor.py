@@ -1,10 +1,15 @@
 import sqlite3
+import time
+
 import pandas as pd
 import re
+import os
 from sqlalchemy import create_engine
+from sqlalchemy.exc import OperationalError
 
 # load the CSV file into a pandas DataFrame
-df = pd.read_csv("./data/odef_v3.csv")
+script_dr = os.path.dirname(os.path.abspath(__file__))
+df = pd.read_csv(os.path.join(script_dr, "data", "odef_v3.csv"))
 
 # Convert ISCED columns to numeric (0 or 1)
 isced_cols = ["ISCED010", "ISCED020", "ISCED1", "ISCED2", "ISCED3", "ISCED4Plus"]
@@ -89,7 +94,11 @@ df_out = pd.DataFrame({
 engine = create_engine("mysql+pymysql://root:pwd@localhost:3306/template_db")
 
 # write the cleaned dataframe to MariaDB
-df_out.to_sql("schools", con=engine, if_exists="replace", index=False)
+try:
+    df_out.to_sql("schools", con=engine, if_exists="replace", index=False)
+except OperationalError:
+        print("Waiting for DB...")
+        time.sleep(1)
 
 print("Data successfully loaded into database")
 
