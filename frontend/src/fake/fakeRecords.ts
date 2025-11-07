@@ -14,7 +14,7 @@ export const fakeRecords: Record[] = [
         category: "elementary",
         french: false,
         xcoord: -53.9840877,
-        ycoord: -53.9840877,
+        ycoord: 47,
     },
     {
         id: "2",
