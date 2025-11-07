@@ -27,6 +27,10 @@ public class Record {
     @Column(name = "yCoord")
     private Double yCoord;
 
+    public Record() {
+        
+    }
+
     public Record(String id, String province, String authName, 
                         String name, String address,String locality,
                         Boolean french, String category,Double xCoord,Double yCoord) {

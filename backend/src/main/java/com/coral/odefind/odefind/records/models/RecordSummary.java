@@ -4,7 +4,8 @@ public interface RecordSummary {
 
     String getId();
     String getCategory();
-    String getXCoord();
-    String getYCoord();
+    // the getter name must be exactly getxCoord to match what's coming from the database
+    String getxCoord();
+    String getyCoord();
         
 }
