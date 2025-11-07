@@ -1,10 +1,12 @@
 package com.coral.odefind.odefind.records;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.dao.RecordDao;
 
+@Service
 public class RecordServiceImpl implements RecordService {
 
     @Autowired
