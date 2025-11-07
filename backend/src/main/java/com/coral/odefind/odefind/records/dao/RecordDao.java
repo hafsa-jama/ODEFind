@@ -6,7 +6,7 @@ import com.coral.odefind.odefind.records.models.RecordSummary;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
-public interface RecordDao extends CrudRepository<Record, Integer> {
+public interface RecordDao extends CrudRepository<Record, String> {
 
     @Query("SELECT r.id, r.category, r.xCoord, r.yCoord FROM Record r")
     Iterable<RecordSummary> getAllRecords();
