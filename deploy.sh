@@ -25,8 +25,8 @@ sudo docker compose -f compose.deploy.yaml up --build -d
 
 if [ $DODOWN == 'y' ] || [ $DODOWN == 'Y' ]; then
   echo "Re-populating database"
-  pip install --no-cache-dir -r ingestor/requirements.txt
-  python ingestor/ingestor.py
+  pip3 install --no-cache-dir -r ingestor/requirements.txt
+  python3 ingestor/ingestor.py
 fi
 
 echo "Deployment complete. Please verify at coral.socs.uoguelph.ca"
