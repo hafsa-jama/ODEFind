@@ -98,16 +98,17 @@ class RecordControllerTest {
     // test for a list with one RecordSummary
     void getAllRecordsListReturn() throws Exception {
         
-        RecordSummary record = new RecordSummaryTest("12b", "Upper secondary education", 23.25, 43.54);
+        RecordSummary record = new RecordSummaryTest("12b", "Upper secondary education", 
+                    23.25, 43.54);
 
         when(recordService.getAllRecords()).thenReturn(List.of(record));
 
         mockMvc.perform(get("/records/all"))
-        .andExpect(status().isOk())
-        .andExpect(jsonPath("$[0].id").value("12b"))
-        .andExpect(jsonPath("$[0].category").value("Upper secondary education"))
-        .andExpect(jsonPath("$[0].xCoord").value(23.25))
-        .andExpect(jsonPath("$[0].yCoord").value(43.54));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value("12b"))
+                .andExpect(jsonPath("$[0].category").value("Upper secondary education"))
+                .andExpect(jsonPath("$[0].xCoord").value(23.25))
+                .andExpect(jsonPath("$[0].yCoord").value(43.54));
 
     }
 
