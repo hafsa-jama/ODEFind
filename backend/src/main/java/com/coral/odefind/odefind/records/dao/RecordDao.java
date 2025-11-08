@@ -8,7 +8,8 @@ import org.springframework.data.repository.CrudRepository;
 
 public interface RecordDao extends CrudRepository<Record, String> {
 
-    @Query("SELECT r.id AS id, r.category AS category, r.xCoord AS xCoord, r.yCoord AS yCoord FROM Record r")
+    @Query("SELECT r.id AS id, r.category AS category, r.xCoord AS xCoord, " + 
+            "r.yCoord AS yCoord FROM Record r")
     Iterable<RecordSummary> getAllRecords();
 
 }
