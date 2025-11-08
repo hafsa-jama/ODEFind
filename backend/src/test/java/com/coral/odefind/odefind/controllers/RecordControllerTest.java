@@ -3,11 +3,16 @@ package com.coral.odefind.odefind.controllers;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+
+import java.util.List;
+
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import com.coral.odefind.odefind.records.RecordService;
 import com.coral.odefind.odefind.records.models.Record;
+import com.coral.odefind.odefind.records.models.RecordSummary;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +29,43 @@ class RecordControllerTest {
 
     @MockBean
     private RecordService recordService;
+
+    // This class is needed for unit test involving RecordSummary since it is only an Interface
+    // and therefore can't be mocked on its own
+    private static class RecordSummaryTest implements RecordSummary {
+    
+        private final String id;
+        private final String category;
+        private final Double xCoord;
+        private final Double yCoord;
+
+        RecordSummaryTest (String id, String category, Double xCoord, Double yCoord) {
+            this.id = id;
+            this.category = category;
+            this.xCoord = xCoord;
+            this.yCoord = yCoord;
+        }
+
+        @Override
+        public String getId() {
+            return id;
+        }
+
+        @Override
+        public String getCategory() {
+            return category;
+        }
+
+        @Override
+        public Double getxCoord() {
+            return xCoord;
+        }
+        
+        @Override
+        public Double getyCoord() {
+            return yCoord;
+        }
+    }
 
     @Test
     //Returns record by Id
@@ -52,6 +94,38 @@ class RecordControllerTest {
         verify(recordService).getRecordId("1");
     }
 
-    
+    @Test
+    // test for a list with one RecordSummary
+    void getAllRecordsListReturn() throws Exception {
+        
+        RecordSummary record = new RecordSummaryTest("12b", "Upper secondary education", 23.25, 43.54);
+
+        when(recordService.getAllRecords()).thenReturn(List.of(record));
+
+        mockMvc.perform(get("/records/all"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[0].id").value("12b"))
+        .andExpect(jsonPath("$[0].category").value("Upper secondary education"))
+        .andExpect(jsonPath("$[0].xCoord").value(23.25))
+        .andExpect(jsonPath("$[0].yCoord").value(43.54));
+
+    }
+
+    @Test
+    // test for an empty list
+    void getAllRecordsEmptyReturn() throws Exception {
+
+        when(recordService.getAllRecords()).thenReturn(List.of());
+
+        mockMvc.perform(get("/records/all"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$").isEmpty());
+
+
+    }
+
 
 }
+
+
