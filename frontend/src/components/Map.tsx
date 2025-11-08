@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from "react";
-import maplibregl, {LngLat, Point, Popup} from "maplibre-gl";
+import maplibregl, {Point, Popup} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { FeatureCollection, Geometry, GeoJsonProperties } from "geojson";
 
@@ -22,19 +22,6 @@ const InfoPopup = ({record}:{record: Record}) => {
         </p>
     </div>;
 };
-
-function getPopupAnchor(lngLat: maplibregl.LngLat, map: maplibregl.Map) {
-    const px = map.project(lngLat);
-    const { width, height } = map.getCanvas();
-    console.log(px, width, height);
-
-    if (px.y < height * 0.25) {return "bottom";}
-    if (px.y > height * 0.75) {return "top";}
-    if (px.x < width * 0.25) {return "right";}
-    if (px.x > width * 0.75) {return "left";}
-    return "bottom"; // default
-}
-
 
 const Map = () => {
     const mapContainer = useRef<HTMLDivElement | null>(null);
@@ -66,8 +53,6 @@ const Map = () => {
         // Display records as markers on the map.
         // TODO: Replace fake records with real database results on backend completion
         // TODO: Color-code the values based on category
-        getFakeMapList().forEach((r) => console.log(r.id));
-
         const dataSource: FeatureCollection<Geometry, GeoJsonProperties> = {
             type: "FeatureCollection", 
             features: getFakeMapList().map((record) => ({
@@ -108,7 +93,6 @@ const Map = () => {
                 setSelectedRecord(null);
                 return;
             }
-            console.log(e.features[0]);
 
             setSelectedRecord({id: e.features[0].properties.id, location: e.point});
         });
@@ -172,8 +156,7 @@ const Map = () => {
                 fontSize: "25px",
             }}  
         >
-                Educational Facilities Acrosss Canada
-
+            <h1>ODEFind</h1>
         </div>
     </div>;
 };

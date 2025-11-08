@@ -10,13 +10,14 @@
     
     "rules": {
       "indent": ["warn", 4],
-      "max-len": ["warn", { "code": 100 }],
+      "max-len": ["warn", { "code": 150 }],
       "@typescript-eslint/semi": ["warn", "always"],
       "@typescript-eslint/quotes": ["warn", "double"],
       "curly": "warn",
       "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
       "react/react-in-jsx-scope": "off",
-      "react-hooks/exhaustive-deps": "warn"
+      "react-hooks/exhaustive-deps": "warn",
+      "no-console": "warn"
     },
     "settings": {
       "react": {
