@@ -1,13 +1,14 @@
 import React from "react";
 import "./App.css";
 import Map from "./components/Map";
-// import {PopupManager} from "./components/InfoPopup";
 
 function App() {
     return (
         <div className="App">
-            <Map />
-            {/*<PopupManager/>*/}
+            <Map/>
+            <div className="header">
+                <h1>ODEFind</h1>
+            </div>
         </div>
     );
 }

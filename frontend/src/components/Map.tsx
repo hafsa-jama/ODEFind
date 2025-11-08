@@ -7,7 +7,7 @@ import {fakeRecords, getFakeMapList} from "../fake/fakeRecords";
 import {Record} from "../types";
 import {createRoot} from "react-dom/client";
 
-import "./InfoPopup.css";
+import "./Map.css";
 
 
 const InfoPopup = ({record}:{record: Record}) => {
@@ -135,29 +135,8 @@ const Map = () => {
     }, [mapInstance, selectedRecord]);
 
 
-    return <div style={{ height: "100vh", width: "100vw", overflow: "hidden",}}>
-        <div
-            ref={mapContainer}
-            id="map"
-            style={{
-                height: "100%",
-                width: "100%",
-            }}
-        />
-            
-        <div
-            style={{
-                position: "absolute",
-                top: "25px",
-                left: "25px",
-                backgroundColor: "#ffffff",
-                padding: "15px 20px",
-                fontWeight: "500",
-                fontSize: "25px",
-            }}  
-        >
-            <h1>ODEFind</h1>
-        </div>
+    return <div className="container">
+        <div ref={mapContainer} id="map"/>
     </div>;
 };
 
