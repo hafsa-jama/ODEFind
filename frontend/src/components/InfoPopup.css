@@ -1,28 +1,14 @@
-.info-popup {
-    height: 200px;
-    width: 150px;
+.maplibregl-popup-content {
     align-content: center;
-    position: absolute;
-    padding: 50px;
-
+    padding: 15px;
     border-radius: 30px;
     border-width: 2px;
     border-style: solid;
-    border-color: rgb(99, 99, 99);
+    border-color: rgb(162, 248, 179);
 
-    /*TODO: adjust colours to match map*/
-    background-color: rgb(179, 179, 179);
+    background-color: rgb(229, 255, 229);
 
     h2 {
         text-align: center;
     }
-}
-
-.popup-manager {
-    width: 100vw;
-    height: 100vh;
-    position: absolute;
-    top: 0;
-    left: 0;
-    overflow: hidden;
 }
