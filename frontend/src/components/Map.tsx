@@ -39,6 +39,7 @@ const Map = () => {
 
 
     useEffect(() => {
+
         if (!mapContainer.current) {
             return;
         }
