@@ -17,10 +17,11 @@ jest.mock("maplibre-gl", () => {
     const Map = jest.fn(() => mockMap);
     Map.prototype = mockMap;
 
+    // fake functions referenced in Map.tsx
     const NavigationControl = jest.fn();
     const Popup = jest.fn();
 
-    // Creating a default export to replace the real library
+    // default export to replace the real library
     return {
         __esModule: true,
         default: { Map, NavigationControl, Popup },
