@@ -29,6 +29,7 @@ const Map = () => {
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
 
     useEffect(() => {
+
         if (!mapContainer.current) {
             return;
         }

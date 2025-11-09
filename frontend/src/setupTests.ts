@@ -4,13 +4,23 @@
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom";
 
-jest.mock("maplibre-gl/dist/maplibre-gl", () => ({
-    GeolocateControl: jest.fn(),
-    Map: jest.fn(() => ({
-        addControl: jest.fn(),
-        on: jest.fn(),
-        remove: jest.fn(),
-    })),
-    NavigationControl: jest.fn(),
-}));
-  
+// maplibre-gl mock used to pass map initialization 
+jest.mock("maplibre-gl", () => {
+    // mockMap automatically creates a fake method which is called
+    const mockMap: any = new Proxy({}, {
+      get: (target) => jest.fn(), 
+    });
+
+  // returning a mock map instance when a map is created
+  const Map = jest.fn(() => mockMap);
+  Map.prototype = mockMap;
+
+  const NavigationControl = jest.fn();
+  const Popup = jest.fn();
+
+  // Creating a default export to replace the real library
+  return {
+    __esModule: true,
+    default: { Map, NavigationControl, Popup },
+  };
+});
