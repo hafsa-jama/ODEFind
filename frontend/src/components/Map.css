@@ -1,0 +1,39 @@
+.maplibregl-popup-content {
+    align-content: center;
+    padding: 15px;
+    border-radius: 30px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(162, 248, 179);
+
+    background-color: rgb(229, 255, 229);
+
+    h2 {
+        text-align: center;
+    }
+}
+
+.container {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+
+    #map {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.header {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background-color: rgb(162, 248, 179);
+    padding: 5px 20px;
+    border-radius: 30px;
+
+    h1 {
+        font-weight: 700;
+        font-size: 25px
+    }
+}

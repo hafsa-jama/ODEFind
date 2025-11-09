@@ -5,7 +5,7 @@ import {PartialRecord, Record, RecordList} from "../types";
 
 export const fakeRecords: Record[] = [
     {
-        id: "1",
+        id: "b6326b14a88a60d3c896",
         province: "NL",
         auth_name: "Newfoundland and Labrador English School District",
         name: "Tricentia Academy",
@@ -14,10 +14,10 @@ export const fakeRecords: Record[] = [
         category: "elementary",
         french: false,
         xcoord: -53.9840877,
-        ycoord: -53.9840877,
+        ycoord: 47,
     },
     {
-        id: "2",
+        id: "4b0989cde122afea0a95",
         province: "PE",
         auth_name: "Public Schools Branch (PSB)",
         name: "Bloomfield Elementary School",
@@ -29,7 +29,7 @@ export const fakeRecords: Record[] = [
         ycoord: 46.76805877685547,
     },
     {
-        id: "3",
+        id: "79dcae69af352dcf6fc2",
         province: "NB",
         auth_name: "Anglophone South School District",
         name: "Hampton Elementary School",
