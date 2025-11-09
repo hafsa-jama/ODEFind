@@ -1,8 +1,8 @@
 import {PartialRecord, Record, RecordList} from "../types";
-//
-// // A set of three records taken from the CSV for front end development use
-// // until backend is functional. Note - types are subject to change.
-//
+
+// A set of three records taken from the CSV for front end development use
+// until backend is functional. Note - types are subject to change.
+
 export const fakeRecords: Record[] = [
     {
         id: "b6326b14a88a60d3c896",

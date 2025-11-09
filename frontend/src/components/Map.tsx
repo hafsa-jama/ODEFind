@@ -29,6 +29,7 @@ const Map = () => {
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
     const [allRecords, setAllRecords] = useState<RecordList>([]);
 
+    // Fetch records
     useEffect(() => {
         const updateRecords = async () => {
             setAllRecords(await getAllRecords());
@@ -108,6 +109,7 @@ const Map = () => {
     }, [allRecords]);
 
 
+    // Popup manager
     useEffect(() => {
         if (!selectedRecord || !mapInstance) {
             return;
