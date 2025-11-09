@@ -1,4 +1,4 @@
-package com.coral.odefind.odefind.config;
+package com.coral.odefind.odefind;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
