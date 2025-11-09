@@ -1,11 +1,11 @@
 export type Record = {
-	id: string; // Not necessarily the unique_id in the csv.
+	id: string;
     province: string;
     authName: string;
     name: string;
     address: string;
     locality: string;
-    category: string; // Type TBD in backend. Assume string.
+    category: string;
     french: boolean;
 	xCoord: number;
     yCoord: number;
