@@ -7,10 +7,13 @@ import com.coral.odefind.odefind.records.RecordService;
 import com.coral.odefind.odefind.records.models.Record;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+
 
 @RestController
 @RequestMapping(path = "/records")
@@ -29,8 +32,18 @@ public class RecordController {
     }
 
     @GetMapping("/get/{id}")
-    private @ResponseBody  Record getRecordById(@PathVariable String id) {
-        return recordService.getRecordId(id);
-    }
+    private ResponseEntity<Record> getRecordById(@PathVariable String id) {
+        
+        try { 
+            Record record = recordService.getRecordId(id);
+            if (record == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            }
+            return ResponseEntity.ok(record);
 
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
+    }
 }

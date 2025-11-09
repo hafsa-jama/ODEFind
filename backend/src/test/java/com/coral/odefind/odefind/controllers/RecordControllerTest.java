@@ -95,6 +95,18 @@ class RecordControllerTest {
     }
 
     @Test
+    //test returns 404 when the record ID does not exist 
+    void recordNotFound() throws Exception {
+        when(recordService.getRecordId("56ib")).thenReturn(null);
+
+        mockMvc.perform(get("/records/get/56ib")
+                 .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+    }
+        
+    
+
+    @Test
     // test for a list with one RecordSummary
     void getAllRecordsListReturn() throws Exception {
         
