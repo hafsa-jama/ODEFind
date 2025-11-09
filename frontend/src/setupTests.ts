@@ -4,13 +4,13 @@
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom";
 
-jest.mock('maplibre-gl/dist/maplibre-gl', () => ({
+jest.mock("maplibre-gl/dist/maplibre-gl", () => ({
     GeolocateControl: jest.fn(),
     Map: jest.fn(() => ({
-      addControl: jest.fn(),
-      on: jest.fn(),
-      remove: jest.fn(),
+        addControl: jest.fn(),
+        on: jest.fn(),
+        remove: jest.fn(),
     })),
     NavigationControl: jest.fn(),
-  }));
+}));
   
