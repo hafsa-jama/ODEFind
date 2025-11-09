@@ -3,11 +3,11 @@ import maplibregl, {Point, Popup} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { FeatureCollection, Geometry, GeoJsonProperties } from "geojson";
 
-import {fakeRecords, getFakeMapList} from "../fake/fakeRecords";
-import {Record} from "../types";
-import {createRoot} from "react-dom/client";
+import {Record, RecordList} from "../types";
+import {createRoot, Root} from "react-dom/client";
 
 import "./Map.css";
+import {getAllRecords, getRecord} from "../service/api";
 
 
 const InfoPopup = ({record}:{record: Record}) => {
@@ -15,7 +15,7 @@ const InfoPopup = ({record}:{record: Record}) => {
         <h2>{record.name}</h2>
         <p>
             {record.category}<br/>
-            {record.auth_name}<br/>
+            {record.authName}<br/>
             {record.locality}<br/>
             {record.address}<br/>
             {record.french && "French Immersion"}
@@ -27,6 +27,16 @@ const Map = () => {
     const mapContainer = useRef<HTMLDivElement | null>(null);
     const [selectedRecord, setSelectedRecord] = useState<{id: string; location: Point} | null>(null);
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
+    const [allRecords, setAllRecords] = useState<RecordList>([]);
+
+    // Fetch records
+    useEffect(() => {
+        const updateRecords = async () => {
+            setAllRecords(await getAllRecords());
+        };
+        updateRecords();
+    }, []);
+
 
     useEffect(() => {
         if (!mapContainer.current) {
@@ -41,7 +51,7 @@ const Map = () => {
             zoom: 3.3,
             maxBounds: [
                 [-155.1615842711,40],
-                [-40.0300139772,78.2057974508]
+                [-40.0300139772,80.2057974508]
             ]
         });
         setMapInstance(map);
@@ -51,15 +61,14 @@ const Map = () => {
         map.addControl(nav, "bottom-right");
 
         // Display records as markers on the map.
-        // TODO: Replace fake records with real database results on backend completion
         // TODO: Color-code the values based on category
         const dataSource: FeatureCollection<Geometry, GeoJsonProperties> = {
             type: "FeatureCollection", 
-            features: getFakeMapList().map((record) => ({
+            features: allRecords.map((record) => ({
                 type: "Feature",
                 geometry: {
                     type: "Point",
-                    coordinates: [record.xcoord, record.ycoord],
+                    coordinates: [record.xCoord, record.yCoord],
                 },
                 properties: {
                     category: record.category,
@@ -93,43 +102,46 @@ const Map = () => {
                 setSelectedRecord(null);
                 return;
             }
-
             setSelectedRecord({id: e.features[0].properties.id, location: e.point});
         });
 
         return () => map.remove();
-    }, []);
+    }, [allRecords]);
 
 
+    // Popup manager
     useEffect(() => {
         if (!selectedRecord || !mapInstance) {
             return;
         }
-        // Simulate fetching record
-        const record = fakeRecords.find((r) => r.id === selectedRecord.id);
-        if (!record) {
-            return;
-        }
 
-        // Render popup
-        const markerEl = document.createElement("div");
-        const root = createRoot(markerEl);
-        root.render(<InfoPopup record={record}/>);
+        let popup: Popup;
+        let root: Root;
 
-        // Put the popup on the map
+        const fetchAndPlacePopup = async () => {
+            const record = await getRecord(selectedRecord.id);
+            if (!record) {
+                return;
+            }
 
-        const popup = new Popup({
-            anchor: "bottom",
-            closeButton: false,
-        }).setDOMContent(markerEl)
-            .setLngLat([record.xcoord, record.ycoord])
-            .addTo(mapInstance);
-        popup.on("close", () => setSelectedRecord(null));
-
+            // Render popup
+            const markerEl = document.createElement("div");
+            root = createRoot(markerEl);
+            root.render(<InfoPopup record={record}/>);
+            // Put the popup on the map
+            popup = new Popup({
+                anchor: "bottom",
+                closeButton: false,
+            }).setDOMContent(markerEl)
+                .setLngLat([record.xcoord, record.ycoord])
+                .addTo(mapInstance);
+            popup.on("close", () => setSelectedRecord(null));
+        };
+        fetchAndPlacePopup();
         // Cleanup on unmount
         // root unmount must be delayed to next render cycle.
         return () => {
-            popup.remove();
+            popup?.remove();
             setTimeout(() => root.unmount(), 0);
         };
     }, [mapInstance, selectedRecord]);
