@@ -8,7 +8,6 @@ import "@testing-library/jest-dom";
 jest.mock("maplibre-gl", () => {
     const mockMap = {
         addControl: jest.fn(),
-        removeControl: jest.fn(),
         on: jest.fn(),
         remove: jest.fn(),
     };
