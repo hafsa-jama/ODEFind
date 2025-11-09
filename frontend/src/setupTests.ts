@@ -6,21 +6,23 @@ import "@testing-library/jest-dom";
 
 // maplibre-gl mock used to pass map initialization 
 jest.mock("maplibre-gl", () => {
-    // mockMap automatically creates a fake method which is called
-    const mockMap: any = new Proxy({}, {
-      get: (target) => jest.fn(), 
-    });
+    const mockMap = {
+        addControl: jest.fn(),
+        removeControl: jest.fn(),
+        on: jest.fn(),
+        remove: jest.fn(),
+    };
 
-  // returning a mock map instance when a map is created
-  const Map = jest.fn(() => mockMap);
-  Map.prototype = mockMap;
+    // returning a mock map instance when a map is created
+    const Map = jest.fn(() => mockMap);
+    Map.prototype = mockMap;
 
-  const NavigationControl = jest.fn();
-  const Popup = jest.fn();
+    const NavigationControl = jest.fn();
+    const Popup = jest.fn();
 
-  // Creating a default export to replace the real library
-  return {
-    __esModule: true,
-    default: { Map, NavigationControl, Popup },
-  };
+    // Creating a default export to replace the real library
+    return {
+        __esModule: true,
+        default: { Map, NavigationControl, Popup },
+    };
 });
