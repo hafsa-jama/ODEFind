@@ -33,12 +33,17 @@ public class RecordController {
 
     @GetMapping("/get/{id}")
     private ResponseEntity<Record> getRecordById(@PathVariable String id) {
-        Record record = recordService.getRecordId(id);
+        
+        try { 
+            Record record = recordService.getRecordId(id);
+            if (record == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            }
+            return ResponseEntity.ok(record);
 
-        if (record == null) {
+        } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-        return ResponseEntity.ok(record);
-    }
 
+    }
 }
