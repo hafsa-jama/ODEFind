@@ -87,8 +87,8 @@ class RecordControllerTest {
                 .andExpect(jsonPath("$.locality").value("Toronto"))
                 .andExpect(jsonPath("$.french").value(false))
                 .andExpect(jsonPath("$.category").value("School"))
-                .andExpect(jsonPath("$.xcoord").value(24.67))
-                .andExpect(jsonPath("$.ycoord").value(87.05));
+                .andExpect(jsonPath("$.xCoord").value(24.67))
+                .andExpect(jsonPath("$.yCoord").value(87.05));
                 
 
         verify(recordService).getRecordId("1");
