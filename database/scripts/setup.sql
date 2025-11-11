@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS schools (
   locality VARCHAR(255),
   category VARCHAR(100),
   french BOOLEAN,
-  xCoord DOUBLE,
-  yCoord DOUBLE
+  x_coord DOUBLE,
+  y_coord DOUBLE
 
 );

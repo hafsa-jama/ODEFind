@@ -80,8 +80,8 @@ df_out = pd.DataFrame({
     "locality": df["addressLocality"],
     "category": df["category"],  
     "french": df["french_immersion"].fillna(False).astype(bool),
-    "xCoord": df["xCoord"],
-    "yCoord": df["yCoord"]
+    "x_coord": df["xCoord"],
+    "y_coord": df["yCoord"]
 })
 
 # connect to database 
