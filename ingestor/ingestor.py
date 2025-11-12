@@ -36,11 +36,11 @@ df[["xCoord", "yCoord"]] = pd.DataFrame(df["geometry"].apply(extract_coordinates
 
 # map the ISCED levels to human readable names
 isced_map = {
-    0: "Less than primary education",
-    1: "Primary education",
-    2: "Lower secondary education",
-    3: "Upper secondary education",
-    4: "Post-secondary non-tertiary education"
+    0: "Early Childhood Education",
+    1: "Elementary School",
+    2: "Middle school",
+    3: "High school",
+    4: "Post-Secondary (College Prep or Vocational)"
 }
 def get_isced_category(row):
 
@@ -64,8 +64,14 @@ def get_isced_category(row):
         return None
 
     # convert level number into a readable name 
-    highest_level = max(offered_levels)
-    return isced_map[highest_level]
+    lowest = min(offered_levels)
+    highest = max(offered_levels)
+
+    if lowest == highest:
+        return [isced_map[lowest]]  # only one level
+
+    # return lowest and highest 
+    return [isced_map[lowest], isced_map[highest]]
 
 # apply to data frame 
 df["category"] = df.apply(get_isced_category, axis=1)
@@ -90,10 +96,12 @@ df_out = pd.DataFrame({
 # close database connection
 #conn.close()
 
+# join its elements into a single string like (Elementary School - High school)
+df_out["category"] = df_out["category"].apply(lambda x: " - ".join(x) if isinstance(x, list) else x)
+
 # connect to MariaDB inside Docker
 engine = create_engine("mysql+pymysql://root:pwd@localhost:3306/template_db")
 
-# write the cleaned dataframe to MariaDB
 try:
     df_out.to_sql("schools", con=engine, if_exists="replace", index=False)
 except OperationalError:
