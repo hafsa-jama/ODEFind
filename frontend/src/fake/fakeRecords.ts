@@ -15,8 +15,6 @@ export const fakeRecords: Record[] = [
         french: false,
         xCoord: -53.9840877,
         yCoord: 47,
-        xcoord: -53.9840877,
-        ycoord: 47,
     },
     {
         id: "4b0989cde122afea0a95",
@@ -29,8 +27,6 @@ export const fakeRecords: Record[] = [
         french: true,
         xCoord: -64.19676208496094,
         yCoord: 46.76805877685547,
-        xcoord: -64.19676208496094,
-        ycoord: 46.76805877685547,
     },
     {
         id: "79dcae69af352dcf6fc2",
@@ -42,9 +38,7 @@ export const fakeRecords: Record[] = [
         category: "elementary",
         french: true,
         xCoord: -65.8277230672798,
-        xcoord: -65.8277230672798,
         yCoord: 45.534005728807074,
-        ycoord: 45.534005728807074
     }
 ];
 
