@@ -9,8 +9,6 @@ export type Record = {
     french: boolean;
 	xCoord: number;
     yCoord: number;
-    xcoord: number;
-    ycoord: number;
 };
 
 export type PartialRecord = {

@@ -1,7 +1,7 @@
 package com.coral.odefind.odefind.records.models;
 
 import jakarta.persistence.Id;
-import jakarta.persistence.Column;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
@@ -11,20 +11,13 @@ public class Record {
     @Id
     private String id;
     private String province;
-    
-    @Column(name = "auth_name")
     private String authName;
-    
     private String name;
     private String address;
     private String locality;
     private Boolean french;
     private String category;
-    
-    @Column(name = "xCoord")
     private Double xCoord;
-    
-    @Column(name = "yCoord")
     private Double yCoord;
 
     public Record() {
@@ -111,19 +104,22 @@ public class Record {
         this.french = french;
     }
 
-    public Double getXCoord() {
+    // format for getters needs to be getxCoord, getyCoord for consistent mapping results
+    // the second letter after the get is forced to lower case so if we use getXCoord
+    // it will send xcoord to the front end
+    public Double getxCoord() {
         return xCoord;
     }
 
-    public void setXCoord(Double xCoord) {
+    public void setxCoord(Double xCoord) {
         this.xCoord = xCoord;
     }
 
-    public Double getYCoord() {
+    public Double getyCoord() {
         return yCoord;
     }
 
-    public void setYCoord(Double yCoord) {
+    public void setyCoord(Double yCoord) {
         this.yCoord = yCoord;
     }
 

@@ -39,7 +39,6 @@ const Map = () => {
 
 
     useEffect(() => {
-
         if (!mapContainer.current) {
             return;
         }
@@ -134,7 +133,7 @@ const Map = () => {
                 anchor: "bottom",
                 closeButton: false,
             }).setDOMContent(markerEl)
-                .setLngLat([record.xcoord, record.ycoord])
+                .setLngLat([record.xCoord, record.yCoord])
                 .addTo(mapInstance);
             popup.on("close", () => setSelectedRecord(null));
         };
