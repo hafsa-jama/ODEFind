@@ -35,13 +35,13 @@ def extract_coordinates(point):
 df[["xCoord", "yCoord"]] = pd.DataFrame(df["geometry"].apply(extract_coordinates).tolist(), index=df.index)
 
 # map the ISCED levels to human readable names
-isced_map = {
-    0: "Early Childhood Education",
-    1: "Elementary School",
-    2: "Middle school",
-    3: "High school",
-    4: "Post-Secondary (College Prep or Vocational)"
-}
+# isced_map = {
+#     0: "Early Childhood Education",
+#     1: "Elementary School",
+#     2: "Middle school",
+#     3: "High school",
+#     4: "Post-Secondary (College Prep or Vocational)"
+# }
 def get_isced_category(row):
 
     levels = {
@@ -63,15 +63,15 @@ def get_isced_category(row):
     if not offered_levels:
         return None
 
-    # convert level number into a readable name 
     lowest = min(offered_levels)
     highest = max(offered_levels)
 
     if lowest == highest:
-        return [isced_map[lowest]]  # only one level
+        return str(lowest)  # only one level
 
-    # return lowest and highest 
-    return [isced_map[lowest], isced_map[highest]]
+    # return lowest and highest  as joined string directly
+    # (note) MariaDB doesn't natively support array or list column types
+    return f"{lowest},{highest}"  
 
 # apply to data frame 
 df["category"] = df.apply(get_isced_category, axis=1)
@@ -95,9 +95,6 @@ df_out = pd.DataFrame({
 # df_out.to_sql("my_table", conn, if_exists="replace", index=False)
 # close database connection
 #conn.close()
-
-# join its elements into a single string like (Elementary School - High school)
-df_out["category"] = df_out["category"].apply(lambda x: " - ".join(x) if isinstance(x, list) else x)
 
 # connect to MariaDB inside Docker
 engine = create_engine("mysql+pymysql://root:pwd@localhost:3306/template_db")
