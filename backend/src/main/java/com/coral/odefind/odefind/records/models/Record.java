@@ -16,7 +16,8 @@ public class Record {
     private String address;
     private String locality;
     private Boolean french;
-    private String category;
+    private int iscedMin;
+    private int iscedMax;
     private Double xCoord;
     private Double yCoord;
 
@@ -25,8 +26,9 @@ public class Record {
     }
 
     public Record(String id, String province, String authName, 
-                        String name, String address,String locality,
-                        Boolean french, String category,Double xCoord,Double yCoord) {
+                        String name, String address, String locality,
+                        Boolean french, int iscedMin, int iscedMax,
+                        Double xCoord, Double yCoord) {
         this.id = id;
         this.province = province;
         this.authName = authName;
@@ -34,7 +36,8 @@ public class Record {
         this.address = address;
         this.locality = locality;
         this.french = french;
-        this.category = category;
+        this.iscedMin = iscedMin;
+        this.iscedMax = iscedMax;
         this.xCoord = xCoord;
         this.yCoord = yCoord;
 
@@ -88,12 +91,20 @@ public class Record {
         this.locality = locality;
     }
 
-    public String getCategory() {
-        return category;
+    public int getIscedMin() {
+        return this.iscedMin;
     }
 
-    public void setCategory(String category) {
-        this.category = category;
+    public void setIscedMin(int iscedMin) {
+        this.iscedMin = iscedMin;
+    }
+
+    public int getIscedMax() {
+        return this.iscedMax;
+    }
+
+    public void setIscedMax(int iscedMax) {
+        this.iscedMax = iscedMax;
     }
 
     public Boolean getFrench() { 
