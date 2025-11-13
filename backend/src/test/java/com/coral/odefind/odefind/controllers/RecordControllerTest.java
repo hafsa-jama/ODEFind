@@ -35,13 +35,15 @@ class RecordControllerTest {
     private static class RecordSummaryTest implements RecordSummary {
     
         private final String id;
-        private final String category;
+        private final int iscedMin;
+        private final int iscedMax;
         private final Double xCoord;
         private final Double yCoord;
 
-        RecordSummaryTest (String id, String category, Double xCoord, Double yCoord) {
+        RecordSummaryTest (String id, int iscedMin, int iscedMax, Double xCoord, Double yCoord) {
             this.id = id;
-            this.category = category;
+            this.iscedMin = iscedMin;
+            this.iscedMax = iscedMax;
             this.xCoord = xCoord;
             this.yCoord = yCoord;
         }
@@ -52,8 +54,13 @@ class RecordControllerTest {
         }
 
         @Override
-        public String getCategory() {
-            return category;
+        public int getIscedMin() {
+            return iscedMin;
+        }
+
+        @Override
+        public int getIscedMax() {
+            return iscedMax;
         }
 
         @Override
@@ -72,7 +79,7 @@ class RecordControllerTest {
     void returnRecordId() throws Exception {
         //Set up a mock response
         Record mockRecord = new Record("1","ON","Ontario Board","Maple School","245 York St",
-                        "Toronto",false,"School",24.67,87.05);
+                        "Toronto",false,0,1,24.67,87.05);
         when(recordService.getRecordId("1")).thenReturn(mockRecord);
 
         //API call
@@ -86,7 +93,8 @@ class RecordControllerTest {
                 .andExpect(jsonPath("$.address").value("245 York St"))
                 .andExpect(jsonPath("$.locality").value("Toronto"))
                 .andExpect(jsonPath("$.french").value(false))
-                .andExpect(jsonPath("$.category").value("School"))
+                .andExpect(jsonPath("$.iscedMin").value(0))
+                .andExpect(jsonPath("$.iscedMax").value(1))
                 .andExpect(jsonPath("$.xCoord").value(24.67))
                 .andExpect(jsonPath("$.yCoord").value(87.05));
                 
@@ -110,7 +118,7 @@ class RecordControllerTest {
     // test for a list with one RecordSummary
     void getAllRecordsListReturn() throws Exception {
         
-        RecordSummary record = new RecordSummaryTest("12b", "Upper secondary education", 
+        RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
                     23.25, 43.54);
 
         when(recordService.getAllRecords()).thenReturn(List.of(record));
@@ -118,7 +126,8 @@ class RecordControllerTest {
         mockMvc.perform(get("/records/all"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value("12b"))
-                .andExpect(jsonPath("$[0].category").value("Upper secondary education"))
+                .andExpect(jsonPath("$[0].iscedMin").value(3))
+                .andExpect(jsonPath("$[0].iscedMax").value(3))
                 .andExpect(jsonPath("$[0].xCoord").value(23.25))
                 .andExpect(jsonPath("$[0].yCoord").value(43.54));
 
