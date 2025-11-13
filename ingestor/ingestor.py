@@ -61,20 +61,17 @@ def get_isced_category(row):
             offered_levels.append(level)
 
     if not offered_levels:
-        return None
+        return -1, -1
 
     lowest = min(offered_levels)
     highest = max(offered_levels)
 
-    if lowest == highest:
-        return str(lowest)  # only one level
-
-    # return lowest and highest  as joined string directly
-    # (note) MariaDB doesn't natively support array or list column types
-    return f"{lowest},{highest}"  
+    return lowest, highest
 
 # apply to data frame 
-df["category"] = df.apply(get_isced_category, axis=1)
+df[["isced_min", "isced_max"]] = df.apply(
+    lambda row: pd.Series(get_isced_category(row)), axis=1
+)
             
 # build simplified table
 df_out = pd.DataFrame({
@@ -84,7 +81,8 @@ df_out = pd.DataFrame({
     "name": df["facility_name"],
     "address": df["streetAddress"],
     "locality": df["addressLocality"],
-    "category": df["category"],  
+    "isced_min": df["isced_min"],
+    "isced_max": df["isced_max"], 
     "french": df["french_immersion"].fillna(False).astype(bool),
     "x_coord": df["xCoord"],
     "y_coord": df["yCoord"]
