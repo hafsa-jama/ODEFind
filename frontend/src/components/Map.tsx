@@ -9,6 +9,8 @@ import {createRoot, Root} from "react-dom/client";
 import "./Map.css";
 import {getAllRecords, getRecord} from "../service/api";
 
+import FilterPanel from "./FilterPanel";
+
 
 const InfoPopup = ({record}:{record: Record}) => {
     return <div className="info-popup">
@@ -149,6 +151,7 @@ const Map = () => {
 
     return <div className="container">
         <div ref={mapContainer} id="map"/>
+        <FilterPanel />
     </div>;
 };
 
