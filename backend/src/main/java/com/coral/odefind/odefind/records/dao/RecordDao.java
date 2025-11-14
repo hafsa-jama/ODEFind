@@ -15,7 +15,7 @@ public interface RecordDao extends CrudRepository<Record, String> {
         FROM Record r
         WHERE (:province IS NULL OR r.province = :province)
           AND (:french IS NULL OR r.french = :french)
-          AND (:category IS NULL OR r.iscedMin = :category)
+          AND (:category IS NULL OR :category BETWEEN r.iscedMin AND r.iscedMax)
             """)
     Iterable<RecordSummary> getAllRecords (
             @Param("province") String province,
