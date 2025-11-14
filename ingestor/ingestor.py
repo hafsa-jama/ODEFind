@@ -35,13 +35,13 @@ def extract_coordinates(point):
 df[["xCoord", "yCoord"]] = pd.DataFrame(df["geometry"].apply(extract_coordinates).tolist(), index=df.index)
 
 # map the ISCED levels to human readable names
-isced_map = {
-    0: "Less than primary education",
-    1: "Primary education",
-    2: "Lower secondary education",
-    3: "Upper secondary education",
-    4: "Post-secondary non-tertiary education"
-}
+# isced_map = {
+#     0: "Early Childhood Education",
+#     1: "Elementary School",
+#     2: "Middle school",
+#     3: "High school",
+#     4: "Post-Secondary (College Prep or Vocational)"
+# }
 def get_isced_category(row):
 
     levels = {
@@ -61,14 +61,17 @@ def get_isced_category(row):
             offered_levels.append(level)
 
     if not offered_levels:
-        return None
+        return -1, -1
 
-    # convert level number into a readable name 
-    highest_level = max(offered_levels)
-    return isced_map[highest_level]
+    lowest = min(offered_levels)
+    highest = max(offered_levels)
+
+    return lowest, highest
 
 # apply to data frame 
-df["category"] = df.apply(get_isced_category, axis=1)
+df[["isced_min", "isced_max"]] = df.apply(
+    lambda row: pd.Series(get_isced_category(row)), axis=1
+)
             
 # build simplified table
 df_out = pd.DataFrame({
@@ -78,7 +81,8 @@ df_out = pd.DataFrame({
     "name": df["facility_name"],
     "address": df["streetAddress"],
     "locality": df["addressLocality"],
-    "category": df["category"],  
+    "isced_min": df["isced_min"],
+    "isced_max": df["isced_max"], 
     "french": df["french_immersion"].fillna(False).astype(bool),
     "x_coord": df["xCoord"],
     "y_coord": df["yCoord"]
@@ -93,7 +97,6 @@ df_out = pd.DataFrame({
 # connect to MariaDB inside Docker
 engine = create_engine("mysql+pymysql://root:pwd@localhost:3306/template_db")
 
-# write the cleaned dataframe to MariaDB
 try:
     df_out.to_sql("schools", con=engine, if_exists="replace", index=False)
 except OperationalError:

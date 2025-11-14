@@ -5,7 +5,8 @@ export type Record = {
     name: string;
     address: string;
     locality: string;
-    category: string;
+    iscedMax: number;
+    iscedMin: number
     french: boolean;
 	xCoord: number;
     yCoord: number;
@@ -13,9 +14,18 @@ export type Record = {
 
 export type PartialRecord = {
     id: string;
-    category: string;
+    iscedMax: number;
+    iscedMin: number
     xCoord: number;
     yCoord: number;
 };
 
 export type RecordList = PartialRecord[];
+
+export const iscedDisplayStrings = [
+    "Early Childhood Education",
+    "Elementary School",
+    "Middle school",
+    "High school",
+    "Post-Secondary"
+];
