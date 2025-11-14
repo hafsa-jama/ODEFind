@@ -3,7 +3,7 @@ import maplibregl, {Point, Popup} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { FeatureCollection, Geometry, GeoJsonProperties } from "geojson";
 
-import {Record, RecordList} from "../types";
+import {iscedDisplayStrings, Record, RecordList} from "../types";
 import {createRoot, Root} from "react-dom/client";
 
 import "./Map.css";
@@ -14,7 +14,8 @@ const InfoPopup = ({record}:{record: Record}) => {
     return <div className="info-popup">
         <h2>{record.name}</h2>
         <p>
-            {record.category}<br/>
+            {iscedDisplayStrings[record.iscedMin]}<br/>
+            {iscedDisplayStrings[record.iscedMax]}<br/>
             {record.authName}<br/>
             {record.locality}<br/>
             {record.address}<br/>
@@ -71,7 +72,8 @@ const Map = () => {
                     coordinates: [record.xCoord, record.yCoord],
                 },
                 properties: {
-                    category: record.category,
+                    iscedMax: record.iscedMax,
+                    iscedMin: record.iscedMin,
                     id: record.id
                 },
             })),
