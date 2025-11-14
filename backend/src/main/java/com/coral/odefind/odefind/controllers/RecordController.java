@@ -52,9 +52,9 @@ public class RecordController {
 
     @GetMapping("/filter")
     private @ResponseBody Iterable<RecordSummary> getFilteredRecords(
-        @RequestParam(name = "province", required = false) String province,
-        @RequestParam(name = "french", required = false) Boolean french,
-        @RequestParam(name = "category", required = false) Integer category) {
+            @RequestParam(name = "province", required = false) String province,
+            @RequestParam(name = "french", required = false) Boolean french,
+            @RequestParam(name = "category", required = false) Integer category) {
 
         return recordService.getFilteredRecords(province, french, category);
         

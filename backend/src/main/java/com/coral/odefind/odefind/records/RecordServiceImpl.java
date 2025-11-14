@@ -29,7 +29,7 @@ public class RecordServiceImpl implements RecordService {
 
     @Override
     public Iterable<RecordSummary> getFilteredRecords(String province, 
-        Boolean french, Integer category) {
+            Boolean french, Integer category) {
         return recordDao.getFilteredRecords(province, french, category);
     }
 
