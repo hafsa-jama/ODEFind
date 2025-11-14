@@ -20,10 +20,10 @@ const provinces = [
 
 const facilityTypes = [
     "Early Childhood Education",
-    "Primary Education",
-    "Middle School (Grades 6-8)",
-    "Secondary Education",
-    "Post-Secondary Education",
+    "Elementary School",
+    "Middle School",
+    "High School",
+    "Post-Secondary (College or Vocational)",
 ];
 
 const FilterPanel: React.FC = () => {
