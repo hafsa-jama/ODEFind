@@ -27,4 +27,10 @@ public class RecordServiceImpl implements RecordService {
         return recordDao.findById(id).orElse(null);
     }
 
+    @Override
+    public Iterable<RecordSummary> getFilteredRecords(String province, 
+        Boolean french, Integer category) {
+        return recordDao.getFilteredRecords(province, french, category);
+    }
+
 }

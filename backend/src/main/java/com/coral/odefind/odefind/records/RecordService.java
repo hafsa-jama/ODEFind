@@ -7,5 +7,7 @@ public interface RecordService {
     
     public Iterable<RecordSummary> getAllRecords();
     public Record getRecordId(String id);   
+    public Iterable<RecordSummary> getFilteredRecords(String province, 
+        Boolean french, Integer category);
 
 }
