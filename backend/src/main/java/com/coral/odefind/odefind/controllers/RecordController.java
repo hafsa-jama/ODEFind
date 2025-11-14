@@ -30,8 +30,12 @@ public class RecordController {
     }
     
     @GetMapping("/all")
-    private @ResponseBody Iterable<RecordSummary> getAllRecords() {
-        return recordService.getAllRecords();
+    private @ResponseBody Iterable<RecordSummary> getAllRecords(
+            @RequestParam(name = "province", required = false) String province,
+            @RequestParam(name = "french", required = false) Boolean french,
+            @RequestParam(name = "category", required = false) Integer category) {
+
+        return recordService.getAllRecords(province, french, category);
     }
 
     @GetMapping("/get/{id}")
@@ -50,13 +54,4 @@ public class RecordController {
 
     }
 
-    @GetMapping("/filter")
-    private @ResponseBody Iterable<RecordSummary> getFilteredRecords(
-            @RequestParam(name = "province", required = false) String province,
-            @RequestParam(name = "french", required = false) Boolean french,
-            @RequestParam(name = "category", required = false) Integer category) {
-
-        return recordService.getFilteredRecords(province, french, category);
-        
-    }
 }

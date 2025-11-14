@@ -18,19 +18,14 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public Iterable<RecordSummary> getAllRecords() {
-        return recordDao.getAllRecords();
+    public Iterable<RecordSummary> getAllRecords(String province, 
+            Boolean french, Integer category) {
+        return this.recordDao.getAllRecords(province, french, category);
     }
 
     @Override
     public Record getRecordId(String id) {
-        return recordDao.findById(id).orElse(null);
-    }
-
-    @Override
-    public Iterable<RecordSummary> getFilteredRecords(String province, 
-            Boolean french, Integer category) {
-        return recordDao.getFilteredRecords(province, french, category);
+        return this.recordDao.findById(id).orElse(null);
     }
 
 }
