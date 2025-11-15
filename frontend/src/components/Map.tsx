@@ -79,7 +79,15 @@ const Map = () => {
                 type: "circle",
                 source: "records",
                 paint: {
-                    "circle-radius": 7,
+                    "circle-radius": [
+                        "interpolate",
+                        ["linear"],
+                        ["zoom"],
+                        2, 5,   
+                        5, 7,  
+                        7, 9, 
+                        10, 14  
+                    ],                    
                     "circle-color": "#cc3f35",
                     "circle-stroke-color": "#fffff4",
                     "circle-stroke-width": 3,
