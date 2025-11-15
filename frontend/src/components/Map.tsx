@@ -29,6 +29,7 @@ const Map = () => {
     const [selectedRecord, setSelectedRecord] = useState<{id: string; location: Point} | null>(null);
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
     const [allRecords, setAllRecords] = useState<RecordList>([]);
+    const [mapLoaded, setMapLoaded] = useState(false);
 
     // Fetch records
     useEffect(() => {
@@ -47,7 +48,8 @@ const Map = () => {
         // Create map centered and bound to canada.
         const map = new maplibregl.Map({
             container: mapContainer.current,
-            style: "https://demotiles.maplibre.org/style.json",
+            // Changing map template
+            style: "https://tiles.stadiamaps.com/styles/outdoors.json",
             center: [-96, 58],
             zoom: 3.3,
             maxBounds: [
@@ -61,6 +63,59 @@ const Map = () => {
         const nav = new maplibregl.NavigationControl();
         map.addControl(nav, "bottom-right");
 
+        
+        // Adding coordinate data to the map
+        map.on("load", () => {
+            map.addSource("records", {
+                type: "geojson",
+                data: {
+                    type: "FeatureCollection",
+                    features: []
+                }
+            });
+
+            map.addLayer({
+                id: "record-layer",
+                type: "circle",
+                source: "records",
+                paint: {
+                    "circle-radius": 7,
+                    "circle-color": "#cc3f35",
+                    "circle-stroke-color": "#fffff4",
+                    "circle-stroke-width": 3,
+                },
+            });
+            
+            
+            setMapLoaded(true); 
+        });
+
+        map.on("click", "record-layer", (e) => {
+            if (!e.features?.length) {
+                setSelectedRecord(null);
+                return;
+            }
+            setSelectedRecord({id: e.features[0].properties.id, location: e.point});
+        });
+
+        return () => map.remove();
+    }, []);
+   
+    // TODO: Fix the load flicker
+    // Seperating use effects for loading map, and retrieving data
+    useEffect(() => {
+
+        if (!mapInstance || !mapLoaded){
+            return;
+        } 
+
+        const data = mapInstance.getSource("records") as maplibregl.GeoJSONSource;
+        
+        // If no data, we exit
+        if (!data){
+            return;
+        } 
+    
         // Display records as markers on the map.
         // TODO: Color-code the values based on category
         const dataSource: FeatureCollection<Geometry, GeoJsonProperties> = {
@@ -79,36 +134,10 @@ const Map = () => {
             })),
         };
 
-        // Adding coordinate data to the map
-        map.on("load", () => {
-            map.addSource("records", {
-                type: "geojson",
-                data: dataSource,
-            });
-
-            map.addLayer({
-                id: "record-layer",
-                type: "circle",
-                source: "records",
-                paint: {
-                    "circle-radius": 7,
-                    "circle-color": "#cc3f35",
-                    "circle-stroke-color": "#fffff4",
-                    "circle-stroke-width": 3,
-                },
-            });
-        });
-
-        map.on("click", "record-layer", (e) => {
-            if (!e.features?.length) {
-                setSelectedRecord(null);
-                return;
-            }
-            setSelectedRecord({id: e.features[0].properties.id, location: e.point});
-        });
-
-        return () => map.remove();
-    }, [allRecords]);
+        data.setData(dataSource);
+    
+    }, [allRecords, mapInstance, mapLoaded]);
+    
 
 
     // Popup manager
