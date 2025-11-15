@@ -19,7 +19,7 @@ public interface RecordDao extends CrudRepository<Record, String> {
                 (:minCat IS NULL OR :maxCat IS NULL)
                 OR (r.iscedMin <= :minCat AND r.iscedMax >= :maxCat)
               )
-          """)
+            """)
     Iterable<RecordSummary> getAllRecords (
             @Param("province") String province,
             @Param("french") Boolean french,
