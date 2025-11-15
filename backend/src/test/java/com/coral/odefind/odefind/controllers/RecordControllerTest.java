@@ -147,6 +147,25 @@ class RecordControllerTest {
 
     }
 
+    @Test
+    // test for a list with one RecordSummary with a filter
+    void getAllRecordsListWithFilter() throws Exception {
+        
+        RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
+                    23.25, 43.54);
+
+        when(recordService.getAllRecords("ON", null, null)).thenReturn(List.of(record));
+
+        mockMvc.perform(get("/records/all?province=ON"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value("12b"))
+                .andExpect(jsonPath("$[0].iscedMin").value(3))
+                .andExpect(jsonPath("$[0].iscedMax").value(3))
+                .andExpect(jsonPath("$[0].xCoord").value(23.25))
+                .andExpect(jsonPath("$[0].yCoord").value(43.54));
+
+    }
+
 
 }
 
