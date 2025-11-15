@@ -147,6 +147,27 @@ class RecordControllerTest {
 
     }
 
+    @Test
+    //Tests search endpoint response.
+    void searchRecordResults() throws Exception {
+        
+        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76);
+        when(recordService.searchRecords("abc")).thenReturn(List.of(resultRecord));
+        mockMvc.perform(get("/records/search")
+                .param("query", "abc"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$[0].id").value("123"))
+                .andExpect(jsonPath("$[0].xCoord").value(12.98))
+                .andExpect(jsonPath("$[0].yCoord").value(36.76));
+                
+
+
+
+
+
+    }
+
 
 }
 
