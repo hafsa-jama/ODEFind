@@ -8,5 +8,6 @@ public interface RecordSummary {
     // the getter name must be exactly getxCoord to match what's coming from the database
     Double getxCoord();
     Double getyCoord();
+    String getName();
         
 }

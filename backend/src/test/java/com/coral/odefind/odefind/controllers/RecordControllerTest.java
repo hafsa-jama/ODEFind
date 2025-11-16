@@ -39,13 +39,16 @@ class RecordControllerTest {
         private final int iscedMax;
         private final Double xCoord;
         private final Double yCoord;
+        private final String name;
 
-        RecordSummaryTest (String id, int iscedMin, int iscedMax, Double xCoord, Double yCoord) {
+        RecordSummaryTest (String id, int iscedMin, int iscedMax, 
+                        Double xCoord, Double yCoord, String name) {
             this.id = id;
             this.iscedMin = iscedMin;
             this.iscedMax = iscedMax;
             this.xCoord = xCoord;
             this.yCoord = yCoord;
+            this.name = name;
         }
 
         @Override
@@ -71,6 +74,11 @@ class RecordControllerTest {
         @Override
         public Double getyCoord() {
             return yCoord;
+        }
+
+        @Override
+        public String getName() {
+            return name;
         }
     }
 
@@ -119,7 +127,7 @@ class RecordControllerTest {
     void getAllRecordsListReturn() throws Exception {
         
         RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
-                    23.25, 43.54);
+                    23.25, 43.54,"Kayla");
 
         when(recordService.getAllRecords()).thenReturn(List.of(record));
 
@@ -129,7 +137,8 @@ class RecordControllerTest {
                 .andExpect(jsonPath("$[0].iscedMin").value(3))
                 .andExpect(jsonPath("$[0].iscedMax").value(3))
                 .andExpect(jsonPath("$[0].xCoord").value(23.25))
-                .andExpect(jsonPath("$[0].yCoord").value(43.54));
+                .andExpect(jsonPath("$[0].yCoord").value(43.54))
+                .andExpect(jsonPath("$[0].name").value("Kayla"));
 
     }
 
@@ -151,7 +160,7 @@ class RecordControllerTest {
     //Tests search endpoint response.
     void searchRecordResults() throws Exception {
         
-        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76);
+        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76,"Maya");
         when(recordService.searchRecords("abc")).thenReturn(List.of(resultRecord));
         mockMvc.perform(get("/records/search")
                 .param("query", "abc"))
@@ -159,12 +168,8 @@ class RecordControllerTest {
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$[0].id").value("123"))
                 .andExpect(jsonPath("$[0].xCoord").value(12.98))
-                .andExpect(jsonPath("$[0].yCoord").value(36.76));
-                
-
-
-
-
+                .andExpect(jsonPath("$[0].yCoord").value(36.76))
+                .andExpect(jsonPath("$[0].name").value("Maya"));
 
     }
 
