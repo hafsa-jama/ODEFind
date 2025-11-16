@@ -4,8 +4,8 @@ const API_URL = process.env.NODE_ENV === "development"
     ? "http://localhost:8080/records"
     : "/records";
 
-export const getAllRecords = async (): Promise<RecordList> => {
-    const response = await fetch( `${API_URL}/all`);
+export const getAllRecords = async (filter: string): Promise<RecordList> => {
+    const response = await fetch( `${API_URL}/all?${filter}`);
     if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
     }
