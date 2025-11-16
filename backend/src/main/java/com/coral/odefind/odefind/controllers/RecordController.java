@@ -56,4 +56,8 @@ public class RecordController {
 
     }
 
+    @GetMapping("/search")
+    private @ResponseBody Iterable<RecordSummary> searchRecords(@RequestParam String query) {
+        return recordService.searchRecords(query);
+    }
 }
