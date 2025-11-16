@@ -9,8 +9,6 @@ import {createRoot, Root} from "react-dom/client";
 import "./Map.css";
 import {getAllRecords, getRecord} from "../service/api";
 
-import FilterPanel from "./FilterPanel";
-
 
 const InfoPopup = ({record}:{record: Record}) => {
     return (
@@ -20,23 +18,23 @@ const InfoPopup = ({record}:{record: Record}) => {
             <div className="popup-row">
                 <span className="popup-label">Level:</span>
                 <span className="popup-value">
-                    {iscedDisplayStrings[record.iscedMin]} - {iscedDisplayStrings[record.iscedMax]}
+                    {iscedDisplayStrings[record.iscedMin]} – {iscedDisplayStrings[record.iscedMax]}
                 </span>
             </div>
 
             <div className="popup-row">
-                <span className="popup-label">School District:</span>
-                <span className="popup-value">{record.authName}</span>
+                <span className="popup-label">Board:</span>
+                <span className="popup-value">{record.authName || "-"}</span>
             </div>
 
             <div className="popup-row">
                 <span className="popup-label">Location:</span>
-                <span className="popup-value">{record.locality}</span>
+                <span className="popup-value">{record.locality || "-"}</span>
             </div>
 
             <div className="popup-row">
                 <span className="popup-label">Address:</span>
-                <span className="popup-value">{record.address}</span>
+                <span className="popup-value">{record.address || "-"}</span>
             </div>
 
             {record.french && (
@@ -48,6 +46,7 @@ const InfoPopup = ({record}:{record: Record}) => {
         </div>
     );
 };
+
 
 
 const Map = () => {
@@ -226,7 +225,6 @@ const Map = () => {
 
     return <div className="container">
         <div ref={mapContainer} id="map"/>
-        <FilterPanel />
     </div>;
 };
 
