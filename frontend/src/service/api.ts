@@ -19,3 +19,10 @@ export const getRecord = async (id: string): Promise<Record> => {
     }
     return await response.json();
 };
+
+export const searchRecords = async (query: string): Promise<RecordList> => {
+    const response = await fetch(`${API_URL}/search?query=${encodeURIComponent(query)}`);
+    if (!response.ok) {throw new Error("Search failed");}
+    return await response.json();
+};
+

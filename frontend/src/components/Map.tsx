@@ -7,7 +7,8 @@ import {iscedDisplayStrings, Record, RecordList} from "../types";
 import {createRoot, Root} from "react-dom/client";
 
 import "./Map.css";
-import {getAllRecords, getRecord} from "../service/api";
+import {getAllRecords, getRecord, searchRecords} from "../service/api";
+import SearchBar from "./SearchBar";
 
 
 const InfoPopup = ({record}:{record: Record}) => {
@@ -29,6 +30,9 @@ const Map = () => {
     const [selectedRecord, setSelectedRecord] = useState<{id: string; location: Point} | null>(null);
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
     const [allRecords, setAllRecords] = useState<RecordList>([]);
+    const [searchQuery, setSearchQuery] = useState("");
+    const popupRef = useRef<Popup | null>(null);
+
 
     // Fetch records
     useEffect(() => {
@@ -126,10 +130,17 @@ const Map = () => {
                 return;
             }
 
+            // Remove previous popup before creating new one
+            if (popupRef.current) {
+                popupRef.current.remove();
+                popupRef.current = null;
+            }
+
             // Render popup
             const markerEl = document.createElement("div");
             root = createRoot(markerEl);
             root.render(<InfoPopup record={record}/>);
+
             // Put the popup on the map
             popup = new Popup({
                 anchor: "bottom",
@@ -137,21 +148,81 @@ const Map = () => {
             }).setDOMContent(markerEl)
                 .setLngLat([record.xCoord, record.yCoord])
                 .addTo(mapInstance);
+            popupRef.current = popup;
             popup.on("close", () => setSelectedRecord(null));
         };
         fetchAndPlacePopup();
         // Cleanup on unmount
         // root unmount must be delayed to next render cycle.
         return () => {
-            popup?.remove();
-            setTimeout(() => root.unmount(), 0);
+            if (popup) {popup.remove();}
+            if (root) {setTimeout(() => root.unmount(), 0);}
         };
     }, [mapInstance, selectedRecord]);
 
+    // Stores the last searched match ID
+    // Avoids flicker when user types
+    const lastSearchIdRef = useRef<string | null>(null);
 
-    return <div className="container">
-        <div ref={mapContainer} id="map"/>
-    </div>;
+    useEffect(() => {
+        if (!mapInstance) {return;}
+
+        // When user clears search input, popup is closed 
+        if (searchQuery.trim() === "") {
+            setSelectedRecord(null);
+        
+            if (popupRef.current) {
+                popupRef.current.remove();
+                popupRef.current = null;
+            }
+
+            // Reset last matched ID
+            lastSearchIdRef.current = null;
+            return;
+        }
+
+        const doSearch = async () => {
+            const results = await searchRecords(searchQuery);
+
+            // If nothing matches, close popup
+            if (results.length === 0) {
+                setSelectedRecord(null);
+                lastSearchIdRef.current = null;
+                return;
+            }
+
+            const match = results[0];
+
+            // we check our ref value to see if it's the same as last time
+            if (lastSearchIdRef.current === match.id) {
+                return; // skip repeat updates
+            }
+
+            // Save this ID so next search knows it's the same match
+            lastSearchIdRef.current = match.id;
+
+            // Convert map coordinates to screen position
+            const screenPoint = mapInstance.project([match.xCoord, match.yCoord]);
+
+            // Update popup target
+            setSelectedRecord({
+                id: match.id,
+                location: new Point(screenPoint.x, screenPoint.y)
+            });
+        };
+
+        doSearch();
+
+    }, [searchQuery, mapInstance]);
+
+
+    return ( 
+        <div className="container">
+            <SearchBar value={searchQuery} onChange={setSearchQuery} />
+            <div ref={mapContainer} id="map"/>
+        </div>
+
+    );
 };
 
 export default Map;
