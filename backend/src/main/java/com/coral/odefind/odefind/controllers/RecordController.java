@@ -6,12 +6,15 @@ import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.RecordService;
 import com.coral.odefind.odefind.records.models.Record;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.CrossOrigin;
 
@@ -29,8 +32,12 @@ public class RecordController {
     }
     
     @GetMapping("/all")
-    private @ResponseBody Iterable<RecordSummary> getAllRecords() {
-        return recordService.getAllRecords();
+    private @ResponseBody Iterable<RecordSummary> getAllRecords(
+            @RequestParam(name = "province", required = false) String province,
+            @RequestParam(name = "french", required = false) Boolean french,
+            @RequestParam(name = "category", required = false) List<Integer> categories) {
+
+        return recordService.getAllRecords(province, french, categories);
     }
 
     @GetMapping("/get/{id}")
@@ -48,4 +55,5 @@ public class RecordController {
         }
 
     }
+
 }
