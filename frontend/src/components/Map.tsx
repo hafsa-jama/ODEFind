@@ -11,9 +11,6 @@ import {getAllRecords, getRecord} from "../service/api";
 
 import FilterPanel from "./FilterPanel";
 
-
-
-
 const InfoPopup = ({record}:{record: Record}) => {
     return (
         <div className="info-popup">
@@ -60,6 +57,8 @@ const Map = () => {
     const [allRecords, setAllRecords] = useState<RecordList>([]);
     const [mapLoaded, setMapLoaded] = useState(false);
 
+
+
     // Fetch records
     useEffect(() => {
         const updateRecords = async () => {
@@ -94,7 +93,50 @@ const Map = () => {
 
         
         // Adding coordinate data to the map
+        // TODO: Add province colours
         map.on("load", () => {
+            map.addSource("provinces", {
+                type: "geojson",
+                data: "https://raw.githubusercontent.com/codeforgermany/click_that_hood/master/public/data/canada.geojson"
+            });
+            
+            map.addLayer({
+                id: "province-fill",
+                type: "fill",
+                source: "provinces",
+                paint: {
+                    "fill-color": [
+                        "match",
+                        ["get", "name"],
+                        "Ontario", "#ff9999",
+                        "Quebec", "#ffd699",
+                        "British Columbia", "#f2aaa7",
+                        "Alberta", "#9cff99",
+                        "Manitoba", "#d5bdfb",
+                        "Saskatchewan", "#f7c6ff",
+                        "Nova Scotia", "#cce5ff",
+                        "New Brunswick", "#ffe6cc",
+                        "Newfoundland and Labrador", "#f2ccff",
+                        "Prince Edward Island", "#ffccf2",
+                        "Yukon Territory", "#b0c5e8",
+                        "Northwest Territories", "#f0e8a1",
+                        "Nunavut", "#e6e6ff",
+                        "#cccccc"
+                    ],
+                    "fill-opacity": 0.5
+                }
+            });
+            
+            map.addLayer({
+                id: "province-outline",
+                type: "line",
+                source: "provinces",
+                paint: {
+                    "line-color": "#333",
+                    "line-width": 1.2
+                }
+            });
+            
             
             map.addSource("records", {
                 type: "geojson",
@@ -133,8 +175,6 @@ const Map = () => {
                 },
             });
 
-              
-            
             
             setMapLoaded(true); 
         });

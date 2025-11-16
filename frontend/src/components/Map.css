@@ -64,18 +64,3 @@
     }
 }
 
-.header {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    background-color: #3e8f0b;
-    padding: 5px 20px;
-    border-radius: 15px;
-
-    h1 {
-        font-weight: 700;
-        font-size: 30px;
-        color: white;
-    }
-}
-
