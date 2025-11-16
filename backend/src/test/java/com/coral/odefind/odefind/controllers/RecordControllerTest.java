@@ -108,10 +108,21 @@ class RecordControllerTest {
         when(recordService.getRecordId("56ib")).thenReturn(null);
 
         mockMvc.perform(get("/records/get/56ib")
-                 .contentType(MediaType.APPLICATION_JSON))
+                .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
     }
-        
+    
+    @Test
+    // test exception thrown branch
+    void returnByIdException() throws Exception {
+
+        when(recordService.getRecordId("56ib")).thenThrow(new RuntimeException("test"));
+
+        mockMvc.perform(get("/records/get/56ib")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+
+    }
     
 
     @Test

@@ -15,7 +15,7 @@ public class RecordServiceImpl implements RecordService {
     @Autowired
     private RecordDao recordDao;
 
-    public void setNotesDao(RecordDao recordsDao) {
+    public void setRecordDao(RecordDao recordsDao) {
         this.recordDao = recordsDao;
     }
 
@@ -25,6 +25,8 @@ public class RecordServiceImpl implements RecordService {
 
         Integer catOne = null, catTwo = null, catThree = null, catFour = null, catFive = null;
         
+        // since JPQL doesn't allow use of full SQL features and it doesn't appear
+        // results can be looped through, break the categories into 5 variables
         if (categories != null) {
             catOne = categories.size() > 0 ? categories.get(0) : null;
             catTwo = categories.size() > 1 ? categories.get(1) : null;
