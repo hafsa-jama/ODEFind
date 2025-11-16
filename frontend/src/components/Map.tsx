@@ -11,18 +11,42 @@ import {getAllRecords, getRecord} from "../service/api";
 
 
 const InfoPopup = ({record}:{record: Record}) => {
-    return <div className="info-popup">
-        <h2>{record.name}</h2>
-        <p>
-            {iscedDisplayStrings[record.iscedMin]}<br/>
-            {iscedDisplayStrings[record.iscedMax]}<br/>
-            {record.authName}<br/>
-            {record.locality}<br/>
-            {record.address}<br/>
-            {record.french && "French Immersion"}
-        </p>
-    </div>;
+    return (
+        <div className="info-popup">
+            <div className="popup-header">{record.name}</div>
+
+            <div className="popup-row">
+                <span className="popup-label">Level:</span>
+                <span className="popup-value">
+                    {iscedDisplayStrings[record.iscedMin]} - {iscedDisplayStrings[record.iscedMax]}
+                </span>
+            </div>
+
+            <div className="popup-row">
+                <span className="popup-label">School District:</span>
+                <span className="popup-value">{record.authName}</span>
+            </div>
+
+            <div className="popup-row">
+                <span className="popup-label">Location:</span>
+                <span className="popup-value">{record.locality}</span>
+            </div>
+
+            <div className="popup-row">
+                <span className="popup-label">Address:</span>
+                <span className="popup-value">{record.address}</span>
+            </div>
+
+            {record.french && (
+                <div className="popup-row">
+                    <span className="popup-label">Program:</span>
+                    <span className="popup-value">French Immersion</span>
+                </div>
+            )}
+        </div>
+    );
 };
+
 
 const Map = () => {
     const mapContainer = useRef<HTMLDivElement | null>(null);
@@ -66,6 +90,7 @@ const Map = () => {
         
         // Adding coordinate data to the map
         map.on("load", () => {
+            
             map.addSource("records", {
                 type: "geojson",
                 data: {
@@ -88,11 +113,22 @@ const Map = () => {
                         7, 9, 
                         10, 14  
                     ],                    
-                    "circle-color": "#cc3f35",
+                    "circle-color": [
+                        "case",
+                        ["<=", ["get", "iscedMin"], 1], // Elementary: blue
+                        "#7746e0",
+                        ["<=", ["get", "iscedMax"], 3], // High school: orange
+                        "#db7127",
+                        [">=", ["get", "iscedMin"], 4], // Post-secondary: green
+                        "#0aa672", 
+                        "#484b52" // Outliers : grey
+                    ],
                     "circle-stroke-color": "#fffff4",
                     "circle-stroke-width": 3,
                 },
             });
+
+              
             
             
             setMapLoaded(true); 
