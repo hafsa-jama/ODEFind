@@ -14,7 +14,7 @@ public interface RecordDao extends CrudRepository<Record, String> {
     Iterable<RecordSummary> getAllRecords();
 
     @Query("SELECT r.id AS id, r.iscedMin AS iscedMin, r.iscedMax as iscedMax, " + 
-            " r.xCoord AS xCoord, r.yCoord AS yCoord FROM Record r " +
+            " r.xCoord AS xCoord, r.yCoord AS yCoord, r.name AS name FROM Record r " +
             " WHERE LOWER(r.name) LIKE LOWER(CONCAT('%', :query, '%'))")
     Iterable<RecordSummary> searchRecords(@Param("query") String query);
 
