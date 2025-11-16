@@ -32,8 +32,6 @@ const Map = () => {
     const [allRecords, setAllRecords] = useState<RecordList>([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [searchResults, setSearchResults] = useState<RecordList>([]);
-    const popupRef = useRef<Popup | null>(null);
-
 
     // Fetch records
     useEffect(() => {
