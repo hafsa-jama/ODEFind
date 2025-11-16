@@ -172,7 +172,7 @@ class RecordControllerTest {
     void getAllRecordsListWithFilter() throws Exception {
 
         RecordSummary record = new RecordSummaryTest("12b", 3, 3,
-                    23.25, 43.54);
+                    23.25, 43.54,"School name");
 
         when(recordService.getAllRecords("ON", null, null)).thenReturn(List.of(record));
 
