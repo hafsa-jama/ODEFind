@@ -32,7 +32,7 @@ const Map = () => {
     const [allRecords, setAllRecords] = useState<RecordList>([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [searchResults, setSearchResults] = useState<RecordList>([]);
-    const [justSelected, setJustSelected] = useState(false);
+    const justSelectedRef = useRef(false);
 
 
     // Fetch records
@@ -159,10 +159,10 @@ const Map = () => {
     useEffect(() => {
 
         // Skip search after selecting a suggestion
-        if (justSelected) {
-            setJustSelected(false);
-        return;  
-    }
+        if (justSelectedRef.current) {
+            justSelectedRef.current = false;
+            return;  
+        }
         const q = searchQuery.trim();
 
         // If input empty, clear suggestions
@@ -191,8 +191,8 @@ const Map = () => {
         const rec = searchResults.find(r => r.id === suggestion.id);
         if (!rec) {return;}
 
-        setJustSelected(true)
-
+        justSelectedRef.current = true;
+    
         const screenPoint = mapInstance.project([rec.xCoord, rec.yCoord]);
 
         setSelectedRecord({
