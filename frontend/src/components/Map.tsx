@@ -32,13 +32,18 @@ const Map = () => {
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
     const [allRecords, setAllRecords] = useState<RecordList>([]);
 
+    const [filter, setFilter] = useState<string>("");
+    const [numRecords, setNumRecords] = useState<number>(0);
+
     // Fetch records
     useEffect(() => {
         const updateRecords = async () => {
-            setAllRecords(await getAllRecords());
+            const newRecords = await getAllRecords(filter);
+            setAllRecords(newRecords);
+            setNumRecords(newRecords.length);
         };
         updateRecords();
-    }, []);
+    }, [filter]);
 
 
     useEffect(() => {
@@ -153,7 +158,7 @@ const Map = () => {
 
     return <div className="container">
         <div ref={mapContainer} id="map"/>
-        <FilterPanel />
+        <FilterPanel setFilter={setFilter} numValues={numRecords}/>
     </div>;
 };
 
