@@ -148,7 +148,9 @@ const Map = () => {
         // root unmount must be delayed to next render cycle.
         return () => {
             popup?.remove();
-            setTimeout(() => root.unmount(), 0);
+            if (root) {
+                setTimeout(() => root.unmount(), 0);
+            }
         };
     }, [mapInstance, selectedRecord]);
 
