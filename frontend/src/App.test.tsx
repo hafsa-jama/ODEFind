@@ -4,6 +4,6 @@ import App from "./App";
 
 test("renders title", () => {
     render(<App />);
-    const linkElement = screen.getByText(/ODEFind/i);
-    expect(linkElement).toBeInTheDocument();
+    const header = screen.getByRole("heading", { name: /ODEFind/i });
+    expect(header).toBeInTheDocument();
 });

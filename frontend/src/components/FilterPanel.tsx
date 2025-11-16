@@ -16,6 +16,23 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
     const [selectedCats, setSelectedCats] = useState<number[]>(facilityOptions.map(f => f[0]));
     const [frenchImmersionOnly, setFrenchImmersionOnly] = useState<number>(0);
 
+    const [open, setOpen] = useState(true);
+    const toggle = () => setOpen(prev => !prev);
+
+    const getLegend = (typeId: number) => {
+        if (typeId === 0 || typeId === 1 || typeId === 2 ){
+            return "dot-elementary";    
+        } 
+        if (typeId === 3){
+            return "dot-secondary";     
+        } 
+        if (typeId >= 4){
+            return "dot-postsecondary";   
+        }              
+        return "";
+    };
+    
+
     const handleTypeClick = (type: number) => {
         //Make a copy so it doesn't mutate state directly
         const updatedTypes = [...selectedCats];
@@ -71,51 +88,82 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
     
     return (
         <div className="filter-panel">
-            <h2 className="filter-title">Filters</h2>
-            <h3>{numValues} records displayed</h3>
-            {/*Province section */}
-            <div className="filter-section">
-                <div className="filter-section-title">Province</div>
-                <select
-                    className="filter-select"
-                    value={selectedProvince}
-                    onChange={(e) => setSelectedProvince(e.target.value)}>
-                    {provinceOptions.map((prov) => (
-                        <option key={prov[0]} value={prov[0]}>{prov[1]}</option>
-                    ))}
-                </select>
+    
+            <div className="filter-header" onClick={toggle}>
+                <span className="filter-header-title">ODEFIND</span>
             </div>
-            {/* Facility Type Checkboxes*/}
-            <div className="filter-section">
-                <div className="filter-section-title"> Facility Type </div>
-                <div className="filter-checkbox-list">
-                    {facilityOptions.map((type) => (
-                        <label key={type[0]} className="filter-checkbox">
-                            <input
-                                type="checkbox"
-                                checked={selectedCats.includes(type[0])}
-                                onChange={() => handleTypeClick(type[0])}
-                            />
-                            {type[1]}
-                        </label>
-                    ))}
-                </div>
+    
+            <div className="panel-content">
+                {open && (
+                    <div className="filter-inner">
+
+                        <h3 className="filter-subtitle">{numValues} records displayed</h3>
+    
+                        <h2 className="filter-title">Filter By</h2>
+    
+                        <div className="filter-section">
+                            <div className="filter-section-title">Province</div>
+                            <select
+                                className="filter-select"
+                                value={selectedProvince}
+                                onChange={(e) => setSelectedProvince(e.target.value)}
+                            >
+                                {provinceOptions.map((prov) => (
+                                    <option key={prov[0]} value={prov[0]}>
+                                        {prov[1]}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+    
+                        <div className="filter-section">
+                            <div className="filter-section-title">Facility Type</div>
+                            <div className="filter-checkbox-list">
+                                {facilityOptions.map((type) => (
+                                    <label key={type[0]} className="filter-checkbox">
+                                        <span className={`filter-color-dot ${getLegend(type[0])}`}></span>
+                                        <span className="filter-label-text">{type[1]}</span>
+                                        <input
+                                            type="checkbox"
+                                            checked={selectedCats.includes(type[0])}
+                                            onChange={() => handleTypeClick(type[0])}
+                                        />
+                                    </label>
+                                ))}
+
+                            </div>
+                        </div>
+    
+                        <div className="filter-section">
+                            <div className="filter-section-title">Language</div>
+                            <select
+                                className="filter-select"
+                                value={frenchImmersionOnly}
+                                onChange={(e) => setFrenchImmersionOnly(Number(e.target.value))}
+                            >
+                                {languageOptions.map((lang, i) => (
+                                    <option key={i} value={i}>
+                                        {lang}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+    
+                        <div className="filter-reset" onClick={resetFilter}>
+                            Reset filter
+                        </div>
+                    </div>
+                )}
             </div>
-            {/* French Immersion toggle */}
-            <div className="filter-section" style={{flexDirection: "row"}}>
-                <div className="filter-section-title">Language</div>
-                <select
-                    className="filter-select"
-                    value={frenchImmersionOnly}
-                    onChange={(e) => setFrenchImmersionOnly(Number(e.target.value))}>
-                    {languageOptions.map((lang, i) => <option key={i} value={i}>{lang}</option>)}
-                </select>
-            </div>
-            <div className="filter-reset" onClick={resetFilter}>
-                Reset filter
-            </div>
+    
+           
+            <button className="filter-bottom-toggle" onClick={toggle}>
+                {open ? "▲" : "▼"}
+            </button>
         </div>
     );
+    
+    
 };
 
 export default FilterPanel;
