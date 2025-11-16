@@ -27,4 +27,9 @@ public class RecordServiceImpl implements RecordService {
         return recordDao.findById(id).orElse(null);
     }
 
+    @Override
+    public Iterable<RecordSummary> searchRecords(String query) {
+        return recordDao.searchRecords(query);
+    }
+
 }
