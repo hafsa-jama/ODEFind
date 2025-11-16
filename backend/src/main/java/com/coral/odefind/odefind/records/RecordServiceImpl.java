@@ -1,5 +1,7 @@
 package com.coral.odefind.odefind.records;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,18 +15,33 @@ public class RecordServiceImpl implements RecordService {
     @Autowired
     private RecordDao recordDao;
 
-    public void setNotesDao(RecordDao recordsDao) {
+    public void setRecordDao(RecordDao recordsDao) {
         this.recordDao = recordsDao;
     }
 
     @Override
-    public Iterable<RecordSummary> getAllRecords() {
-        return recordDao.getAllRecords();
+    public Iterable<RecordSummary> getAllRecords(String province, 
+            Boolean french, List<Integer> categories) {
+
+        Integer catOne = null, catTwo = null, catThree = null, catFour = null, catFive = null;
+        
+        // since JPQL doesn't allow use of full SQL features and it doesn't appear
+        // results can be looped through, break the categories into 5 variables
+        if (categories != null) {
+            catOne = categories.size() > 0 ? categories.get(0) : null;
+            catTwo = categories.size() > 1 ? categories.get(1) : null;
+            catThree = categories.size() > 2 ? categories.get(2) : null;
+            catFour = categories.size() > 3 ? categories.get(3) : null;
+            catFive = categories.size() > 4 ? categories.get(4) : null;
+        }
+        
+        return this.recordDao.getAllRecords(province, french, catOne,
+            catTwo, catThree, catFour, catFive);
     }
 
     @Override
     public Record getRecordId(String id) {
-        return recordDao.findById(id).orElse(null);
+        return this.recordDao.findById(id).orElse(null);
     }
 
 }

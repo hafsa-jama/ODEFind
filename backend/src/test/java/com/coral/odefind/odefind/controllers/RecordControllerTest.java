@@ -108,20 +108,31 @@ class RecordControllerTest {
         when(recordService.getRecordId("56ib")).thenReturn(null);
 
         mockMvc.perform(get("/records/get/56ib")
-                 .contentType(MediaType.APPLICATION_JSON))
+                .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
     }
-        
+    
+    @Test
+    // test exception thrown branch
+    void returnByIdException() throws Exception {
+
+        when(recordService.getRecordId("56ib")).thenThrow(new RuntimeException("test"));
+
+        mockMvc.perform(get("/records/get/56ib")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+
+    }
     
 
     @Test
-    // test for a list with one RecordSummary
+    // test for a list with one RecordSummary - no filters
     void getAllRecordsListReturn() throws Exception {
         
         RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
                     23.25, 43.54);
 
-        when(recordService.getAllRecords()).thenReturn(List.of(record));
+        when(recordService.getAllRecords(null, null, null)).thenReturn(List.of(record));
 
         mockMvc.perform(get("/records/all"))
                 .andExpect(status().isOk())
@@ -134,16 +145,35 @@ class RecordControllerTest {
     }
 
     @Test
-    // test for an empty list
+    // test for an empty list - no filters
     void getAllRecordsEmptyReturn() throws Exception {
 
-        when(recordService.getAllRecords()).thenReturn(List.of());
+        when(recordService.getAllRecords(null, null, null)).thenReturn(List.of());
 
         mockMvc.perform(get("/records/all"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$").isEmpty());
 
+
+    }
+
+    @Test
+    // test for a list with one RecordSummary with a filter
+    void getAllRecordsListWithFilter() throws Exception {
+        
+        RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
+                    23.25, 43.54);
+
+        when(recordService.getAllRecords("ON", null, null)).thenReturn(List.of(record));
+
+        mockMvc.perform(get("/records/all?province=ON"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value("12b"))
+                .andExpect(jsonPath("$[0].iscedMin").value(3))
+                .andExpect(jsonPath("$[0].iscedMax").value(3))
+                .andExpect(jsonPath("$[0].xCoord").value(23.25))
+                .andExpect(jsonPath("$[0].yCoord").value(43.54));
 
     }
 
