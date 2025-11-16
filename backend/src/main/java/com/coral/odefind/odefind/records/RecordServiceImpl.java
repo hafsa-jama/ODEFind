@@ -1,6 +1,5 @@
 package com.coral.odefind.odefind.records;
 
-import java.util.Collections;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,14 +23,18 @@ public class RecordServiceImpl implements RecordService {
     public Iterable<RecordSummary> getAllRecords(String province, 
             Boolean french, List<Integer> categories) {
 
-        Integer minCat = null, maxCat = null;
+        Integer catOne = null, catTwo = null, catThree = null, catFour = null, catFive = null;
         
         if (categories != null) {
-            minCat = categories.isEmpty() ? null : Collections.min(categories);
-            maxCat = categories.isEmpty() ? null : Collections.max(categories);
+            catOne = categories.size() > 0 ? categories.get(0) : null;
+            catTwo = categories.size() > 1 ? categories.get(1) : null;
+            catThree = categories.size() > 2 ? categories.get(2) : null;
+            catFour = categories.size() > 3 ? categories.get(3) : null;
+            catFive = categories.size() > 4 ? categories.get(4) : null;
         }
         
-        return this.recordDao.getAllRecords(province, french, minCat, maxCat);
+        return this.recordDao.getAllRecords(province, french, catOne,
+            catTwo, catThree, catFour, catFive);
     }
 
     @Override
