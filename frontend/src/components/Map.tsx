@@ -31,6 +31,7 @@ const Map = () => {
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
     const [allRecords, setAllRecords] = useState<RecordList>([]);
     const [searchQuery, setSearchQuery] = useState("");
+    const [searchResults, setSearchResults] = useState<RecordList>([]);
     const popupRef = useRef<Popup | null>(null);
 
 
@@ -130,12 +131,6 @@ const Map = () => {
                 return;
             }
 
-            // Remove previous popup before creating new one
-            if (popupRef.current) {
-                popupRef.current.remove();
-                popupRef.current = null;
-            }
-
             // Render popup
             const markerEl = document.createElement("div");
             root = createRoot(markerEl);
@@ -148,77 +143,71 @@ const Map = () => {
             }).setDOMContent(markerEl)
                 .setLngLat([record.xCoord, record.yCoord])
                 .addTo(mapInstance);
-            popupRef.current = popup;
             popup.on("close", () => setSelectedRecord(null));
         };
         fetchAndPlacePopup();
         // Cleanup on unmount
         // root unmount must be delayed to next render cycle.
         return () => {
-            if (popup) {popup.remove();}
-            if (root) {setTimeout(() => root.unmount(), 0);}
+            popup?.remove();
+            setTimeout(() => root.unmount(), 0);
         };
     }, [mapInstance, selectedRecord]);
 
-    // Stores the last searched match ID
-    // Avoids flicker when user types
-    const lastSearchIdRef = useRef<string | null>(null);
-
     useEffect(() => {
-        if (!mapInstance) {return;}
+        const q = searchQuery.trim();
 
-        // When user clears search input, popup is closed 
-        if (searchQuery.trim() === "") {
-            setSelectedRecord(null);
-        
-            if (popupRef.current) {
-                popupRef.current.remove();
-                popupRef.current = null;
-            }
-
-            // Reset last matched ID
-            lastSearchIdRef.current = null;
+        // If input empty, clear suggestions
+        if (q === "") {
+            setSearchResults([]);
             return;
         }
 
         const doSearch = async () => {
-            const results = await searchRecords(searchQuery);
-
-            // If nothing matches, close popup
-            if (results.length === 0) {
-                setSelectedRecord(null);
-                lastSearchIdRef.current = null;
-                return;
+            try {
+                const results = await searchRecords(q);
+                setSearchResults(results);
+            } catch (e) {
+                //console.error("Search failed:", e);
+                setSearchResults([]);
             }
-
-            const match = results[0];
-
-            // we check our ref value to see if it's the same as last time
-            if (lastSearchIdRef.current === match.id) {
-                return; // skip repeat updates
-            }
-
-            // Save this ID so next search knows it's the same match
-            lastSearchIdRef.current = match.id;
-
-            // Convert map coordinates to screen position
-            const screenPoint = mapInstance.project([match.xCoord, match.yCoord]);
-
-            // Update popup target
-            setSelectedRecord({
-                id: match.id,
-                location: new Point(screenPoint.x, screenPoint.y)
-            });
         };
 
         doSearch();
+    }, [searchQuery]);
 
-    }, [searchQuery, mapInstance]);
+    const handleSelectSuggestion = (suggestion: { id: string; label: string }) => {
+        if (!mapInstance) {return;}
 
+        // Find the matching record from searchResults
+        const rec = searchResults.find(r => r.id === suggestion.id);
+        if (!rec) {return;}
+
+        const screenPoint = mapInstance.project([rec.xCoord, rec.yCoord]);
+
+        setSelectedRecord({
+            id: rec.id,
+            location: new Point(screenPoint.x, screenPoint.y)
+        });
+
+        // Put chosen text into the input
+        setSearchQuery(suggestion.label);
+
+        // Hide suggestions dropdown
+        setSearchResults([]);
+    };
 
     return ( 
         <div className="container">
-            <SearchBar value={searchQuery} onChange={setSearchQuery} />
+            <SearchBar
+                value={searchQuery}
+                onChange={setSearchQuery}
+                suggestions={searchResults.map((r) => ({
+                    id: r.id,
+                    label:  r.name
+                }))}
+                onSelect={handleSelectSuggestion}
+            />
             <div ref={mapContainer} id="map"/>
         </div>
 

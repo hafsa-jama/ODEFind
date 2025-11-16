@@ -7,9 +7,14 @@
   z-index: 9999;
 }
 
+.search-inner {
+  width: 100%;
+  position: relative; 
+}
+
 .search-input {
   width: 100%;
-  padding: 10px 38px 10px 16px;
+  padding: 10px 24px 10px 16px;
   font-size: 0.9rem;
   background: #ffffff;
   border: none;
@@ -26,7 +31,7 @@
 
 .reset-btn {
   position: absolute;
-  right: 2px;        
+  right: 0px;        
   top: 50%;
   transform: translateY(-50%);
   background: none;
@@ -41,3 +46,30 @@
 .reset-btn:hover {
   color: #000;       
 }
+
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin-top: 4px;
+  padding: 4px 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 10000;
+}
+
+.search-suggestion-item {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.search-suggestion-item:hover {
+  background: #f3f3f3;
+}
+

@@ -47,5 +47,5 @@ export const fakeRecords: Record[] = [
 ];
 
 export const getFakeMapList = (): RecordList => fakeRecords.map(
-    (r): PartialRecord => ({id: r.id, iscedMax: r.iscedMax, iscedMin: r.iscedMin, xCoord: r.xCoord, yCoord: r.yCoord})
+    (r): PartialRecord => ({id: r.id, name: r.name, iscedMax: r.iscedMax, iscedMin: r.iscedMin, xCoord: r.xCoord, yCoord: r.yCoord})
 );
