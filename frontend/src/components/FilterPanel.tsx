@@ -78,7 +78,7 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
                 <div className="filter-section-title">Province</div>
                 <select
                     className="filter-select"
-                    value={selectedProvince ?? "All provinces"}
+                    value={selectedProvince}
                     onChange={(e) => setSelectedProvince(e.target.value)}>
                     {provinceOptions.map((prov) => (
                         <option key={prov[0]} value={prov[0]}>{prov[1]}</option>
