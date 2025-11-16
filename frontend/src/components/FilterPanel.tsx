@@ -96,9 +96,10 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
             <div className="panel-content">
                 {open && (
                     <div className="filter-inner">
+
+                        <h3 className="filter-subtitle">{numValues} records displayed</h3>
     
                         <h2 className="filter-title">Filter By</h2>
-                        <h3 className="filter-subtitle">{numValues} records displayed</h3>
     
                         <div className="filter-section">
                             <div className="filter-section-title">Province</div>
