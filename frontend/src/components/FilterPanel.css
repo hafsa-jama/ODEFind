@@ -153,3 +153,11 @@
 .filter-bottom-toggle:hover {
     background: #f3f3f3;
 }
+
+.filter-reset {
+    cursor: pointer;
+    background-color: #d8d8d8;
+    margin-top: 20px;
+    padding: 5px;
+    border-radius: 10px;
+}

@@ -1,45 +1,27 @@
-import React, {useState} from "react";
+import React, {useCallback, useEffect, useMemo, useState} from "react";
 import "./FilterPanel.css";
+import {iscedDisplayStrings, provinces} from "../types";
 
-const provinces = [
-    "All provinces",
-    "Alberta",
-    "British Columbia",
-    "Manitoba",
-    "New Brunswick",
-    "Newfoundland and Labrador",
-    "Nova Scotia",
-    "Ontario",
-    "Prince Edward Island",
-    "Quebec",
-    "Saskatchewan",
-    "Northwest Territories",
-    "Nunavut",
-    "Yukon",
+const languageOptions = [
+    "Any",
+    "English-only",
+    "French Immersion"
 ];
 
-const facilityTypes = [
-    "Early Childhood Education",
-    "Elementary School",
-    "Middle School",
-    "High School",
-    "Post-Secondary (College or Vocational)",
-];
+const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void; numValues: number}) => {
+    const provinceOptions = useMemo(() => [["all", "All provinces"]].concat(Object.entries(provinces)), []);
+    const facilityOptions: [number, string][] = useMemo(() => iscedDisplayStrings.map((val, i) => [i, val]), []);
 
-const FilterPanel: React.FC = () => {
-    //Only visual - state is local and isn't connected to the map logic currently
-    const [selectedProvince, setSelectedProvince] = useState("All provinces");
-    const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
-    const [frenchImmersionOnly, setFrenchImmersionOnly] = useState(false);
+    const [selectedProvince, setSelectedProvince] = useState<string>("all");
+    const [selectedCats, setSelectedCats] = useState<number[]>(facilityOptions.map(f => f[0]));
+    const [frenchImmersionOnly, setFrenchImmersionOnly] = useState<number>(0);
 
     const [open, setOpen] = useState(true);
     const toggle = () => setOpen(prev => !prev);
 
-
-
-    const handleTypeClick = (type: string) => {
+    const handleTypeClick = (type: number) => {
         //Make a copy so it doesn't mutate state directly
-        const updatedTypes = [...selectedTypes];
+        const updatedTypes = [...selectedCats];
 
         //if type already select, remove it
         if (updatedTypes.includes(type)) {
@@ -50,22 +32,59 @@ const FilterPanel: React.FC = () => {
         else{
             updatedTypes.push(type);
         }
-        setSelectedTypes(updatedTypes);
-
+        setSelectedCats(updatedTypes);
     };
+
+    useEffect(() => {
+        // Generate filter arg with the format:
+        // province=AB&category=x,y,z&french=1
+        let filter = "";
+        if (selectedProvince !== "all") {
+            filter = `province=${selectedProvince}`;
+        }
+        if (selectedCats.length && selectedCats.length < facilityOptions.length) {
+            if (filter.length) {
+                filter += "&";
+            }
+            filter += "category=";
+            selectedCats.forEach((c) => filter += `${c},`);
+            filter = filter.slice(0, filter.length-1);
+        }
+        if (frenchImmersionOnly) {
+            if (filter.length) {
+                filter += "&";
+            }
+            filter += `french=${frenchImmersionOnly-1}`;
+        }
+        setFilter(filter);
+    }, [
+        facilityOptions.length,
+        frenchImmersionOnly,
+        provinceOptions.length,
+        selectedCats,
+        selectedProvince,
+        setFilter
+    ]);
+
+    const resetFilter = useCallback(() => {
+        setSelectedProvince("all");
+        setFrenchImmersionOnly(0);
+        setSelectedCats(facilityOptions.map(f => f[0]));
+    }, [facilityOptions]);
     
     return (
         <div className="filter-panel">
+    
+            <div className="filter-header" onClick={toggle}>
+                <span className="filter-header-title">ODEFIND</span>
+            </div>
+    
             <div className="panel-content">
-    
-                <div className="filter-header" onClick={toggle}>
-                    <span className="filter-header-title">ODEFIND</span>
-                </div>
-    
                 {open && (
                     <div className="filter-inner">
     
                         <h2 className="filter-title">Filter By</h2>
+                        <h3 className="filter-subtitle">{numValues} records displayed</h3>
     
                         <div className="filter-section">
                             <div className="filter-section-title">Province</div>
@@ -74,9 +93,9 @@ const FilterPanel: React.FC = () => {
                                 value={selectedProvince}
                                 onChange={(e) => setSelectedProvince(e.target.value)}
                             >
-                                {provinces.map((prov) => (
-                                    <option key={prov} value={prov}>
-                                        {prov}
+                                {provinceOptions.map((prov) => (
+                                    <option key={prov[0]} value={prov[0]}>
+                                        {prov[1]}
                                     </option>
                                 ))}
                             </select>
@@ -85,13 +104,13 @@ const FilterPanel: React.FC = () => {
                         <div className="filter-section">
                             <div className="filter-section-title">Facility Type</div>
                             <div className="filter-checkbox-list">
-                                {facilityTypes.map((type) => (
-                                    <label key={type} className="filter-checkbox">
-                                        <span>{type}</span>
+                                {facilityOptions.map((type) => (
+                                    <label key={type[0]} className="filter-checkbox">
+                                        <span>{type[1]}</span>
                                         <input
                                             type="checkbox"
-                                            checked={selectedTypes.includes(type)}
-                                            onChange={() => handleTypeClick(type)}
+                                            checked={selectedCats.includes(type[0])}
+                                            onChange={() => handleTypeClick(type[0])}
                                         />
                                     </label>
                                 ))}
@@ -99,32 +118,34 @@ const FilterPanel: React.FC = () => {
                         </div>
     
                         <div className="filter-section">
-                            <div className="filter-section-title">Other</div>
-                            <label className="filter-checkbox">
-                                <span>French Immersion</span>
-                                <input
-                                    type="checkbox"
-                                    checked={frenchImmersionOnly}
-                                    onChange={() =>
-                                        setFrenchImmersionOnly(!frenchImmersionOnly)
-                                    }
-                                />
-                            </label>
+                            <div className="filter-section-title">Language</div>
+                            <select
+                                className="filter-select"
+                                value={frenchImmersionOnly}
+                                onChange={(e) => setFrenchImmersionOnly(Number(e.target.value))}
+                            >
+                                {languageOptions.map((lang, i) => (
+                                    <option key={i} value={i}>
+                                        {lang}
+                                    </option>
+                                ))}
+                            </select>
                         </div>
     
+                        <div className="filter-reset" onClick={resetFilter}>
+                            Reset filter
+                        </div>
                     </div>
                 )}
-    
             </div>
     
-            <button
-                className="filter-bottom-toggle"
-                onClick={toggle}
-            >
+           
+            <button className="filter-bottom-toggle" onClick={toggle}>
                 {open ? "▲" : "▼"}
             </button>
         </div>
     );
+    
     
 };
 

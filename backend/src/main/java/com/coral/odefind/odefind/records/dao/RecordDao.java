@@ -5,11 +5,33 @@ import com.coral.odefind.odefind.records.models.RecordSummary;
 
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
 
 public interface RecordDao extends CrudRepository<Record, String> {
 
-    @Query("SELECT r.id AS id, r.iscedMin AS iscedMin, r.iscedMax as iscedMax, " + 
-            " r.xCoord AS xCoord, r.yCoord AS yCoord FROM Record r")
-    Iterable<RecordSummary> getAllRecords();
+    @Query("""
+        SELECT r.id AS id, r.iscedMin as iscedMin, r.iscedMax AS iscedMax, 
+        r.xCoord AS xCoord, r.yCoord AS yCoord
+        FROM Record r
+        WHERE (:province IS NULL OR r.province = :province)
+          AND (:french IS NULL OR r.french = :french)
+          AND (
+                (:catOne IS NOT NULL AND :catOne BETWEEN r.iscedMin AND r.iscedMax)
+                OR (:catTwo IS NOT NULL AND :catTwo BETWEEN r.iscedMin AND r.iscedMax)
+                OR (:catThree IS NOT NULL AND :catThree BETWEEN r.iscedMin AND r.iscedMax)
+                OR (:catFour IS NOT NULL AND :catFour BETWEEN r.iscedMin AND r.iscedMax)
+                OR (:catFive IS NOT NULL AND :catFive BETWEEN r.iscedMin AND r.iscedMax)
+                OR (:catOne IS NULL AND :catTwo IS NULL AND :catThree IS NULL 
+                    AND :catFour IS NULL AND :catFive IS NULL)
+            )
+            """)
+    Iterable<RecordSummary> getAllRecords (
+            @Param("province") String province,
+            @Param("french") Boolean french,
+            @Param("catOne") Integer catOne,
+            @Param("catTwo") Integer catTwo,
+            @Param("catThree") Integer catThree,
+            @Param("catFour") Integer catFour,
+            @Param("catFive") Integer catFive);
 
 }
