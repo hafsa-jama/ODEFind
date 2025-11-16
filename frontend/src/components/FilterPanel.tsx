@@ -19,6 +19,20 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
     const [open, setOpen] = useState(true);
     const toggle = () => setOpen(prev => !prev);
 
+    const getLegend = (typeId: number) => {
+        if (typeId === 0 || typeId === 1 || typeId === 2 ){
+            return "dot-elementary";    
+        } 
+        if (typeId === 3){
+            return "dot-secondary";     
+        } 
+        if (typeId >= 4){
+            return "dot-postsecondary";   
+        }              
+        return "";
+    };
+    
+
     const handleTypeClick = (type: number) => {
         //Make a copy so it doesn't mutate state directly
         const updatedTypes = [...selectedCats];
@@ -104,16 +118,18 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
                         <div className="filter-section">
                             <div className="filter-section-title">Facility Type</div>
                             <div className="filter-checkbox-list">
-                                {facilityOptions.map((type) => (
-                                    <label key={type[0]} className="filter-checkbox">
-                                        <span>{type[1]}</span>
-                                        <input
-                                            type="checkbox"
-                                            checked={selectedCats.includes(type[0])}
-                                            onChange={() => handleTypeClick(type[0])}
-                                        />
-                                    </label>
-                                ))}
+                            {facilityOptions.map((type) => (
+                                <label key={type[0]} className="filter-checkbox">
+                                    <span className={`filter-color-dot ${getLegend(type[0])}`}></span>
+                                    <span className="filter-label-text">{type[1]}</span>
+                                    <input
+                                        type="checkbox"
+                                        checked={selectedCats.includes(type[0])}
+                                        onChange={() => handleTypeClick(type[0])}
+                                    />
+                                </label>
+                            ))}
+
                             </div>
                         </div>
     
