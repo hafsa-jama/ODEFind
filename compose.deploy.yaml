@@ -66,6 +66,7 @@ services:  # Defines the services that make up the application
       - "3000:3000"  # Exposes port 3000 on the host and maps it to port 3000 in the container
     environment:  # Environment variable for the React service
       - BACKEND_PROXY=http://backend:8080  # The URL to the backend Spring service
+      - IS_PROD=1
     networks:  # Network the React service is connected to
       - backend-frontend  # Network for communicating with the backend service
       - swag-frontend # Network to allow reverse proxy to communicate with frontend
