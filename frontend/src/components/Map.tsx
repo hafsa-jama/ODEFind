@@ -295,7 +295,7 @@ const Map = () => {
         const doSearch = async () => {
             try {
                 const results = await searchRecords(q);
-                setSearchResults(results);
+                setSearchResults(results ?? "");
             } catch (e) {
                 //console.error("Search failed:", e);
                 setSearchResults([]);
