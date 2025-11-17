@@ -1,8 +1,7 @@
 import {Record, RecordList} from "../types";
+import {API_URL} from "./serviceEnv";
 
-const API_URL = process.env.NODE_ENV === "development"
-    ? "http://localhost:8080/records"
-    : "/records";
+
 
 export const getAllRecords = async (filter: string): Promise<RecordList> => {
     const response = await fetch( `${API_URL}/all?${filter}`);
