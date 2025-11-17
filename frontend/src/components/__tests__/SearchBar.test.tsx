@@ -2,7 +2,6 @@ import React from "react";
 import "@testing-library/jest-dom";
 import { render, fireEvent, screen } from "@testing-library/react";
 import SearchBar from "../SearchBar";
-import { searchRecords } from "../../service/api";
 
 jest.mock("../../service/api", () => ({
     searchRecords: jest.fn(),
@@ -43,8 +42,8 @@ describe("SearchBar Component", () => {
         const input = screen.getByPlaceholderText("Search school...");
         fireEvent.change(input, { target: { value: "Test" } });
 
-       expect(handleChange).toHaveBeenCalledTimes(1);
-       expect(handleChange).toHaveBeenCalledWith("Test");
+        expect(handleChange).toHaveBeenCalledTimes(1);
+        expect(handleChange).toHaveBeenCalledWith("Test");
     });
 });
 
@@ -58,13 +57,13 @@ test("Renders suggestion list when searching", () => {
     ];
 
     render(
-            <SearchBar
-                value=""
-                onChange={jest.fn()}
-                suggestions={suggestions}
-                onSelect={handleChange}
-            />
-        );
+        <SearchBar
+            value=""
+            onChange={jest.fn()}
+            suggestions={suggestions}
+            onSelect={handleChange}
+        />
+    );
  
     fireEvent.click(screen.getByText("Test School 2"));
 
