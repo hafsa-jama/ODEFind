@@ -16,8 +16,5 @@ COPY . .
 # Expose the port the app runs on
 EXPOSE 3000
 
-# Set production to false by default. This is overriden in compose.deploy.yaml
-ENV IS_PROD=0
-
 # Define the command to run the app using react-scripts
 CMD ["npm", "start"]
