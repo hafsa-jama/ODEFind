@@ -322,7 +322,7 @@ const Map = () => {
         });
 
         // Put chosen text into the input
-        setSearchQuery(suggestion.label);
+        setSearchQuery(suggestion.label ?? "");
 
         // Hide suggestions dropdown
         setSearchResults([]);
