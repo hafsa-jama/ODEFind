@@ -1,6 +1,6 @@
 import {Record, RecordList} from "../types";
 
-const API_URL = process.env.NODE_ENV === "development"
+const API_URL = process.env.IS_PROD
     ? "http://localhost:8080/records"
     : "/records";
 

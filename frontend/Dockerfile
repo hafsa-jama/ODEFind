@@ -16,5 +16,8 @@ COPY . .
 # Expose the port the app runs on
 EXPOSE 3000
 
+# Set production to true
+ENV IS_PROD=1
+
 # Define the command to run the app using react-scripts
 CMD ["npm", "start"]
