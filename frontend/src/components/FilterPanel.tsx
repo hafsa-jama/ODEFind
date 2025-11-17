@@ -105,6 +105,7 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
                             <div className="filter-section-title">Province</div>
                             <select
                                 className="filter-select"
+                                id="province-select"
                                 value={selectedProvince}
                                 onChange={(e) => setSelectedProvince(e.target.value)}
                             >
@@ -139,6 +140,7 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
                             <select
                                 className="filter-select"
                                 value={frenchImmersionOnly}
+                                id="language-select"
                                 onChange={(e) => setFrenchImmersionOnly(Number(e.target.value))}
                             >
                                 {languageOptions.map((lang, i) => (

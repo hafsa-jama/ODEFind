@@ -4,6 +4,8 @@ import { render, waitFor } from "@testing-library/react";
 import Map from "../Map";
 import { getAllRecords, getRecord } from "../../service/api";
 import { fakeRecords } from "../../fake/fakeRecords";
+import FilterPanel from "../FilterPanel";
+import {userEvent} from "@testing-library/user-event";
 
 // Mock the parts of our app that interact with external data.
 // We’re isolating the component, so these functions will be faked.
@@ -64,4 +66,53 @@ test("handles clicking a marker with no data", async () => {
     await waitFor(() => {
         expect(getAllRecords).toHaveBeenCalledTimes(1);
     });
+});
+
+test("handles filtering by category, language and province at the same time", async () => {
+    const mockSetter = jest.fn();
+
+    render(<FilterPanel setFilter={mockSetter} numValues={0} />);
+
+    // Filter by Alberta
+    const provinceSelector = document.getElementById("province-select");
+    expect(provinceSelector).toBeInTheDocument();
+    if (provinceSelector) {
+        await userEvent.selectOptions(provinceSelector, "AB");
+    }
+
+    expect(mockSetter).toHaveBeenCalledWith("province=AB");
+
+    // Filter by everything except elementary
+    const checkboxes = document.querySelectorAll(".filter-checkbox");
+    const elementary = Array.from(checkboxes).find(l => l.textContent.includes("Elementary"));
+    expect(elementary).toBeInTheDocument();
+    if (elementary) {
+        await userEvent.click(elementary);
+    }
+
+    // Filter by english schools
+
+    const frenchSelector = document.getElementById("language-select");
+    expect(frenchSelector).toBeInTheDocument();
+    if (frenchSelector) {
+        await userEvent.selectOptions(frenchSelector, "1");
+    }
+
+    expect(mockSetter).toHaveBeenCalledWith("province=AB&category=0,2,3,4&french=0");
+});
+
+test("handles not using a filter", async () => {
+    const mockSetter = jest.fn();
+
+    render(<FilterPanel setFilter={mockSetter} numValues={0} />);
+
+    // Filter by Alberta, then undo filter.
+    const provinceSelector = document.getElementById("province-select");
+    expect(provinceSelector).toBeInTheDocument();
+    if (provinceSelector) {
+        await userEvent.selectOptions(provinceSelector, "AB");
+        await userEvent.selectOptions(provinceSelector, "all");
+    }
+
+    expect(mockSetter).toHaveBeenCalledWith("");
 });
