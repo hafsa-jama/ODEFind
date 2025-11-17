@@ -10,26 +10,58 @@ import "./Map.css";
 import {getAllRecords, getRecord, searchRecords} from "../service/api";
 import SearchBar from "./SearchBar";
 
+import FilterPanel from "./FilterPanel";
 
 const InfoPopup = ({record}:{record: Record}) => {
-    return <div className="info-popup">
-        <h2>{record.name}</h2>
-        <p>
-            {iscedDisplayStrings[record.iscedMin]}<br/>
-            {iscedDisplayStrings[record.iscedMax]}<br/>
-            {record.authName}<br/>
-            {record.locality}<br/>
-            {record.address}<br/>
-            {record.french && "French Immersion"}
-        </p>
-    </div>;
+    return (
+        <div className="info-popup">
+            <div className="popup-header">{record.name}</div>
+
+            <div className="popup-row">
+                <span className="popup-label">Level:</span>
+                <span className="popup-value">
+                    {iscedDisplayStrings[record.iscedMin]} – {iscedDisplayStrings[record.iscedMax]}
+                </span>
+            </div>
+
+            <div className="popup-row">
+                <span className="popup-label">Board:</span>
+                <span className="popup-value">{record.authName || "-"}</span>
+            </div>
+
+            <div className="popup-row">
+                <span className="popup-label">Location:</span>
+                <span className="popup-value">{record.locality || "-"}</span>
+            </div>
+
+            <div className="popup-row">
+                <span className="popup-label">Address:</span>
+                <span className="popup-value">{record.address || "-"}</span>
+            </div>
+
+            {record.french && (
+                <div className="popup-row">
+                    <span className="popup-label">Program:</span>
+                    <span className="popup-value">French Immersion</span>
+                </div>
+            )}
+        </div>
+    );
 };
+
+
 
 const Map = () => {
     const mapContainer = useRef<HTMLDivElement | null>(null);
     const [selectedRecord, setSelectedRecord] = useState<{id: string; location: Point} | null>(null);
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
     const [allRecords, setAllRecords] = useState<RecordList>([]);
+    const [mapLoaded, setMapLoaded] = useState(false);
+
+
+
+    const [filter, setFilter] = useState<string>("");
+    const [numRecords, setNumRecords] = useState<number>(0);
     const [searchQuery, setSearchQuery] = useState("");
     const [searchResults, setSearchResults] = useState<RecordList>([]);
     const justSelectedRef = useRef(false);
@@ -38,10 +70,12 @@ const Map = () => {
     // Fetch records
     useEffect(() => {
         const updateRecords = async () => {
-            setAllRecords(await getAllRecords());
+            const newRecords = await getAllRecords(filter);
+            setAllRecords(newRecords);
+            setNumRecords(newRecords.length);
         };
         updateRecords();
-    }, []);
+    }, [filter]);
 
 
     useEffect(() => {
@@ -52,7 +86,8 @@ const Map = () => {
         // Create map centered and bound to canada.
         const map = new maplibregl.Map({
             container: mapContainer.current,
-            style: "https://demotiles.maplibre.org/style.json",
+            // Changing map template
+            style: "https://tiles.stadiamaps.com/styles/outdoors.json",
             center: [-96, 58],
             zoom: 3.3,
             maxBounds: [
@@ -66,6 +101,120 @@ const Map = () => {
         const nav = new maplibregl.NavigationControl();
         map.addControl(nav, "bottom-right");
 
+        
+        // Adding coordinate data to the map
+        // TODO: Add province colours
+        map.on("load", () => {
+            map.addSource("provinces", {
+                type: "geojson",
+                data: "https://raw.githubusercontent.com/codeforgermany/click_that_hood/master/public/data/canada.geojson"
+            });
+            
+            map.addLayer({
+                id: "province-fill",
+                type: "fill",
+                source: "provinces",
+                paint: {
+                    "fill-color": [
+                        "match",
+                        ["get", "name"],
+                        "Ontario", "#ff9999",
+                        "Quebec", "#ffd699",
+                        "British Columbia", "#f2aaa7",
+                        "Alberta", "#9cff99",
+                        "Manitoba", "#d5bdfb",
+                        "Saskatchewan", "#f7c6ff",
+                        "Nova Scotia", "#cce5ff",
+                        "New Brunswick", "#ffe6cc",
+                        "Newfoundland and Labrador", "#f2ccff",
+                        "Prince Edward Island", "#ffccf2",
+                        "Yukon Territory", "#b0c5e8",
+                        "Northwest Territories", "#f0e8a1",
+                        "Nunavut", "#e6e6ff",
+                        "#cccccc"
+                    ],
+                    "fill-opacity": 0.5
+                }
+            });
+            
+            map.addLayer({
+                id: "province-outline",
+                type: "line",
+                source: "provinces",
+                paint: {
+                    "line-color": "#333",
+                    "line-width": 1.2
+                }
+            });
+            
+            
+            map.addSource("records", {
+                type: "geojson",
+                data: {
+                    type: "FeatureCollection",
+                    features: []
+                }
+            });
+
+            map.addLayer({
+                id: "record-layer",
+                type: "circle",
+                source: "records",
+                paint: {
+                    "circle-radius": [
+                        "interpolate",
+                        ["linear"],
+                        ["zoom"],
+                        2, 5,   
+                        5, 7,  
+                        7, 9, 
+                        10, 14  
+                    ],                    
+                    "circle-color": [
+                        "case",
+                        ["<=", ["get", "iscedMin"], 1], // Elementary: blue
+                        "#7746e0",
+                        ["<=", ["get", "iscedMax"], 3], // High school: orange
+                        "#db7127",
+                        [">=", ["get", "iscedMin"], 4], // Post-secondary: green
+                        "#0aa672", 
+                        "#484b52" // Outliers : grey
+                    ],
+                    "circle-stroke-color": "#fffff4",
+                    "circle-stroke-width": 3,
+                },
+            });
+
+            
+            setMapLoaded(true); 
+        });
+
+        map.on("click", "record-layer", (e) => {
+            if (!e.features?.length) {
+                setSelectedRecord(null);
+                return;
+            }
+            setSelectedRecord({id: e.features[0].properties.id, location: e.point});
+        });
+
+        return () => map.remove();
+    }, []);
+   
+    // TODO: Fix the load flicker
+    // Seperating use effects for loading map, and retrieving data
+    useEffect(() => {
+
+        if (!mapInstance || !mapLoaded){
+            return;
+        } 
+
+        const data = mapInstance.getSource("records") as maplibregl.GeoJSONSource;
+        
+        // If no data, we exit
+        if (!data){
+            return;
+        } 
+    
         // Display records as markers on the map.
         // TODO: Color-code the values based on category
         const dataSource: FeatureCollection<Geometry, GeoJsonProperties> = {
@@ -84,36 +233,10 @@ const Map = () => {
             })),
         };
 
-        // Adding coordinate data to the map
-        map.on("load", () => {
-            map.addSource("records", {
-                type: "geojson",
-                data: dataSource,
-            });
-
-            map.addLayer({
-                id: "record-layer",
-                type: "circle",
-                source: "records",
-                paint: {
-                    "circle-radius": 7,
-                    "circle-color": "#cc3f35",
-                    "circle-stroke-color": "#fffff4",
-                    "circle-stroke-width": 3,
-                },
-            });
-        });
-
-        map.on("click", "record-layer", (e) => {
-            if (!e.features?.length) {
-                setSelectedRecord(null);
-                return;
-            }
-            setSelectedRecord({id: e.features[0].properties.id, location: e.point});
-        });
-
-        return () => map.remove();
-    }, [allRecords]);
+        data.setData(dataSource);
+    
+    }, [allRecords, mapInstance, mapLoaded]);
+    
 
 
     // Popup manager
@@ -219,6 +342,7 @@ const Map = () => {
                 onSelect={handleSelectSuggestion}
             />
             <div ref={mapContainer} id="map"/>
+            <FilterPanel setFilter={setFilter} numValues={numRecords}/>
         </div>
 
     );

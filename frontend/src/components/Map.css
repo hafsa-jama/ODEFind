@@ -1,19 +1,59 @@
+.info-popup {
+    width: 360px;   
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #d9d9d9;
+}
+
+.popup-header {
+    background: #3e8f0b;
+    color: white;
+    font-weight: 700;
+    padding: 12px 14px;
+    font-size: 15px;
+}
+
 .maplibregl-popup-content {
-    align-content: center;
-    padding: 15px;
-    border-radius: 30px;
-    border-width: 2px;
-    border-style: solid;
-    border-color: rgb(162, 248, 179);
+    padding: 0 !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25) !important;
+    border-radius: 8px !important;
+}
 
-    background-color: rgb(229, 255, 229);
+.popup-row {
+    display: grid;
+    grid-template-columns: 100px 1fr; 
+    padding: 10px 14px;
+    column-gap: 10px;
+    align-items: start;   
+    border-bottom: 1px solid #e8e8e8;
+}
 
-    h2 {
-        text-align: center;
-    }
+.popup-row:nth-child(odd) { 
+    background: #ffffff; 
+}
+.popup-row:nth-child(even) { 
+    background: #f7f7f7; 
+}
+
+.popup-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #444;
+    text-align: left;
+}
+
+.popup-value {
+    font-size: 13px;
+    color: #111;
+    font-weight: 500;
+    word-break: normal;
+    white-space: normal;
 }
 
 .container {
+    position: relative;
     height: 100vh;
     width: 100vw;
     overflow: hidden;
@@ -24,16 +64,3 @@
     }
 }
 
-.header {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    background-color: rgb(162, 248, 179);
-    padding: 5px 20px;
-    border-radius: 30px;
-
-    h1 {
-        font-weight: 700;
-        font-size: 25px
-    }
-}
