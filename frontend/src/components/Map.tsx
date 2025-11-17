@@ -7,7 +7,8 @@ import {iscedDisplayStrings, Record, RecordList} from "../types";
 import {createRoot, Root} from "react-dom/client";
 
 import "./Map.css";
-import {getAllRecords, getRecord} from "../service/api";
+import {getAllRecords, getRecord, searchRecords} from "../service/api";
+import SearchBar from "./SearchBar";
 
 import FilterPanel from "./FilterPanel";
 
@@ -61,6 +62,10 @@ const Map = () => {
 
     const [filter, setFilter] = useState<string>("");
     const [numRecords, setNumRecords] = useState<number>(0);
+    const [searchQuery, setSearchQuery] = useState("");
+    const [searchResults, setSearchResults] = useState<RecordList>([]);
+    const justSelectedRef = useRef(false);
+
 
     // Fetch records
     useEffect(() => {
@@ -253,6 +258,7 @@ const Map = () => {
             const markerEl = document.createElement("div");
             root = createRoot(markerEl);
             root.render(<InfoPopup record={record}/>);
+
             // Put the popup on the map
             popup = new Popup({
                 anchor: "bottom",
@@ -267,15 +273,77 @@ const Map = () => {
         // root unmount must be delayed to next render cycle.
         return () => {
             popup?.remove();
-            setTimeout(() => root.unmount(), 0);
+            setTimeout(() => root?.unmount(), 0);
         };
     }, [mapInstance, selectedRecord]);
 
+    useEffect(() => {
 
-    return <div className="container">
-        <div ref={mapContainer} id="map"/>
-        <FilterPanel setFilter={setFilter} numValues={numRecords}/>
-    </div>;
+        // Skip search after selecting a suggestion
+        if (justSelectedRef.current) {
+            justSelectedRef.current = false;
+            return;  
+        }
+        const q = searchQuery.trim();
+
+        // If input empty, clear suggestions
+        if (q === "") {
+            setSearchResults([]);
+            return;
+        }
+
+        const doSearch = async () => {
+            try {
+                const results = await searchRecords(q);
+                setSearchResults(results ?? "");
+            } catch (e) {
+                //console.error("Search failed:", e);
+                setSearchResults([]);
+            }
+        };
+
+        doSearch();
+    }, [searchQuery]);
+
+    const handleSelectSuggestion = (suggestion: { id: string; label: string }) => {
+        if (!mapInstance) {return;}
+
+        // Find the matching record from searchResults
+        const rec = searchResults.find(r => r.id === suggestion.id);
+        if (!rec) {return;}
+
+        justSelectedRef.current = true;
+    
+        const screenPoint = mapInstance.project([rec.xCoord, rec.yCoord]);
+
+        setSelectedRecord({
+            id: rec.id,
+            location: new Point(screenPoint.x, screenPoint.y)
+        });
+
+        // Put chosen text into the input
+        setSearchQuery(suggestion.label ?? "");
+
+        // Hide suggestions dropdown
+        setSearchResults([]);
+    };
+
+    return ( 
+        <div className="container">
+            <SearchBar
+                value={searchQuery}
+                onChange={setSearchQuery}
+                suggestions={searchResults.map((r) => ({
+                    id: r.id,
+                    label:  r.name
+                }))}
+                onSelect={handleSelectSuggestion}
+            />
+            <div ref={mapContainer} id="map"/>
+            <FilterPanel setFilter={setFilter} numValues={numRecords}/>
+        </div>
+
+    );
 };
 
 export default Map;

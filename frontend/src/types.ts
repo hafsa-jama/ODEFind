@@ -14,6 +14,7 @@ export type Record = {
 
 export type PartialRecord = {
     id: string;
+    name: string;
     iscedMax: number;
     iscedMin: number
     xCoord: number;
