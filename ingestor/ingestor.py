@@ -42,7 +42,7 @@ df["rule_name_fi"] = df["name_clean"].str.contains(
 
 # board/authority looks French or Francophone
 df["rule_board_french"] = df["board_clean"].str.contains(
-    r"CONSEIL|CATHOLIQUE|CATHOLIC|CENTRE DE SERVICES|COMMISSION SCOLAIRE|FRANCOPHONE|FRANCO",
+    r"CONSEIL|CATHOLIQUE|CENTRE DE SERVICES|COMMISSION SCOLAIRE|FRANCOPHONE|FRANCO",
     na=False,
     regex=True
 )
