@@ -19,7 +19,7 @@ def clean_text(s):
     if not isinstance(s, str):
         return ""
     s = s.upper() # make uppercase
-    s = s.strip() # make lowercase
+    s = s.strip() # removes any leading and trailing whitespaces
 
     # keep letters, numbers and spaces
     s = re.sub(r"[^A-Z0-9 ]", " ", s)
