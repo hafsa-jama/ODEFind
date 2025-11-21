@@ -15,6 +15,10 @@ public interface RecordDao extends CrudRepository<Record, String> {
         FROM Record r
         WHERE (:province IS NULL OR r.province = :province)
           AND (:french IS NULL OR r.french = :french)
+          AND (:hasCoords IS NULL OR r.hasCoords = :hasCoords)
+          AND (:validAddress IS NULL OR r.validAddress = :validAddress)
+          AND (:validIscedLevel IS NULL OR r.validIscedLevel = :validIscedLevel)
+          AND (:fiMissingFlag IS NULL OR r.fiMissingFlag = :fiMissingFlag)
           AND (
                 (:catOne IS NOT NULL AND :catOne BETWEEN r.iscedMin AND r.iscedMax)
                 OR (:catTwo IS NOT NULL AND :catTwo BETWEEN r.iscedMin AND r.iscedMax)
@@ -32,7 +36,11 @@ public interface RecordDao extends CrudRepository<Record, String> {
             @Param("catTwo") Integer catTwo,
             @Param("catThree") Integer catThree,
             @Param("catFour") Integer catFour,
-            @Param("catFive") Integer catFive);
+            @Param("catFive") Integer catFive,
+            @Param("hasCoords") Boolean hasCoords,
+            @Param("validAddress") Boolean validAddress,
+            @Param("validIscedLevel") Boolean validIscedLevel,
+            @Param("fiMissingFlag") Boolean fiMissingFlag);
 
     @Query("SELECT r.id AS id, r.iscedMin AS iscedMin, r.iscedMax as iscedMax, " + 
             " r.xCoord AS xCoord, r.yCoord AS yCoord, r.name AS name FROM Record r " +

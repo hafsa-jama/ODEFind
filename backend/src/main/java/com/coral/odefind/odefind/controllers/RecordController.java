@@ -35,9 +35,14 @@ public class RecordController {
     private @ResponseBody Iterable<RecordSummary> getAllRecords(
             @RequestParam(name = "province", required = false) String province,
             @RequestParam(name = "french", required = false) Boolean french,
-            @RequestParam(name = "category", required = false) List<Integer> categories) {
+            @RequestParam(name = "category", required = false) List<Integer> categories,
+            @RequestParam(name = "hasCoords", required = false) Boolean hasCoords,
+            @RequestParam(name = "validAddress", required = false) Boolean validAddress,
+            @RequestParam(name = "validIscedLevel", required = false) Boolean validIscedLevel,
+            @RequestParam(name = "fiMissingFlag", required = false) Boolean fiMissingFlag) {
 
-        return recordService.getAllRecords(province, french, categories);
+        return recordService.getAllRecords(province, french, categories, hasCoords,
+            validAddress, validIscedLevel, fiMissingFlag);
     }
 
     @GetMapping("/get/{id}")

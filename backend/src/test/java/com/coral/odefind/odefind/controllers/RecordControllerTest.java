@@ -146,7 +146,7 @@ class RecordControllerTest {
         RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
                     23.25, 43.54,"Kayla");
 
-        when(recordService.getAllRecords(null, null, null)).thenReturn(List.of(record));
+        when(recordService.getAllRecords(null, null, null, null, null, null, null)).thenReturn(List.of(record));
 
         mockMvc.perform(get("/records/all"))
                 .andExpect(status().isOk())
@@ -163,7 +163,7 @@ class RecordControllerTest {
     // test for an empty list - no filters
     void getAllRecordsEmptyReturn() throws Exception {
 
-        when(recordService.getAllRecords(null, null, null)).thenReturn(List.of());
+        when(recordService.getAllRecords(null, null, null, null, null, null, null)).thenReturn(List.of());
 
         mockMvc.perform(get("/records/all"))
                 .andExpect(status().isOk())
@@ -180,7 +180,7 @@ class RecordControllerTest {
         RecordSummary record = new RecordSummaryTest("12b", 3, 3,
                     23.25, 43.54,"School name");
 
-        when(recordService.getAllRecords("ON", null, null)).thenReturn(List.of(record));
+        when(recordService.getAllRecords("ON", null, null, null, null, null, null)).thenReturn(List.of(record));
 
         mockMvc.perform(get("/records/all?province=ON"))
                 .andExpect(status().isOk())

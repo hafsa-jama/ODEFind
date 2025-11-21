@@ -21,7 +21,8 @@ public class RecordServiceImpl implements RecordService {
 
     @Override
     public Iterable<RecordSummary> getAllRecords(String province, 
-            Boolean french, List<Integer> categories) {
+            Boolean french, List<Integer> categories, Boolean hasCoords,
+            Boolean validAddress, Boolean validIscedLevel, Boolean fiMissingFlag) {
 
         Integer catOne = null, catTwo = null, catThree = null, catFour = null, catFive = null;
         
@@ -36,7 +37,8 @@ public class RecordServiceImpl implements RecordService {
         }
         
         return this.recordDao.getAllRecords(province, french, catOne,
-            catTwo, catThree, catFour, catFive);
+            catTwo, catThree, catFour, catFive, hasCoords, validAddress,
+            validIscedLevel, fiMissingFlag);
     }
 
     @Override
