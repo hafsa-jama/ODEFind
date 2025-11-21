@@ -20,6 +20,11 @@ public class Record {
     private int iscedMax;
     private Double xCoord;
     private Double yCoord;
+    private Boolean hasCoords;
+    private Boolean validAddress;
+    private Boolean validIscedLevel;
+    private Boolean fiInferred;
+    private Boolean fiMissingFlag;
 
     public Record() {
         
@@ -28,7 +33,9 @@ public class Record {
     public Record(String id, String province, String authName, 
                         String name, String address, String locality,
                         Boolean french, int iscedMin, int iscedMax,
-                        Double xCoord, Double yCoord) {
+                        Double xCoord, Double yCoord, Boolean hasCoords,
+                        Boolean validAddress, Boolean validIscedLevel,
+                        Boolean fiInferred, Boolean fiMissingFlag) {
         this.id = id;
         this.province = province;
         this.authName = authName;
@@ -40,7 +47,11 @@ public class Record {
         this.iscedMax = iscedMax;
         this.xCoord = xCoord;
         this.yCoord = yCoord;
-
+        this.hasCoords = hasCoords;
+        this.validAddress = validAddress;
+        this.validIscedLevel = validIscedLevel;
+        this.fiInferred = fiInferred;
+        this.fiMissingFlag = fiMissingFlag;
     }
 
     public String getId() {
@@ -134,4 +145,43 @@ public class Record {
         this.yCoord = yCoord;
     }
 
+    public Boolean getHasCoords() {
+        return this.hasCoords;
+    }
+
+    public void setHasCoords(Boolean hasCoords) {
+        this.hasCoords = hasCoords;
+    }
+
+    public Boolean getValidAddress() {
+        return this.validAddress;
+    }
+
+    public void setValidAddress(Boolean validAddress) {
+        this.validAddress = validAddress;
+    }
+
+    public Boolean getValidIscedLevel() {
+        return this.validIscedLevel;
+    }
+
+    public void setValidIscedLevel(Boolean validIscedLevel) {
+        this.validIscedLevel = validIscedLevel;
+    }
+
+    public Boolean getFiInferred() {
+        return this.fiInferred;
+    }
+
+    public void setFiInferred(Boolean fiInferred) {
+        this.fiInferred = fiInferred;
+    }
+    
+    public Boolean getFiMissingFlag() {
+        return this.fiMissingFlag;
+    }
+
+    public void setFiMissingFlag(Boolean fiMissingFlag) {
+        this.fiMissingFlag = fiMissingFlag;
+    }
 }

@@ -87,7 +87,7 @@ class RecordControllerTest {
     void returnRecordId() throws Exception {
         //Set up a mock response
         Record mockRecord = new Record("1","ON","Ontario Board","Maple School","245 York St",
-                        "Toronto",false,0,1,24.67,87.05);
+                        "Toronto",false,0,1,24.67,87.05,true,true,true,true,false);
         when(recordService.getRecordId("1")).thenReturn(mockRecord);
 
         //API call
@@ -104,7 +104,13 @@ class RecordControllerTest {
                 .andExpect(jsonPath("$.iscedMin").value(0))
                 .andExpect(jsonPath("$.iscedMax").value(1))
                 .andExpect(jsonPath("$.xCoord").value(24.67))
-                .andExpect(jsonPath("$.yCoord").value(87.05));
+                .andExpect(jsonPath("$.yCoord").value(87.05))
+                .andExpect(jsonPath("$.hasCoords").value(true))
+                .andExpect(jsonPath("$.validAddress").value(true))
+                .andExpect(jsonPath("$.validIscedLevel").value(true))
+                .andExpect(jsonPath("$.fiInferred").value(true))
+                .andExpect(jsonPath("$.fiMissingFlag").value(false))
+                ;
                 
 
         verify(recordService).getRecordId("1");
