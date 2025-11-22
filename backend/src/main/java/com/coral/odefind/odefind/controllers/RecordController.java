@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.RecordService;
+import com.coral.odefind.odefind.records.models.CountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 
 import java.util.List;
@@ -65,4 +66,12 @@ public class RecordController {
     private @ResponseBody Iterable<RecordSummary> searchRecords(@RequestParam String query) {
         return recordService.searchRecords(query);
     }
+
+    @GetMapping("/count")
+    private @ResponseBody CountDTO getFacilityCounts(
+        @RequestParam(name="province", required = false) String province) {
+
+        return recordService.getFacilityCounts(province);
+    }
+    
 }

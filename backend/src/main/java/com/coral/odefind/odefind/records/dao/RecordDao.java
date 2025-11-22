@@ -1,5 +1,6 @@
 package com.coral.odefind.odefind.records.dao;
 
+import com.coral.odefind.odefind.records.models.CountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.records.models.RecordSummary;
 
@@ -46,5 +47,17 @@ public interface RecordDao extends CrudRepository<Record, String> {
             " r.xCoord AS xCoord, r.yCoord AS yCoord, r.name AS name FROM Record r " +
             " WHERE LOWER(r.name) LIKE LOWER(CONCAT('%', :query, '%'))")
     Iterable<RecordSummary> searchRecords(@Param("query") String query);
+
+    @Query("""
+        SELECT new com.coral.odefind.odefind.records.models.CountDTO(
+            SUM(CASE WHEN r.hasCoords = false THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.validAddress = false THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.validIscedLevel = false THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.fiMissingFlag = true THEN 1 ELSE 0 END)
+        )
+        FROM Record r
+        WHERE r.province = :province         
+            """)
+    CountDTO getFacilityCounts(@Param("province") String province);
 
 }
