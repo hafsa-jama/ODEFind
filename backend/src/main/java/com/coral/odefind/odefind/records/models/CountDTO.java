@@ -8,7 +8,7 @@ public class CountDTO {
     Long fiMissingCount;
 
     public CountDTO(Long missingCoordsCount, Long invalidAddressCount,
-        Long invalidIscedLevelCount, Long fiMissingCount) {
+            Long invalidIscedLevelCount, Long fiMissingCount) {
         this.missingCoordsCount = missingCoordsCount;
         this.invalidAddressCount = invalidAddressCount;
         this.invalidIscedLevelCount = invalidIscedLevelCount;
