@@ -68,10 +68,8 @@ public class RecordController {
     }
 
     @GetMapping("/count")
-    private @ResponseBody CountDTO getFacilityCounts(
-        @RequestParam(name = "province", required = false) String province) {
-
-        return recordService.getFacilityCounts(province);
+    private @ResponseBody List<CountDTO> getFacilityCounts() {
+        return recordService.getFacilityCounts();
     }
     
 }

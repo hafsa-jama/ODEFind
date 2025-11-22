@@ -53,8 +53,8 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public CountDTO getFacilityCounts(String province) {
-        return recordDao.getFacilityCounts(province);
+    public List<CountDTO> getFacilityCounts() {
+        return recordDao.getFacilityCounts();
     }
 
 }

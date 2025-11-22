@@ -2,17 +2,23 @@ package com.coral.odefind.odefind.records.models;
 
 public class CountDTO {
 
+    String province;
     Long missingCoordsCount;
     Long invalidAddressCount;
     Long invalidIscedLevelCount;
     Long fiMissingCount;
 
-    public CountDTO(Long missingCoordsCount, Long invalidAddressCount,
+    public CountDTO(String province, Long missingCoordsCount, Long invalidAddressCount,
             Long invalidIscedLevelCount, Long fiMissingCount) {
+        this.province = province;
         this.missingCoordsCount = missingCoordsCount;
         this.invalidAddressCount = invalidAddressCount;
         this.invalidIscedLevelCount = invalidIscedLevelCount;
         this.fiMissingCount = fiMissingCount;
+    }
+
+    public String getProvince() {
+        return this.province;
     }
 
     public Long getMissingCoordsCount() {

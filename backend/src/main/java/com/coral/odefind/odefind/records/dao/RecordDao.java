@@ -4,6 +4,8 @@ import com.coral.odefind.odefind.records.models.CountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.records.models.RecordSummary;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
@@ -50,14 +52,15 @@ public interface RecordDao extends CrudRepository<Record, String> {
 
     @Query("""
         SELECT new com.coral.odefind.odefind.records.models.CountDTO(
+            r.province,
             SUM(CASE WHEN r.hasCoords = false THEN 1 ELSE 0 END),
             SUM(CASE WHEN r.validAddress = false THEN 1 ELSE 0 END),
             SUM(CASE WHEN r.validIscedLevel = false THEN 1 ELSE 0 END),
             SUM(CASE WHEN r.fiMissingFlag = true THEN 1 ELSE 0 END)
         )
         FROM Record r
-        WHERE r.province = :province         
+        GROUP BY r.province   
             """)
-    CountDTO getFacilityCounts(@Param("province") String province);
+    List<CountDTO> getFacilityCounts();
 
 }

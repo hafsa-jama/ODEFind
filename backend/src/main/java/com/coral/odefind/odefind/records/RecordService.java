@@ -13,5 +13,5 @@ public interface RecordService {
             Boolean validAddress, Boolean validIscedLevel, Boolean fiMissingFlag);
     public Record getRecordId(String id);   
     public Iterable<RecordSummary> searchRecords(String query);
-    public CountDTO getFacilityCounts(String province);
+    public List<CountDTO> getFacilityCounts();
 }
