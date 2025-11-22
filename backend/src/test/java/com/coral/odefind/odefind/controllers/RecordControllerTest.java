@@ -257,18 +257,17 @@ class RecordControllerTest {
         when(recordService.getFacilityCounts()).thenReturn(countList);
 
         mockMvc.perform(get("/records/count"))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$[0].province").value("ON"))
-            .andExpect(jsonPath("$[0].missingCoordsCount").value(5L))
-            .andExpect(jsonPath("$[0].invalidAddressCount").value(2L))
-            .andExpect(jsonPath("$[0].invalidIscedLevelCount").value(3L))
-            .andExpect(jsonPath("$[0].fiMissingCount").value(4L))
-            .andExpect(jsonPath("$[1].province").value("MB"))
-            .andExpect(jsonPath("$[1].missingCoordsCount").value(3L))
-            .andExpect(jsonPath("$[1].invalidAddressCount").value(4L))
-            .andExpect(jsonPath("$[1].invalidIscedLevelCount").value(2L))
-            .andExpect(jsonPath("$[1].fiMissingCount").value(3L));
-
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].province").value("ON"))
+                .andExpect(jsonPath("$[0].missingCoordsCount").value(5L))
+                .andExpect(jsonPath("$[0].invalidAddressCount").value(2L))
+                .andExpect(jsonPath("$[0].invalidIscedLevelCount").value(3L))
+                .andExpect(jsonPath("$[0].fiMissingCount").value(4L))
+                .andExpect(jsonPath("$[1].province").value("MB"))
+                .andExpect(jsonPath("$[1].missingCoordsCount").value(3L))
+                .andExpect(jsonPath("$[1].invalidAddressCount").value(4L))
+                .andExpect(jsonPath("$[1].invalidIscedLevelCount").value(2L))
+                .andExpect(jsonPath("$[1].fiMissingCount").value(3L));
 
     }
 
