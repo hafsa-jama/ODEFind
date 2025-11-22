@@ -14,7 +14,9 @@ public interface RecordDao extends CrudRepository<Record, String> {
 
     @Query("""
         SELECT r.id AS id, r.iscedMin as iscedMin, r.iscedMax AS iscedMax, 
-        r.xCoord AS xCoord, r.yCoord AS yCoord
+        r.xCoord AS xCoord, r.yCoord AS yCoord, r.hasCoords AS hasCoords,
+        r.validAddress AS validAddress, r.validIscedLevel AS validIscedLevel,
+        r.fiMissingFlag AS fiMissingFlag
         FROM Record r
         WHERE (:province IS NULL OR r.province = :province)
           AND (:french IS NULL OR r.french = :french)

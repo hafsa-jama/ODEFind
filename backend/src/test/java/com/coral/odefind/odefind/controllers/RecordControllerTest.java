@@ -40,15 +40,25 @@ class RecordControllerTest {
         private final Double xCoord;
         private final Double yCoord;
         private final String name;
+        private final Boolean hasCoords;
+        private final Boolean validAddress;
+        private final Boolean validIscedLevel;
+        private final Boolean fiMissingFlag;
 
         RecordSummaryTest (String id, int iscedMin, int iscedMax,
-                        Double xCoord, Double yCoord, String name) {
+                        Double xCoord, Double yCoord, String name,
+                        Boolean hasCoords, Boolean validAddress,
+                        Boolean validIscedLevel, Boolean fiMissingFlag) {
             this.id = id;
             this.iscedMin = iscedMin;
             this.iscedMax = iscedMax;
             this.xCoord = xCoord;
             this.yCoord = yCoord;
             this.name = name;
+            this.hasCoords = hasCoords;
+            this.validAddress = validAddress;
+            this.validIscedLevel = validIscedLevel;
+            this.fiMissingFlag = fiMissingFlag;
         }
 
         @Override
@@ -80,6 +90,27 @@ class RecordControllerTest {
         public String getName() {
             return name;
         }
+
+        @Override
+        public Boolean getHasCoords() {
+            return hasCoords;
+        }
+
+        @Override
+        public Boolean getValidAddress() {
+            return validAddress;
+        }
+
+        @Override
+        public Boolean getValidIscedLevel() {
+            return validIscedLevel;
+        }
+
+        @Override
+        public Boolean getFiMissingFlag() {
+            return fiMissingFlag;
+        }
+
     }
 
     @Test
@@ -144,7 +175,7 @@ class RecordControllerTest {
     void getAllRecordsListReturn() throws Exception {
         
         RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
-                    23.25, 43.54,"Kayla");
+                    23.25, 43.54,"Kayla",true,true,true,false);
 
         when(recordService.getAllRecords(null, null, null, null, 
             null, null, null)).thenReturn(List.of(record));
@@ -180,7 +211,7 @@ class RecordControllerTest {
     void getAllRecordsListWithFilter() throws Exception {
 
         RecordSummary record = new RecordSummaryTest("12b", 3, 3,
-                    23.25, 43.54,"School name");
+                    23.25, 43.54,"School name", true, true, true, false);
 
         when(recordService.getAllRecords("ON", null, null, null,
             null, null, null)).thenReturn(List.of(record));
@@ -199,7 +230,8 @@ class RecordControllerTest {
     //Tests search endpoint response.
     void searchRecordResults() throws Exception {
 
-        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76,"Maya");
+        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76,"Maya", 
+            true, true, true, false);
         when(recordService.searchRecords("abc")).thenReturn(List.of(resultRecord));
         mockMvc.perform(get("/records/search")
                 .param("query", "abc"))
