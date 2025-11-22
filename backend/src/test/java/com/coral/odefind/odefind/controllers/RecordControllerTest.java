@@ -231,7 +231,7 @@ class RecordControllerTest {
     void searchRecordResults() throws Exception {
 
         RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76,"Maya", 
-            true, true, true, false);
+                true, true, true, false);
         when(recordService.searchRecords("abc")).thenReturn(List.of(resultRecord));
         mockMvc.perform(get("/records/search")
                 .param("query", "abc"))
