@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import com.coral.odefind.odefind.records.RecordService;
+import com.coral.odefind.odefind.records.models.CountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.records.models.RecordSummary;
 
@@ -241,6 +242,33 @@ class RecordControllerTest {
                 .andExpect(jsonPath("$[0].xCoord").value(12.98))
                 .andExpect(jsonPath("$[0].yCoord").value(36.76))
                 .andExpect(jsonPath("$[0].name").value("Maya"));
+
+    }
+
+    @Test
+    // Test count endpoint
+    void countResults() throws Exception {
+
+        CountDTO countDTOOne = new CountDTO("ON", 5L, 2L, 3L, 4L);
+        CountDTO countDTOTwo = new CountDTO("MB", 3L, 4L, 2L, 3L);
+        
+        List<CountDTO> countList = List.of(countDTOOne, countDTOTwo);
+
+        when(recordService.getFacilityCounts()).thenReturn(countList);
+
+        mockMvc.perform(get("/records/count"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].province").value("ON"))
+            .andExpect(jsonPath("$[0].missingCoordsCount").value(5L))
+            .andExpect(jsonPath("$[0].invalidAddressCount").value(2L))
+            .andExpect(jsonPath("$[0].invalidIscedLevelCount").value(3L))
+            .andExpect(jsonPath("$[0].fiMissingCount").value(4L))
+            .andExpect(jsonPath("$[1].province").value("MB"))
+            .andExpect(jsonPath("$[1].missingCoordsCount").value(3L))
+            .andExpect(jsonPath("$[1].invalidAddressCount").value(4L))
+            .andExpect(jsonPath("$[1].invalidIscedLevelCount").value(2L))
+            .andExpect(jsonPath("$[1].fiMissingCount").value(3L));
+
 
     }
 
