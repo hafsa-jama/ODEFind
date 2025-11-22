@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import com.coral.odefind.odefind.records.RecordService;
+import com.coral.odefind.odefind.records.models.CountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.records.models.RecordSummary;
 
@@ -40,15 +41,25 @@ class RecordControllerTest {
         private final Double xCoord;
         private final Double yCoord;
         private final String name;
+        private final Boolean hasCoords;
+        private final Boolean validAddress;
+        private final Boolean validIscedLevel;
+        private final Boolean fiMissingFlag;
 
         RecordSummaryTest (String id, int iscedMin, int iscedMax,
-                        Double xCoord, Double yCoord, String name) {
+                        Double xCoord, Double yCoord, String name,
+                        Boolean hasCoords, Boolean validAddress,
+                        Boolean validIscedLevel, Boolean fiMissingFlag) {
             this.id = id;
             this.iscedMin = iscedMin;
             this.iscedMax = iscedMax;
             this.xCoord = xCoord;
             this.yCoord = yCoord;
             this.name = name;
+            this.hasCoords = hasCoords;
+            this.validAddress = validAddress;
+            this.validIscedLevel = validIscedLevel;
+            this.fiMissingFlag = fiMissingFlag;
         }
 
         @Override
@@ -80,6 +91,27 @@ class RecordControllerTest {
         public String getName() {
             return name;
         }
+
+        @Override
+        public Boolean getHasCoords() {
+            return hasCoords;
+        }
+
+        @Override
+        public Boolean getValidAddress() {
+            return validAddress;
+        }
+
+        @Override
+        public Boolean getValidIscedLevel() {
+            return validIscedLevel;
+        }
+
+        @Override
+        public Boolean getFiMissingFlag() {
+            return fiMissingFlag;
+        }
+
     }
 
     @Test
@@ -87,7 +119,7 @@ class RecordControllerTest {
     void returnRecordId() throws Exception {
         //Set up a mock response
         Record mockRecord = new Record("1","ON","Ontario Board","Maple School","245 York St",
-                        "Toronto",false,0,1,24.67,87.05);
+                        "Toronto",false,0,1,24.67,87.05,true,true,true,true,false);
         when(recordService.getRecordId("1")).thenReturn(mockRecord);
 
         //API call
@@ -104,7 +136,13 @@ class RecordControllerTest {
                 .andExpect(jsonPath("$.iscedMin").value(0))
                 .andExpect(jsonPath("$.iscedMax").value(1))
                 .andExpect(jsonPath("$.xCoord").value(24.67))
-                .andExpect(jsonPath("$.yCoord").value(87.05));
+                .andExpect(jsonPath("$.yCoord").value(87.05))
+                .andExpect(jsonPath("$.hasCoords").value(true))
+                .andExpect(jsonPath("$.validAddress").value(true))
+                .andExpect(jsonPath("$.validIscedLevel").value(true))
+                .andExpect(jsonPath("$.fiInferred").value(true))
+                .andExpect(jsonPath("$.fiMissingFlag").value(false))
+                ;
                 
 
         verify(recordService).getRecordId("1");
@@ -138,9 +176,10 @@ class RecordControllerTest {
     void getAllRecordsListReturn() throws Exception {
         
         RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
-                    23.25, 43.54,"Kayla");
+                    23.25, 43.54,"Kayla",true,true,true,false);
 
-        when(recordService.getAllRecords(null, null, null)).thenReturn(List.of(record));
+        when(recordService.getAllRecords(null, null, null, null, 
+            null, null, null)).thenReturn(List.of(record));
 
         mockMvc.perform(get("/records/all"))
                 .andExpect(status().isOk())
@@ -157,7 +196,8 @@ class RecordControllerTest {
     // test for an empty list - no filters
     void getAllRecordsEmptyReturn() throws Exception {
 
-        when(recordService.getAllRecords(null, null, null)).thenReturn(List.of());
+        when(recordService.getAllRecords(null, null, null, null, 
+            null, null, null)).thenReturn(List.of());
 
         mockMvc.perform(get("/records/all"))
                 .andExpect(status().isOk())
@@ -172,9 +212,10 @@ class RecordControllerTest {
     void getAllRecordsListWithFilter() throws Exception {
 
         RecordSummary record = new RecordSummaryTest("12b", 3, 3,
-                    23.25, 43.54,"School name");
+                    23.25, 43.54,"School name", true, true, true, false);
 
-        when(recordService.getAllRecords("ON", null, null)).thenReturn(List.of(record));
+        when(recordService.getAllRecords("ON", null, null, null,
+            null, null, null)).thenReturn(List.of(record));
 
         mockMvc.perform(get("/records/all?province=ON"))
                 .andExpect(status().isOk())
@@ -190,7 +231,8 @@ class RecordControllerTest {
     //Tests search endpoint response.
     void searchRecordResults() throws Exception {
 
-        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76,"Maya");
+        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76,"Maya", 
+                true, true, true, false);
         when(recordService.searchRecords("abc")).thenReturn(List.of(resultRecord));
         mockMvc.perform(get("/records/search")
                 .param("query", "abc"))
@@ -200,6 +242,32 @@ class RecordControllerTest {
                 .andExpect(jsonPath("$[0].xCoord").value(12.98))
                 .andExpect(jsonPath("$[0].yCoord").value(36.76))
                 .andExpect(jsonPath("$[0].name").value("Maya"));
+
+    }
+
+    @Test
+    // Test count endpoint
+    void countResults() throws Exception {
+
+        CountDTO countDTOOne = new CountDTO("ON", 5L, 2L, 3L, 4L);
+        CountDTO countDTOTwo = new CountDTO("MB", 3L, 4L, 2L, 3L);
+        
+        List<CountDTO> countList = List.of(countDTOOne, countDTOTwo);
+
+        when(recordService.getFacilityCounts()).thenReturn(countList);
+
+        mockMvc.perform(get("/records/count"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].province").value("ON"))
+                .andExpect(jsonPath("$[0].missingCoordsCount").value(5L))
+                .andExpect(jsonPath("$[0].invalidAddressCount").value(2L))
+                .andExpect(jsonPath("$[0].invalidIscedLevelCount").value(3L))
+                .andExpect(jsonPath("$[0].fiMissingCount").value(4L))
+                .andExpect(jsonPath("$[1].province").value("MB"))
+                .andExpect(jsonPath("$[1].missingCoordsCount").value(3L))
+                .andExpect(jsonPath("$[1].invalidAddressCount").value(4L))
+                .andExpect(jsonPath("$[1].invalidIscedLevelCount").value(2L))
+                .andExpect(jsonPath("$[1].fiMissingCount").value(3L));
 
     }
 

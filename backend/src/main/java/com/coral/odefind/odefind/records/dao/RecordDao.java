@@ -1,7 +1,10 @@
 package com.coral.odefind.odefind.records.dao;
 
+import com.coral.odefind.odefind.records.models.CountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.records.models.RecordSummary;
+
+import java.util.List;
 
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
@@ -11,10 +14,16 @@ public interface RecordDao extends CrudRepository<Record, String> {
 
     @Query("""
         SELECT r.id AS id, r.iscedMin as iscedMin, r.iscedMax AS iscedMax, 
-        r.xCoord AS xCoord, r.yCoord AS yCoord
+        r.xCoord AS xCoord, r.yCoord AS yCoord, r.hasCoords AS hasCoords,
+        r.validAddress AS validAddress, r.validIscedLevel AS validIscedLevel,
+        r.fiMissingFlag AS fiMissingFlag
         FROM Record r
         WHERE (:province IS NULL OR r.province = :province)
           AND (:french IS NULL OR r.french = :french)
+          AND (:hasCoords IS NULL OR r.hasCoords = :hasCoords)
+          AND (:validAddress IS NULL OR r.validAddress = :validAddress)
+          AND (:validIscedLevel IS NULL OR r.validIscedLevel = :validIscedLevel)
+          AND (:fiMissingFlag IS NULL OR r.fiMissingFlag = :fiMissingFlag)
           AND (
                 (:catOne IS NOT NULL AND :catOne BETWEEN r.iscedMin AND r.iscedMax)
                 OR (:catTwo IS NOT NULL AND :catTwo BETWEEN r.iscedMin AND r.iscedMax)
@@ -32,11 +41,28 @@ public interface RecordDao extends CrudRepository<Record, String> {
             @Param("catTwo") Integer catTwo,
             @Param("catThree") Integer catThree,
             @Param("catFour") Integer catFour,
-            @Param("catFive") Integer catFive);
+            @Param("catFive") Integer catFive,
+            @Param("hasCoords") Boolean hasCoords,
+            @Param("validAddress") Boolean validAddress,
+            @Param("validIscedLevel") Boolean validIscedLevel,
+            @Param("fiMissingFlag") Boolean fiMissingFlag);
 
     @Query("SELECT r.id AS id, r.iscedMin AS iscedMin, r.iscedMax as iscedMax, " + 
             " r.xCoord AS xCoord, r.yCoord AS yCoord, r.name AS name FROM Record r " +
             " WHERE LOWER(r.name) LIKE LOWER(CONCAT('%', :query, '%'))")
     Iterable<RecordSummary> searchRecords(@Param("query") String query);
+
+    @Query("""
+        SELECT new com.coral.odefind.odefind.records.models.CountDTO(
+            r.province,
+            SUM(CASE WHEN r.hasCoords = false THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.validAddress = false THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.validIscedLevel = false THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.fiMissingFlag = true THEN 1 ELSE 0 END)
+        )
+        FROM Record r
+        GROUP BY r.province   
+            """)
+    List<CountDTO> getFacilityCounts();
 
 }

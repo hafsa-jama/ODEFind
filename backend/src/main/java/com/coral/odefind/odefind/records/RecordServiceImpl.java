@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.dao.RecordDao;
+import com.coral.odefind.odefind.records.models.CountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 
 @Service
@@ -21,7 +22,8 @@ public class RecordServiceImpl implements RecordService {
 
     @Override
     public Iterable<RecordSummary> getAllRecords(String province, 
-            Boolean french, List<Integer> categories) {
+            Boolean french, List<Integer> categories, Boolean hasCoords,
+            Boolean validAddress, Boolean validIscedLevel, Boolean fiMissingFlag) {
 
         Integer catOne = null, catTwo = null, catThree = null, catFour = null, catFive = null;
         
@@ -36,7 +38,8 @@ public class RecordServiceImpl implements RecordService {
         }
         
         return this.recordDao.getAllRecords(province, french, catOne,
-            catTwo, catThree, catFour, catFive);
+            catTwo, catThree, catFour, catFive, hasCoords, validAddress,
+            validIscedLevel, fiMissingFlag);
     }
 
     @Override
@@ -47,6 +50,11 @@ public class RecordServiceImpl implements RecordService {
     @Override
     public Iterable<RecordSummary> searchRecords(String query) {
         return recordDao.searchRecords(query);
+    }
+
+    @Override
+    public List<CountDTO> getFacilityCounts() {
+        return recordDao.getFacilityCounts();
     }
 
 }

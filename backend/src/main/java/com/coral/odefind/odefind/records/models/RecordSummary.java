@@ -9,5 +9,8 @@ public interface RecordSummary {
     Double getxCoord();
     Double getyCoord();
     String getName();
-        
+    Boolean getHasCoords();
+    Boolean getValidAddress();
+    Boolean getValidIscedLevel();
+    Boolean getFiMissingFlag();
 }

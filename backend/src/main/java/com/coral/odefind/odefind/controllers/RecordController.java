@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.RecordService;
+import com.coral.odefind.odefind.records.models.CountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 
 import java.util.List;
@@ -35,9 +36,14 @@ public class RecordController {
     private @ResponseBody Iterable<RecordSummary> getAllRecords(
             @RequestParam(name = "province", required = false) String province,
             @RequestParam(name = "french", required = false) Boolean french,
-            @RequestParam(name = "category", required = false) List<Integer> categories) {
+            @RequestParam(name = "category", required = false) List<Integer> categories,
+            @RequestParam(name = "hasCoords", required = false) Boolean hasCoords,
+            @RequestParam(name = "validAddress", required = false) Boolean validAddress,
+            @RequestParam(name = "validIscedLevel", required = false) Boolean validIscedLevel,
+            @RequestParam(name = "fiMissingFlag", required = false) Boolean fiMissingFlag) {
 
-        return recordService.getAllRecords(province, french, categories);
+        return recordService.getAllRecords(province, french, categories, hasCoords,
+            validAddress, validIscedLevel, fiMissingFlag);
     }
 
     @GetMapping("/get/{id}")
@@ -60,4 +66,10 @@ public class RecordController {
     private @ResponseBody Iterable<RecordSummary> searchRecords(@RequestParam String query) {
         return recordService.searchRecords(query);
     }
+
+    @GetMapping("/count")
+    private @ResponseBody List<CountDTO> getFacilityCounts() {
+        return recordService.getFacilityCounts();
+    }
+    
 }
