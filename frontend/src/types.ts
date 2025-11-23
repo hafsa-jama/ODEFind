@@ -62,3 +62,19 @@ export type flawRecord = {
     missingCoordsCount: number;
     province: keyof typeof provinces;
 };
+
+export const flawColors = {
+    isced: "#ffff00",
+    coords: "#00ffd0",
+    address: "#ff8800",
+    fi: "#006fff"
+};
+
+export const iscedColors = [
+    "#f1dc34",
+    "#57af02",
+    "#006706",
+    "#00a0cc",
+    "#5749ff",
+    "#8f0000",
+];

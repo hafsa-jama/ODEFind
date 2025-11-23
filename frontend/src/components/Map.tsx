@@ -3,7 +3,7 @@ import maplibregl, {Point, Popup} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { FeatureCollection, Geometry, GeoJsonProperties } from "geojson";
 
-import {iscedDisplayStrings, Record, RecordList} from "../types";
+import {flawColors, iscedColors, iscedDisplayStrings, PartialRecord, Record, RecordList} from "../types";
 import {createRoot, Root} from "react-dom/client";
 
 import "./Map.css";
@@ -49,7 +49,31 @@ const InfoPopup = ({record}:{record: Record}) => {
     );
 };
 
+const getInnerPointColor = (record: PartialRecord) => {
+    const flawCount = [
+        !record.validAddress,
+        record.fiMissingFlag,
+        !record.hasCoords,
+        !record.validIscedLevel
+    ].filter(Boolean).length;
 
+    if (flawCount > 1) {
+        return "#ff0000";
+    }
+    if (record.fiMissingFlag) {
+        return flawColors.fi;
+    }
+    if (!record.validIscedLevel) {
+        return flawColors.isced;
+    }
+    if (!record.validAddress) {
+        return flawColors.address;
+    }
+    if (!record.hasCoords) {
+        return flawColors.coords;
+    }
+    return "#00e322";
+};
 
 const Map = () => {
     const mapContainer = useRef<HTMLDivElement | null>(null);
@@ -57,8 +81,6 @@ const Map = () => {
     const [mapInstance, setMapInstance] = useState<maplibregl.Map | null>(null);
     const [allRecords, setAllRecords] = useState<RecordList>([]);
     const [mapLoaded, setMapLoaded] = useState(false);
-
-
 
     const [filter, setFilter] = useState<string>("");
     const [numRecords, setNumRecords] = useState<number>(0);
@@ -168,16 +190,20 @@ const Map = () => {
                     ],                    
                     "circle-color": [
                         "case",
-                        ["<=", ["get", "iscedMin"], 1], // Elementary: blue
-                        "#7746e0",
-                        ["<=", ["get", "iscedMax"], 3], // High school: orange
-                        "#db7127",
-                        [">=", ["get", "iscedMin"], 4], // Post-secondary: green
-                        "#0aa672", 
-                        "#484b52" // Outliers : grey
+                        ["all", ["<=", ["get", "iscedMin"], 1], [">=", ["get", "iscedMax"], 1]], // Elementary-including
+                        iscedColors[1],
+                        ["==", ["get", "iscedMax"], 0], // Kindergarten
+                        iscedColors[0],
+                        ["==", ["get", "iscedMin"], 2], // Middle school
+                        iscedColors[2],
+                        ["==", ["get", "iscedMax"], 3], // High school
+                        iscedColors[3],
+                        [">=", ["get", "iscedMin"], 4], // Post-secondary
+                        iscedColors[4],
+                        iscedColors[5] // Outliers
                     ],
-                    "circle-stroke-color": "#fffff4",
-                    "circle-stroke-width": 3,
+                    "circle-stroke-color": ["get", "innerColor"],
+                    "circle-stroke-width": 2,
                 },
             });
 
@@ -208,9 +234,7 @@ const Map = () => {
         if (!data){
             return;
         } 
-    
-        // Display records as markers on the map.
-        // TODO: Color-code the values based on category
+
         const dataSource: FeatureCollection<Geometry, GeoJsonProperties> = {
             type: "FeatureCollection", 
             features: allRecords.map((record) => ({
@@ -222,7 +246,8 @@ const Map = () => {
                 properties: {
                     iscedMax: record.iscedMax,
                     iscedMin: record.iscedMin,
-                    id: record.id
+                    id: record.id,
+                    innerColor: getInnerPointColor(record)
                 },
             })),
         };

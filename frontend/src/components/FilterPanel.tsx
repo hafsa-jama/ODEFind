@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import "./FilterPanel.css";
-import {iscedDisplayStrings, provinces} from "../types";
+import {iscedColors, iscedDisplayStrings, provinces} from "../types";
 
 const languageOptions = [
     "Any",
@@ -20,16 +20,10 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
     const toggle = () => setOpen(prev => !prev);
 
     const getLegend = (typeId: number) => {
-        if (typeId === 0 || typeId === 1 || typeId === 2 ){
-            return "dot-elementary";    
-        } 
-        if (typeId === 3){
-            return "dot-secondary";     
-        } 
-        if (typeId >= 4){
-            return "dot-postsecondary";   
-        }              
-        return "";
+        if (typeId >= 0 && typeId <= 4) {
+            return iscedColors[typeId];
+        }
+        return iscedColors[5];
     };
     
 
@@ -122,7 +116,7 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
                             <div className="filter-checkbox-list">
                                 {facilityOptions.map((type) => (
                                     <label key={type[0]} className="filter-checkbox">
-                                        <span className={`filter-color-dot ${getLegend(type[0])}`}></span>
+                                        <span className={"filter-color-dot"} style={{backgroundColor: getLegend(type[0])}}/>
                                         <span className="filter-label-text">{type[1]}</span>
                                         <input
                                             type="checkbox"

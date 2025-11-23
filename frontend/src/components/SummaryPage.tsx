@@ -1,14 +1,7 @@
 import "./SummaryPage.css";
 import {useEffect, useMemo, useRef, useState} from "react";
 import {getFlawCount} from "../service/api";
-import {flawRecord} from "../types";
-
-const orderedColors = [
-    "red",
-    "yellow",
-    "green",
-    "blue"
-];
+import {flawColors, flawRecord} from "../types";
 
 const GraphRow = ({data, max}:{data: flawRecord; max: number}) => {
     const widths = useMemo(() => [
@@ -17,6 +10,8 @@ const GraphRow = ({data, max}:{data: flawRecord; max: number}) => {
         `${data.invalidAddressCount / max * 100}%`,
         `${data.fiMissingCount / max * 100}%`
     ], [data, max]);
+
+    const orderedColors = useMemo(() => Object.values(flawColors), []);
 
     const [open, setOpen] = useState(false);
     useEffect(() => {
@@ -58,6 +53,8 @@ export const SummaryPage = () => {
         );
         return Math.max(...totals);
     }, [flawData]);
+
+    const orderedColors = useMemo(() => Object.values(flawColors), []);
 
     return <div
         className="summaryContainer"
