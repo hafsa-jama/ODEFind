@@ -64,11 +64,17 @@ export const SummaryPage = () => {
         ref={ref}
     >
         <h1>Flaw Summary</h1>
+        <h3>Distribution of errors in records across provinces</h3>
         <div className="toggle" onClick={() => setIsOpen(!isOpen)}>
             <h3>Summary</h3>
         </div>
         {isOpen && flawData.length > 0 && <div className="graphContainer">
             {flawData.map((f) => <GraphRow key={f.province} data={f} max={maxTotal}/>)}
         </div>}
+
+        <h4 style={{borderColor: orderedColors[0]}}>Invalid ISCED Level</h4>
+        <h4 style={{borderColor: orderedColors[1]}}>Missing Coordinates</h4>
+        <h4 style={{borderColor: orderedColors[2]}}>Invalid Address</h4>
+        <h4 style={{borderColor: orderedColors[3]}}>Unmarked French Immersion</h4>
     </div>;
 };

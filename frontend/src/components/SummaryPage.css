@@ -15,6 +15,12 @@
     animation: ease;
 
     transition: transform 0.2s ease-out;
+
+    h4 {
+        border-bottom-style: solid;
+        border-bottom-width: 5px;
+        width: fit-content;
+    }
 }
 
 .open {
