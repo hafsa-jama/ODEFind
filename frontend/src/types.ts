@@ -1,6 +1,6 @@
 export type Record = {
 	id: string;
-    province: string;
+    province: keyof typeof provinces;
     authName: string;
     name: string;
     address: string;
@@ -10,15 +10,23 @@ export type Record = {
     french: boolean;
 	xCoord: number;
     yCoord: number;
+    fiMissingFlag: boolean;
+    hasCoords: boolean;
+    validAddress: boolean;
+    validIscedLevel: boolean;
 };
 
 export type PartialRecord = {
     id: string;
-    name: string;
     iscedMax: number;
     iscedMin: number
     xCoord: number;
     yCoord: number;
+    fiMissingFlag: boolean;
+    hasCoords: boolean;
+    validAddress: boolean;
+    validIscedLevel: boolean;
+    name?: string;
 };
 
 export type RecordList = PartialRecord[];
@@ -46,3 +54,27 @@ export const provinces = {
     NU: "Nunavut",
     YT: "Yukon",
 };
+
+export type flawRecord = {
+    fiMissingCount: number;
+    invalidAddressCount: number;
+    invalidIscedLevelCount: number;
+    missingCoordsCount: number;
+    province: keyof typeof provinces;
+};
+
+export const flawColors = {
+    isced: "#ffff00",
+    coords: "#00ffd0",
+    address: "#ff8800",
+    fi: "#006fff"
+};
+
+export const iscedColors = [
+    "#f1dc34",
+    "#57af02",
+    "#006706",
+    "#00a0cc",
+    "#5749ff",
+    "#8f0000",
+];

@@ -189,19 +189,6 @@
     box-shadow: 0 0 3px rgba(0,0,0,0.3);
 }
 
-
-.dot-elementary {
-    background: #7746e0; 
-}
-
-.dot-secondary {
-    background: #db7127;
-}
-
-.dot-postsecondary {
-    background: #0aa672; 
-}
-
 .filter-label-text {
     flex: 1;
     text-align: left;

@@ -1,4 +1,4 @@
-import {PartialRecord, Record, RecordList} from "../types";
+import {Record} from "../types";
 
 // A set of three records taken from the CSV for front end testing
 // Values are not strictly correspondent to those of the DB,
@@ -17,6 +17,10 @@ export const fakeRecords: Record[] = [
         french: false,
         xCoord: -53.9840877,
         yCoord: 47,
+        fiMissingFlag: false,
+        hasCoords: true,
+        validIscedLevel: true,
+        validAddress: false
     },
     {
         id: "4b0989cde122afea0a95",
@@ -30,6 +34,10 @@ export const fakeRecords: Record[] = [
         french: true,
         xCoord: -64.19676208496094,
         yCoord: 46.76805877685547,
+        fiMissingFlag: false,
+        hasCoords: true,
+        validIscedLevel: true,
+        validAddress: false
     },
     {
         id: "79dcae69af352dcf6fc2",
@@ -43,9 +51,9 @@ export const fakeRecords: Record[] = [
         french: true,
         xCoord: -65.8277230672798,
         yCoord: 45.534005728807074,
+        fiMissingFlag: false,
+        hasCoords: true,
+        validIscedLevel: true,
+        validAddress: false
     }
 ];
-
-export const getFakeMapList = (): RecordList => fakeRecords.map(
-    (r): PartialRecord => ({id: r.id, name: r.name, iscedMax: r.iscedMax, iscedMin: r.iscedMin, xCoord: r.xCoord, yCoord: r.yCoord})
-);

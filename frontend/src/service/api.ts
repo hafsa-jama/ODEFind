@@ -1,7 +1,5 @@
-import {Record, RecordList} from "../types";
+import {flawRecord, Record, RecordList} from "../types";
 import {API_URL} from "./serviceEnv";
-
-
 
 export const getAllRecords = async (filter: string): Promise<RecordList> => {
     const response = await fetch( `${API_URL}/all?${filter}`);
@@ -25,3 +23,8 @@ export const searchRecords = async (query: string): Promise<RecordList> => {
     return await response.json();
 };
 
+export const getFlawCount = async (): Promise<flawRecord[]> => {
+    const response = await fetch(`${API_URL}/count`);
+    if (!response.ok) {throw new Error("Search failed");}
+    return await response.json();
+};
