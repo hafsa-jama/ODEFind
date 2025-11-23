@@ -42,3 +42,44 @@
         cursor: pointer;
     }
 }
+
+.graphContainer {
+    background-color: rgba(253, 255, 250, 0.78);
+    padding: 5px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgba(46, 69, 38, 0.78);;
+}
+
+.graphRow {
+    height: 35px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    h3 {
+        line-height: 0;
+    }
+}
+
+.barContainer {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    margin-left: 20px;
+
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s ease-out;
+
+    div {
+        height: 100%;
+    }
+}
+
+.barContainer.open {
+    transform: scaleX(1);
+}

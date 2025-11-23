@@ -62,5 +62,3 @@ export type flawRecord = {
     missingCoordsCount: number;
     province: keyof typeof provinces;
 };
-
-export type flawRecordList = flawRecord[];

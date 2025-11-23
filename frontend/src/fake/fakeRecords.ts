@@ -1,4 +1,4 @@
-import {PartialRecord, Record, RecordList} from "../types";
+import {Record} from "../types";
 
 // A set of three records taken from the CSV for front end testing
 // Values are not strictly correspondent to those of the DB,
