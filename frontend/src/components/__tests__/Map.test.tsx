@@ -84,7 +84,7 @@ test("handles filtering by category, language and province at the same time", as
 
     // Filter by everything except elementary
     const checkboxes = document.querySelectorAll(".filter-checkbox");
-    const elementary = Array.from(checkboxes).find(l => l.textContent.includes("Elementary"));
+    const elementary = Array.from(checkboxes).find(l => l.textContent?.includes("Elementary"));
     expect(elementary).toBeInTheDocument();
     if (elementary) {
         await userEvent.click(elementary);

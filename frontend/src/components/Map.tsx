@@ -101,9 +101,6 @@ const Map = () => {
         const nav = new maplibregl.NavigationControl();
         map.addControl(nav, "bottom-right");
 
-        
-        // Adding coordinate data to the map
-        // TODO: Add province colours
         map.on("load", () => {
             map.addSource("provinces", {
                 type: "geojson",
@@ -146,7 +143,6 @@ const Map = () => {
                     "line-width": 1.2
                 }
             });
-            
             
             map.addSource("records", {
                 type: "geojson",
@@ -199,9 +195,7 @@ const Map = () => {
 
         return () => map.remove();
     }, []);
-   
-    // TODO: Fix the load flicker
-    // Seperating use effects for loading map, and retrieving data
+
     useEffect(() => {
 
         if (!mapInstance || !mapLoaded){
@@ -236,8 +230,6 @@ const Map = () => {
         data.setData(dataSource);
     
     }, [allRecords, mapInstance, mapLoaded]);
-    
-
 
     // Popup manager
     useEffect(() => {
@@ -335,7 +327,7 @@ const Map = () => {
                 onChange={setSearchQuery}
                 suggestions={searchResults.map((r) => ({
                     id: r.id,
-                    label:  r.name
+                    label:  r.name ?? ""
                 }))}
                 onSelect={handleSelectSuggestion}
             />
