@@ -1,6 +1,7 @@
 package com.coral.odefind.odefind.records.dao;
 
 import com.coral.odefind.odefind.records.models.FlawCountDTO;
+import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.records.models.RecordSummary;
 
@@ -64,5 +65,7 @@ public interface RecordDao extends CrudRepository<Record, String> {
         GROUP BY r.province   
             """)
     List<FlawCountDTO> getFacilityFlawCounts();
+
+    List<FacilityCountDTO> getFacilityCounts();
 
 }
