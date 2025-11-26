@@ -10,12 +10,13 @@ public class FacilityCountDTO {
     Long postSecondaryCount;
 
     public FacilityCountDTO(String province, Long earlyEducationCount, Long elementaryCount,
-            Long middleCount, Long postSecondaryCount) {
+            Long middleCount, Long secondaryCount, Long postSecondaryCount) {
         
         this.province = province;
         this.earlyEducationCount = earlyEducationCount;
         this.elementaryCount = elementaryCount;
         this.middleCount = middleCount;
+        this.secondaryCount = secondaryCount;
         this.postSecondaryCount = postSecondaryCount;
     }
 
@@ -33,6 +34,10 @@ public class FacilityCountDTO {
 
     public Long getMiddleCount() {
         return this.middleCount;
+    }
+
+    public Long getSecondaryCount() {
+        return this.secondaryCount;
     }
 
     public Long getPostSecondaryCount() {

@@ -66,6 +66,21 @@ public interface RecordDao extends CrudRepository<Record, String> {
             """)
     List<FlawCountDTO> getFacilityFlawCounts();
 
-    List<FacilityCountDTO> getFacilityCounts();
+    @Query("""
+        SELECT new com.coral.odefind.odefind.records.models.FacilityCountDTO(
+            r.province,
+            SUM(CASE WHEN r.iscedMin = 0 THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.iscedMin <=1 AND r.iscedMax >=1 THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.iscedMin <=2 AND r.iscedMax >=2 THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.iscedMin <=3 AND r.iscedMax >=3 THEN 1 ELSE 0 END),
+            SUM(CASE WHEN r.iscedMax =4 THEN 1 ELSE 0 END)
+            )
+        FROM Record r
+        WHERE r.province = :provinceOne OR r.province = :provinceTwo
+        GROUP BY r.province
+        """)
+    List<FacilityCountDTO> getFacilityCounts(
+            @Param("provinceOne") String provinceOne,
+            @Param("provinceTwo") String provinceTwo);
 
 }

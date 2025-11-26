@@ -77,7 +77,7 @@ public class RecordController {
     private @ResponseBody List<FacilityCountDTO> getFacilityCounts(
             @RequestParam(name = "province-one", required = true) String provinceOne,
             @RequestParam(name = "province-two", required = true) String provinceTwo) {
-        return recordService.getFacilityCounts();
+        return recordService.getFacilityCounts(provinceOne, provinceTwo);
     }
     
 }

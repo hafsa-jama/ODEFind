@@ -15,5 +15,5 @@ public interface RecordService {
     public Record getRecordId(String id);   
     public Iterable<RecordSummary> searchRecords(String query);
     public List<FlawCountDTO> getFacilityFlawCounts();
-    public List<FacilityCountDTO> getFacilityCounts();
+    public List<FacilityCountDTO> getFacilityCounts(String provinceOne, String provinceTwo);
 }
