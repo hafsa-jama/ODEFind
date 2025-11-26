@@ -256,7 +256,7 @@ class RecordControllerTest {
 
         when(recordService.getFacilityFlawCounts()).thenReturn(countList);
 
-        mockMvc.perform(get("/records/count"))
+        mockMvc.perform(get("/records/flaw-count"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].province").value("ON"))
                 .andExpect(jsonPath("$[0].missingCoordsCount").value(5L))
