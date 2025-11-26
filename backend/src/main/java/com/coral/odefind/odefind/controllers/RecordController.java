@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.RecordService;
-import com.coral.odefind.odefind.records.models.CountDTO;
+import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 
 import java.util.List;
@@ -67,9 +67,9 @@ public class RecordController {
         return recordService.searchRecords(query);
     }
 
-    @GetMapping("/count")
-    private @ResponseBody List<CountDTO> getFacilityCounts() {
-        return recordService.getFacilityCounts();
+    @GetMapping("/flaw-count")
+    private @ResponseBody List<FlawCountDTO> getFacilityFlawCounts() {
+        return recordService.getFacilityFlawCounts();
     }
     
 }

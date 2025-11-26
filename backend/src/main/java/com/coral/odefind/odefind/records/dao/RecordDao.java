@@ -1,6 +1,6 @@
 package com.coral.odefind.odefind.records.dao;
 
-import com.coral.odefind.odefind.records.models.CountDTO;
+import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.records.models.RecordSummary;
 
@@ -53,7 +53,7 @@ public interface RecordDao extends CrudRepository<Record, String> {
     Iterable<RecordSummary> searchRecords(@Param("query") String query);
 
     @Query("""
-        SELECT new com.coral.odefind.odefind.records.models.CountDTO(
+        SELECT new com.coral.odefind.odefind.records.models.FlawCountDTO(
             r.province,
             SUM(CASE WHEN r.hasCoords = false THEN 1 ELSE 0 END),
             SUM(CASE WHEN r.validAddress = false THEN 1 ELSE 0 END),
@@ -63,6 +63,6 @@ public interface RecordDao extends CrudRepository<Record, String> {
         FROM Record r
         GROUP BY r.province   
             """)
-    List<CountDTO> getFacilityCounts();
+    List<FlawCountDTO> getFacilityFlawCounts();
 
 }

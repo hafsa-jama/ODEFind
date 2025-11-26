@@ -24,7 +24,7 @@ export const searchRecords = async (query: string): Promise<RecordList> => {
 };
 
 export const getFlawCount = async (): Promise<flawRecord[]> => {
-    const response = await fetch(`${API_URL}/count`);
+    const response = await fetch(`${API_URL}/flaw-count`);
     if (!response.ok) {throw new Error("Search failed");}
     return await response.json();
 };
