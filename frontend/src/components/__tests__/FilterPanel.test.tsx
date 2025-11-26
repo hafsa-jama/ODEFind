@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import FilterPanel from "../FilterPanel";
 
 describe("FilterPanel Component", () => {
-    const mockSetFilter = jest.fn(() => {});
+    const mockSetFilter = jest.fn(() => "ok");
 
     test("renders the FilterPanel with the correct heading", () => {
         render(<FilterPanel setFilter={mockSetFilter} numValues={10} />);
@@ -18,3 +18,4 @@ describe("FilterPanel Component", () => {
         expect(mockSetFilter).toHaveBeenCalled();
     });
 });
+
