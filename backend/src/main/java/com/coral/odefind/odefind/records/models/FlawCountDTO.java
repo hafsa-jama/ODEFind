@@ -1,6 +1,6 @@
 package com.coral.odefind.odefind.records.models;
 
-public class CountDTO {
+public class FlawCountDTO {
 
     String province;
     Long missingCoordsCount;
@@ -8,7 +8,7 @@ public class CountDTO {
     Long invalidIscedLevelCount;
     Long fiMissingCount;
 
-    public CountDTO(String province, Long missingCoordsCount, Long invalidAddressCount,
+    public FlawCountDTO(String province, Long missingCoordsCount, Long invalidAddressCount,
             Long invalidIscedLevelCount, Long fiMissingCount) {
         this.province = province;
         this.missingCoordsCount = missingCoordsCount;

@@ -11,7 +11,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import com.coral.odefind.odefind.records.RecordService;
-import com.coral.odefind.odefind.records.models.CountDTO;
+import com.coral.odefind.odefind.records.models.FlawCountDTO;
+import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.records.models.RecordSummary;
 
@@ -246,17 +247,17 @@ class RecordControllerTest {
     }
 
     @Test
-    // Test count endpoint
-    void countResults() throws Exception {
+    // Test flaw count endpoint
+    void flawCountResults() throws Exception {
 
-        CountDTO countDTOOne = new CountDTO("ON", 5L, 2L, 3L, 4L);
-        CountDTO countDTOTwo = new CountDTO("MB", 3L, 4L, 2L, 3L);
+        FlawCountDTO countDTOOne = new FlawCountDTO("ON", 5L, 2L, 3L, 4L);
+        FlawCountDTO countDTOTwo = new FlawCountDTO("MB", 3L, 4L, 2L, 3L);
         
-        List<CountDTO> countList = List.of(countDTOOne, countDTOTwo);
+        List<FlawCountDTO> flawCountList = List.of(countDTOOne, countDTOTwo);
 
-        when(recordService.getFacilityCounts()).thenReturn(countList);
+        when(recordService.getFacilityFlawCounts()).thenReturn(flawCountList);
 
-        mockMvc.perform(get("/records/count"))
+        mockMvc.perform(get("/records/flaw-count"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].province").value("ON"))
                 .andExpect(jsonPath("$[0].missingCoordsCount").value(5L))
@@ -271,6 +272,33 @@ class RecordControllerTest {
 
     }
 
+    @Test
+    // Test facility count endpoint
+    void facilityCountResults() throws Exception {
+
+        FacilityCountDTO provinceOne = new FacilityCountDTO("ON", 3000L, 4000L, 3500L, 3000L, 400L);
+        FacilityCountDTO provinceTwo = new FacilityCountDTO("MB", 500L, 1000L, 900L, 500L, 100L);
+    
+        List<FacilityCountDTO> facilityCountList = List.of(provinceOne, provinceTwo);
+
+        when(recordService.getFacilityCounts("ON", "MB")).thenReturn(facilityCountList);
+
+        mockMvc.perform(get("/records/facility-count?p1=ON&p2=MB"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].province").value("ON"))
+                .andExpect(jsonPath("$[0].earlyEducationCount").value(3000L))
+                .andExpect(jsonPath("$[0].elementaryCount").value(4000L))
+                .andExpect(jsonPath("$[0].middleCount").value(3500L))
+                .andExpect(jsonPath("$[0].secondaryCount").value(3000L))
+                .andExpect(jsonPath("$[0].postSecondaryCount").value(400L))
+                .andExpect(jsonPath("$[1].province").value("MB"))
+                .andExpect(jsonPath("$[1].earlyEducationCount").value(500L))
+                .andExpect(jsonPath("$[1].elementaryCount").value(1000L))
+                .andExpect(jsonPath("$[1].middleCount").value(900L))
+                .andExpect(jsonPath("$[1].secondaryCount").value(500L))
+                .andExpect(jsonPath("$[1].postSecondaryCount").value(100L));
+    
+    }
 
 }
 

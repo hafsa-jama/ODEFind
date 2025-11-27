@@ -7,7 +7,8 @@ import org.springframework.stereotype.Service;
 
 import com.coral.odefind.odefind.records.models.RecordSummary;
 import com.coral.odefind.odefind.records.dao.RecordDao;
-import com.coral.odefind.odefind.records.models.CountDTO;
+import com.coral.odefind.odefind.records.models.FlawCountDTO;
+import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 
 @Service
@@ -53,8 +54,13 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public List<CountDTO> getFacilityCounts() {
-        return recordDao.getFacilityCounts();
+    public List<FlawCountDTO> getFacilityFlawCounts() {
+        return recordDao.getFacilityFlawCounts();
+    }
+
+    @Override
+    public List<FacilityCountDTO> getFacilityCounts(String provinceOne, String provinceTwo) {
+        return recordDao.getFacilityCounts(provinceOne, provinceTwo);
     }
 
 }
