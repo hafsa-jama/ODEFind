@@ -2,6 +2,7 @@ import "./SummaryPage.css";
 import {useEffect, useMemo, useRef, useState} from "react";
 import {getFlawCount} from "../service/api";
 import {flawColors, flawRecord} from "../types";
+import {ProvinceSelector} from "./ProvinceSelector";
 
 const GraphRow = ({data, max}:{data: flawRecord; max: number}) => {
     const widths = useMemo(() => [
@@ -23,6 +24,27 @@ const GraphRow = ({data, max}:{data: flawRecord; max: number}) => {
         <div className={`barContainer ${open ? "open" : ""}`}>
             {widths.map((w, i) => <div key={i} style={{width: w, backgroundColor: orderedColors[i]}}/>)}
         </div>
+    </div>;
+};
+
+const ComparisonRow = ({val1, val2, max}:{val1: number; val2: number, max: number}) => {
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+        setOpen(true);
+    }, []);
+
+    const width1 = useMemo(() => `${val1/max*50}%`, [max, val1]);
+    const width2 = useMemo(() => `${val2/max*50}%`, [max, val2]);
+
+    return <div className="graphRow" style={{justifyContent: "center"}}>
+        <div
+            className={`barContainer ${open ? "open" : ""}`}
+            style={{width: width1, backgroundColor: width1 > width2 ? "green" : "red"}}
+        />
+        <div
+            className={`barContainer ${open ? "open" : ""}`}
+            style={{transformOrigin: "left", width: width2, backgroundColor: width2>width1 ? "green" : "red"}}
+        />
     </div>;
 };
 
@@ -56,22 +78,36 @@ export const SummaryPage = () => {
 
     const orderedColors = useMemo(() => Object.values(flawColors), []);
 
+
+    const [prov1, setProv1] = useState<string>("AB");
+    const [prov2, setProv2] = useState<string>("ON");
+
     return <div
         className="summaryContainer"
         ref={ref}
     >
-        <h1>Flaw Summary</h1>
-        <h3>Distribution of errors in records across provinces</h3>
-        <div className="toggle" onClick={() => setIsOpen(!isOpen)}>
-            <h3>Summary</h3>
-        </div>
-        {isOpen && flawData.length > 0 && <div className="graphContainer">
-            {flawData.map((f) => <GraphRow key={f.province} data={f} max={maxTotal}/>)}
-        </div>}
+        <div className="contentContainer">
+            <h1>Flaw Summary</h1>
+            <h3>Distribution of errors in records across provinces</h3>
+            <div className="toggle" onClick={() => setIsOpen(!isOpen)}>
+                <h3>Summary</h3>
+            </div>
+            {isOpen && flawData.length > 0 && <div className="graphContainer">
+                {/*{flawData.map((f) => <GraphRow key={f.province} data={f} max={maxTotal}/>)}*/}
+            </div>}
+            <h4 style={{borderColor: orderedColors[0]}}>Invalid ISCED Level</h4>
+            <h4 style={{borderColor: orderedColors[1]}}>Missing Coordinates</h4>
+            <h4 style={{borderColor: orderedColors[2]}}>Invalid Address</h4>
+            <h4 style={{borderColor: orderedColors[3]}}>Unmarked French Immersion</h4>
 
-        <h4 style={{borderColor: orderedColors[0]}}>Invalid ISCED Level</h4>
-        <h4 style={{borderColor: orderedColors[1]}}>Missing Coordinates</h4>
-        <h4 style={{borderColor: orderedColors[2]}}>Invalid Address</h4>
-        <h4 style={{borderColor: orderedColors[3]}}>Unmarked French Immersion</h4>
+            <h1>Compare facilities by provinces</h1>
+            <h3>Province 1</h3>
+            <ProvinceSelector selectedProvince={prov1} setSelectedProvince={setProv1}/>
+            <h3>Province 2</h3>
+            <ProvinceSelector selectedProvince={prov2} setSelectedProvince={setProv2}/>
+            {isOpen && <ComparisonRow val1={10} val2={30} max={30}/>}
+
+            <div style={{marginTop: 100}}/>
+        </div>
     </div>;
 };
