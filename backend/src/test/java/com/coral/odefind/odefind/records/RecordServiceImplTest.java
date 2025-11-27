@@ -17,6 +17,11 @@ import org.mockito.MockitoAnnotations;
 import com.coral.odefind.odefind.records.dao.RecordDao;
 import com.coral.odefind.odefind.records.models.Record;
 
+import java.util.List;
+import com.coral.odefind.odefind.records.models.RecordSummary;
+import static org.junit.jupiter.api.Assertions.fail;
+
+
 
 public class RecordServiceImplTest {
 
@@ -45,5 +50,73 @@ public class RecordServiceImplTest {
         assertEquals(expectedRecord, result);
         verify(recordDao, times(1)).findById("1");
     }
+
+    // null ID should return null
+    @Test
+    void testGetRecordIdReturnsNullWhenNotFound() {
+        when(recordDao.findById("999")).thenReturn(Optional.empty());
+
+        Record result = recordService.getRecordId("999");
+
+        assertEquals(null, result);
+        verify(recordDao, times(1)).findById("999");
+    }
+
+
+    // simulates database failure 
+    @Test
+    void testGetRecordIdDatabaseError() {
+        when(recordDao.findById("1")).thenThrow(new RuntimeException("DB error"));
+
+        try {
+            recordService.getRecordId("1");
+            fail("Exception expected");
+        } catch (RuntimeException e) {
+            assertEquals("DB error", e.getMessage());
+        }
+
+        verify(recordDao).findById("1");
+    }
+
+    // searchRecords() with empty query still calls DAO
+    @Test
+    void testSearchRecordsEmptyQuery() {
+        when(recordDao.searchRecords("")).thenReturn(List.of());
+
+        Iterable<RecordSummary> result = recordService.searchRecords("");
+
+        assertNotNull(result);
+        verify(recordDao).searchRecords("");
+    }
+
+    // getAllRecords() should correctly map category list → individual params
+    @Test
+    void testGetAllRecordsWithCategories() {
+        List<Integer> categories = List.of(1, 2, 3);
+
+        recordService.getAllRecords("ON", true, categories, true, true, true, false);
+
+        verify(recordDao, times(1)).getAllRecords(
+            "ON", true,
+            1, 2, 3, // first three categories
+            null, null, // remaining two become null
+            true, true, true, false
+        );
+    }
+
+
+    // getAllRecords() with null categories should pass all category params as null
+    @Test
+    void testGetAllRecordsNullCategories() {
+        recordService.getAllRecords("ON", false, null, null, null, null, null);
+
+        verify(recordDao).getAllRecords(
+            "ON", false,
+            null, null, null, null, null,
+            null, null, null, null
+        );
+    }
+
+
 
 }

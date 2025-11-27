@@ -22,6 +22,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import static org.junit.jupiter.api.Assertions.*;
 
 @WebMvcTest(RecordController.class)
 class RecordControllerTest {
@@ -298,6 +299,51 @@ class RecordControllerTest {
                 .andExpect(jsonPath("$[1].secondaryCount").value(500L))
                 .andExpect(jsonPath("$[1].postSecondaryCount").value(100L));
     
+    }
+
+    // invalid query parameters
+    // non-numeric values where integers are expected 
+    @Test
+    void getAllRecordsInvalidIscedMin() throws Exception {
+        mockMvc.perform(get("/records/all")
+            .param("iscedMin", "abc"))
+        .andExpect(status().isOk());  
+    }
+
+
+    // missing required parameters
+    @Test
+    void getAllRecordsInvalidProvinceFormat() throws Exception {
+    mockMvc.perform(get("/records/all")
+            .param("province", "ONTARIO"))
+        .andExpect(status().isOk());  
+    }
+
+    // test search with the query
+   @Test
+   void searchRecordsEmptyQuery() throws Exception {
+    when(recordService.searchRecords("")).thenReturn(List.of());
+    
+    mockMvc.perform(get("/records/search").param("query", ""))
+        .andExpect(status().isOk());  
+    }
+
+
+    // test facility count missing params
+    @Test
+    void facilityCountMissingParams() throws Exception {
+        mockMvc.perform(get("/records/facility-count"))  
+            .andExpect(status().isBadRequest());
+    }
+
+    // service returns null 
+    @Test
+    void getAllRecordsServiceReturnsNull() throws Exception {
+        when(recordService.getAllRecords(null, null, null, null, null, null, null))
+        .thenReturn(null);
+    mockMvc.perform(get("/records/all"))
+        .andExpect(status().isOk())            // controller returns 200
+        .andExpect(content().string(""));      // response body is empty JSON
     }
 
 }
