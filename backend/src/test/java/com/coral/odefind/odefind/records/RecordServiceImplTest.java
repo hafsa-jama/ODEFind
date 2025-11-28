@@ -92,30 +92,31 @@ public class RecordServiceImplTest {
     // getAllRecords() should correctly map category list → individual params
     @Test
     void testGetAllRecordsWithCategories() {
+
         List<Integer> categories = List.of(1, 2, 3);
 
         recordService.getAllRecords("ON", true, categories, true, true, true, false);
 
         verify(recordDao, times(1)).getAllRecords(
-            "ON", true,
-            1, 2, 3, // first three categories
-            null, null, // remaining two become null
-            true, true, true, false
+                "ON", true,
+                1, 2, 3, // first three categories
+                null, null, // remaining two become null
+                true, true, true, false
         );
     }
 
 
-    // getAllRecords() with null categories should pass all category params as null
     @Test
     void testGetAllRecordsNullCategories() {
         recordService.getAllRecords("ON", false, null, null, null, null, null);
 
         verify(recordDao).getAllRecords(
-            "ON", false,
-            null, null, null, null, null,
-            null, null, null, null
+                        "ON", false,
+                        null, null, null, null, null,
+                        null, null, null, null
         );
     }
+
 
 
 
