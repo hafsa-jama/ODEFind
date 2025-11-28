@@ -22,7 +22,6 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import static org.junit.jupiter.api.Assertions.*;
 
 @WebMvcTest(RecordController.class)
 class RecordControllerTest {
@@ -310,7 +309,7 @@ class RecordControllerTest {
                 .andExpect(status().isOk());
     }
 
-    // missing required parameters
+    // tests incorrect parameter
     @Test
     void getAllRecordsInvalidProvinceFormat() throws Exception {
         mockMvc.perform(get("/records/all")
