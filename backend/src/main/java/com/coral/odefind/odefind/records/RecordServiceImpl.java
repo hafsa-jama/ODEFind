@@ -10,6 +10,7 @@ import com.coral.odefind.odefind.records.dao.RecordDao;
 import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
+import com.coral.odefind.odefind.exceptions.RecordNotFoundException;
 
 @Service
 public class RecordServiceImpl implements RecordService {
@@ -45,7 +46,8 @@ public class RecordServiceImpl implements RecordService {
 
     @Override
     public Record getRecordId(String id) {
-        return this.recordDao.findById(id).orElse(null);
+        return this.recordDao.findById(id)
+        .orElseThrow(() -> new RecordNotFoundException("Record not found: " + id));
     }
 
     @Override
