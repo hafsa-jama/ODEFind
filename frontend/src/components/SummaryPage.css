@@ -15,19 +15,34 @@
     animation: ease;
     transition: transform 0.2s ease-out;
 
-    .contentContainer {
-        height: 100%;
-        width: 100%;
-        overflow-x: hidden;
-        scrollbar-base-color: #193b05;
-        scrollbar-track-color: #7bff2d;
-    }
-
     h4 {
         border-bottom-style: solid;
         border-bottom-width: 5px;
         width: fit-content;
     }
+}
+
+.contentContainer {
+    height: 100vh;
+    width: 100%;
+    padding-right: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.contentContainer::-webkit-scrollbar {
+    width: 12px;
+    border-radius: 10px;
+}
+
+.contentContainer::-webkit-scrollbar-track {
+    background: rgba(44, 112, 0, 0.34);
+    border-radius: 10px;
+}
+
+.contentContainer::-webkit-scrollbar-thumb {
+    background: #193b05;
+    border-radius: 10px;
 }
 
 .open {
