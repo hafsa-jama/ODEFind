@@ -152,7 +152,7 @@ export const SummaryPage = () => {
                     val1={comparisonResults[0].elementaryCount}
                     val2={comparisonResults[1].elementaryCount}
                     max={comparisonMax}
-                    label="Elementary School"
+                    label="Elementary Schools"
                 />
                 <ComparisonRow
                     val1={comparisonResults[0].middleCount}
