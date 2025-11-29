@@ -33,9 +33,11 @@ export const getFacilityComparison = async (prov1: string, prov2: string): Promi
     console.log(`${API_URL}/facility-count?p1=ON&p2=AB`);
     const response = await fetch(`${API_URL}/facility-count?p1=${prov1}&p2=${prov2}`);
     if (!response.ok) {throw new Error(`Comparison failed: ${response}`);}
-    const result = await response.json();
+    const result = (await response.json()) as facilityCount[];
     if (result.length !== 2) {
         throw new Error(`Invalid result length: ${result}`);
     }
+    // Make sure results are correctly sorted - prov1 comes first
+    result.sort((r1) => r1.province === prov1 ? -1: 1);
     return result;
 };
