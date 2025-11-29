@@ -22,6 +22,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import com.coral.odefind.odefind.exceptions.RecordNotFoundException;
 
 @WebMvcTest(RecordController.class)
 class RecordControllerTest {
@@ -149,27 +150,27 @@ class RecordControllerTest {
         verify(recordService).getRecordId("1");
     }
 
-    @Test
     //test returns 404 when the record ID does not exist 
+    @Test
     void recordNotFound() throws Exception {
-        when(recordService.getRecordId("56ib")).thenReturn(null);
+        when(recordService.getRecordId("56ib"))
+                .thenThrow(new RecordNotFoundException("Record not found: 56ib"));
 
-        mockMvc.perform(get("/records/get/56ib")
-                .contentType(MediaType.APPLICATION_JSON))
+        mockMvc.perform(get("/records/get/56ib"))
                 .andExpect(status().isNotFound());
     }
 
+
     @Test
-    // test exception thrown branch
     void returnByIdException() throws Exception {
 
-        when(recordService.getRecordId("56ib")).thenThrow(new RuntimeException("test"));
+        when(recordService.getRecordId("56ib"))
+                .thenThrow(new RuntimeException("test"));
 
-        mockMvc.perform(get("/records/get/56ib")
-                .contentType(MediaType.APPLICATION_JSON))
-                .andExpect(status().isNotFound());
-
+        mockMvc.perform(get("/records/get/56ib"))
+                .andExpect(status().isInternalServerError());
     }
+
 
 
     @Test
