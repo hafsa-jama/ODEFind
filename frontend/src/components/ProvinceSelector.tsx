@@ -5,15 +5,19 @@ import "./Filter.css";
 export const ProvinceSelector = ({
     selectedProvince,
     setSelectedProvince,
-    allowAll=true
+    allowAll=true,
+    exclude=[]
 }:{
     selectedProvince:string,
     setSelectedProvince: (province:string) => void,
-    allowAll?:boolean
+    allowAll?:boolean,
+    exclude?: string[],
 }) => {
     const provinceOptions = useMemo(
-        () => allowAll ? [["all", "All provinces"]].concat(Object.entries(provinces)) : Object.entries(provinces),
-        [allowAll]);
+        () => (
+            allowAll ? [["all", "All provinces"]].concat(Object.entries(provinces)) : Object.entries(provinces))
+            .filter(s => !exclude.includes(s[0])),
+        [allowAll, exclude]);
 
     return <select
         className="filter-select"

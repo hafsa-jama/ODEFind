@@ -61,7 +61,20 @@
     padding: 5px;
     border-width: 2px;
     border-style: solid;
-    border-color: rgba(46, 69, 38, 0.78);;
+    border-color: rgba(46, 69, 38, 0.78);
+}
+
+.rowLabelContainer {
+    flex: 1;
+    flex-direction: row;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 20px 0 20px;
+    align-items: center;
+
+    p, h3 {
+        margin: 10px 0 3px 0
+    }
 }
 
 .graphRow {
@@ -86,7 +99,7 @@
 
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.45s ease-out,  width 0.45s ease-out;
+    transition: transform 0.45s ease-out,  width 0.45s ease-out, color 0.45s ease-out;
 
     div {
         height: 100%;
@@ -95,4 +108,14 @@
 
 .barContainer.open {
     transform: scaleX(1);
+}
+
+.barContainer.leftCurve {
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+}
+
+.barContainer.rightCurve {
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
 }

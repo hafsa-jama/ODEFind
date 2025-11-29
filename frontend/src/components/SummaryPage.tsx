@@ -27,7 +27,7 @@ const GraphRow = ({data, max}:{data: flawRecord; max: number}) => {
     </div>;
 };
 
-const ComparisonRow = ({val1, val2, max}:{val1: number; val2: number, max: number}) => {
+const ComparisonRow = ({val1, val2, max, label}:{val1: number; val2: number, max: number; label: string;}) => {
     const [open, setOpen] = useState(false);
     useEffect(() => {
         setOpen(true);
@@ -36,18 +36,34 @@ const ComparisonRow = ({val1, val2, max}:{val1: number; val2: number, max: numbe
     const width1 = useMemo(() => `${val1/max*100}%`, [max, val1]);
     const width2 = useMemo(() => `${val2/max*100}%`, [max, val2]);
 
-    return <div className="graphRow" style={{justifyContent: "center"}}>
-        <div style={{width: "50%", flexDirection: "row"}}>
-            <div
-                className={`barContainer ${open ? "open" : ""}`}
-                style={{transformOrigin: "right", width: width1, backgroundColor: val1>val2 ? "green" : "red", justifySelf: "right"}}
-            />
+    return <div style={{flex:1}}>
+        <div className="rowLabelContainer">
+            <p>{val1}</p>
+            <h3>{label}</h3>
+            <p>{val2}</p>
         </div>
-        <div style={{width: "50%", flexDirection: "row", alignContent: "right", justifyContent: "right"}}>
-            <div
-                className={`barContainer ${open ? "open" : ""}`}
-                style={{transformOrigin: "left", width: width2, backgroundColor: val2>val1 ? "green" : "red"}}
-            />
+        <div className="graphRow" style={{justifyContent: "center"}}>
+            <div style={{width: "50%", flexDirection: "row"}}>
+                <div
+                    className={`barContainer leftCurve ${open ? "open" : ""}`}
+                    style={{
+                        transformOrigin: "right",
+                        justifySelf: "right",
+                        width: width1,
+                        backgroundColor: val1>val2 ? "green" : "red",
+                    }}
+                />
+            </div>
+            <div style={{width: "50%", flexDirection: "row", alignContent: "right", justifyContent: "right"}}>
+                <div
+                    className={`barContainer rightCurve ${open ? "open" : ""}`}
+                    style={{
+                        transformOrigin: "left",
+                        width: width2,
+                        backgroundColor: val2>val1 ? "green" : "red"
+                    }}
+                />
+            </div>
         </div>
     </div>;
 };
@@ -122,41 +138,41 @@ export const SummaryPage = () => {
 
             <h1>Compare facilities by province</h1>
             <h3>Province 1</h3>
-            <ProvinceSelector selectedProvince={prov1} setSelectedProvince={setProv1}/>
+            <ProvinceSelector selectedProvince={prov1} setSelectedProvince={setProv1} allowAll={false} exclude={[prov2]}/>
             <h3>Province 2</h3>
-            <ProvinceSelector selectedProvince={prov2} setSelectedProvince={setProv2}/>
-            <div className="graphContainer" style={{marginTop: 20}}>
-                <h3>Kindergartens</h3>
-                {isOpen && <ComparisonRow
+            <ProvinceSelector selectedProvince={prov2} setSelectedProvince={setProv2} allowAll={false} exclude={[prov1]}/>
+            {isOpen && <div className="graphContainer" style={{marginTop: 20}}>
+                <ComparisonRow
                     val1={comparisonResults[0].earlyEducationCount}
                     val2={comparisonResults[1].earlyEducationCount}
                     max={comparisonMax}
-                />}
-                <h3>Elementary School</h3>
-                {isOpen && <ComparisonRow
+                    label="Kindergartens"
+                />
+                <ComparisonRow
                     val1={comparisonResults[0].elementaryCount}
                     val2={comparisonResults[1].elementaryCount}
                     max={comparisonMax}
-                />}
-                <h3>Middle Schools</h3>
-                {isOpen && <ComparisonRow
+                    label="Elementary School"
+                />
+                <ComparisonRow
                     val1={comparisonResults[0].middleCount}
                     val2={comparisonResults[1].middleCount}
                     max={comparisonMax}
-                />}
-                <h3>High Schools</h3>
-                {isOpen && <ComparisonRow
+                    label="Middle Schools"
+                />
+                <ComparisonRow
                     val1={comparisonResults[0].secondaryCount}
                     val2={comparisonResults[1].secondaryCount}
                     max={comparisonMax}
-                />}
-                <h3>Post-Secondary Schools</h3>
-                {isOpen && <ComparisonRow
+                    label="High Schools"
+                />
+                <ComparisonRow
                     val1={comparisonResults[0].postSecondaryCount}
                     val2={comparisonResults[1].postSecondaryCount}
                     max={comparisonMax}
-                />}
-            </div>
+                    label="Post-Secondary schools"
+                />
+            </div>}
 
             <div style={{marginTop: 100}}/>
         </div>
