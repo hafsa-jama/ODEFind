@@ -30,7 +30,6 @@ export const getFlawCount = async (): Promise<flawRecord[]> => {
 };
 
 export const getFacilityComparison = async (prov1: string, prov2: string): Promise<facilityCount[]> => {
-    console.log(`${API_URL}/facility-count?p1=ON&p2=AB`);
     const response = await fetch(`${API_URL}/facility-count?p1=${prov1}&p2=${prov2}`);
     if (!response.ok) {throw new Error(`Comparison failed: ${response}`);}
     const result = (await response.json()) as facilityCount[];
