@@ -42,28 +42,28 @@ public class RecordServiceImpl implements RecordService {
             catFive = categories.size() > 4 ? categories.get(4) : null;
         }
         
-       Iterable<RecordSummary> results = recordDao.getAllRecords(
-            province, french, catOne, catTwo, catThree, catFour, catFive,
-            hasCoords, validAddress, validIscedLevel, fiMissingFlag
+        Iterable<RecordSummary> results = recordDao.getAllRecords(
+                province, french, catOne, catTwo, catThree, catFour, catFive,
+                hasCoords, validAddress, validIscedLevel, fiMissingFlag
         );
 
-         List<RecordSummaryDTO> dtoList =
-        StreamSupport.stream(results.spliterator(), false)
-            .map(r -> new RecordSummaryDTO(
-                r.getId(),
-                r.getIscedMin(),
-                r.getIscedMax(),
-                r.getxCoord(),
-                r.getyCoord(),
-                r.getName(),
-                r.getHasCoords(),
-                r.getValidAddress(),
-                r.getValidIscedLevel(),
-                r.getFiMissingFlag()
+        List<RecordSummaryDTO> dtoList =
+                 StreamSupport.stream(results.spliterator(), false)
+                 .map(r -> new RecordSummaryDTO(
+                 r.getId(),
+                 r.getIscedMin(),
+                 r.getIscedMax(),
+                 r.getxCoord(),
+                 r.getyCoord(),
+                 r.getName(),
+                 r.getHasCoords(),
+                 r.getValidAddress(),
+                 r.getValidIscedLevel(),
+                 r.getFiMissingFlag()
             ))
-            .collect(Collectors.toList());
+                .collect(Collectors.toList());
 
-    return dtoList;
+        return dtoList;
     }
 
     @Override
@@ -72,13 +72,13 @@ public class RecordServiceImpl implements RecordService {
         .orElseThrow(() -> new RecordNotFoundException("Record not found: " + id));
     }
 
-   @Override
+    @Override
     public Iterable<RecordSummaryDTO> searchRecords(String query) {
         Iterable<RecordSummary> results = recordDao.searchRecords(query);
 
         List<RecordSummaryDTO> dtoList =
-        StreamSupport.stream(results.spliterator(), false)
-            .map(r -> new RecordSummaryDTO(
+                StreamSupport.stream(results.spliterator(), false)
+                .map(r -> new RecordSummaryDTO(
                 r.getId(),
                 r.getIscedMin(),
                 r.getIscedMax(),
@@ -90,9 +90,9 @@ public class RecordServiceImpl implements RecordService {
                 r.getValidIscedLevel(),
                 r.getFiMissingFlag()
             ))
-            .collect(Collectors.toList());
+                .collect(Collectors.toList());
 
-    return dtoList;
+        return dtoList;
     }
 
     @Override
