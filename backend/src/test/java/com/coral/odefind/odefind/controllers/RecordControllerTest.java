@@ -23,6 +23,8 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import com.coral.odefind.odefind.exceptions.RecordNotFoundException;
+import com.coral.odefind.odefind.records.models.RecordSummaryTest;
+
 
 @WebMvcTest(RecordController.class)
 class RecordControllerTest {
@@ -32,90 +34,6 @@ class RecordControllerTest {
 
     @MockBean
     private RecordService recordService;
-
-    // This class is needed for unit test involving RecordSummary since it is only an Interface
-    // and therefore can't be mocked on its own
-    private static class RecordSummaryTest implements RecordSummary {
-    
-        private final String id;
-        private final int iscedMin;
-        private final int iscedMax;
-        private final Double xCoord;
-        private final Double yCoord;
-        private final String name;
-        private final Boolean hasCoords;
-        private final Boolean validAddress;
-        private final Boolean validIscedLevel;
-        private final Boolean fiMissingFlag;
-
-        RecordSummaryTest (String id, int iscedMin, int iscedMax,
-                        Double xCoord, Double yCoord, String name,
-                        Boolean hasCoords, Boolean validAddress,
-                        Boolean validIscedLevel, Boolean fiMissingFlag) {
-            this.id = id;
-            this.iscedMin = iscedMin;
-            this.iscedMax = iscedMax;
-            this.xCoord = xCoord;
-            this.yCoord = yCoord;
-            this.name = name;
-            this.hasCoords = hasCoords;
-            this.validAddress = validAddress;
-            this.validIscedLevel = validIscedLevel;
-            this.fiMissingFlag = fiMissingFlag;
-        }
-
-        @Override
-        public String getId() {
-            return id;
-        }
-
-        @Override
-        public int getIscedMin() {
-            return iscedMin;
-        }
-
-        @Override
-        public int getIscedMax() {
-            return iscedMax;
-        }
-
-        @Override
-        public Double getxCoord() {
-            return xCoord;
-        }
-        
-        @Override
-        public Double getyCoord() {
-            return yCoord;
-        }
-
-        @Override
-        public String getName() {
-            return name;
-        }
-
-        @Override
-        public Boolean getHasCoords() {
-            return hasCoords;
-        }
-
-        @Override
-        public Boolean getValidAddress() {
-            return validAddress;
-        }
-
-        @Override
-        public Boolean getValidIscedLevel() {
-            return validIscedLevel;
-        }
-
-        @Override
-        public Boolean getFiMissingFlag() {
-            return fiMissingFlag;
-        }
-
-    }
-
     @Test
     //Returns record by Id
     void returnRecordId() throws Exception {

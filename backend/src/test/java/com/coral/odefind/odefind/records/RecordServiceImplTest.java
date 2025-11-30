@@ -2,6 +2,7 @@ package com.coral.odefind.odefind.records;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -14,6 +15,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import com.coral.odefind.odefind.exceptions.RecordNotFoundException;
 import com.coral.odefind.odefind.records.dao.RecordDao;
 import com.coral.odefind.odefind.records.models.Record;
 
@@ -56,9 +58,10 @@ public class RecordServiceImplTest {
     void testGetRecordIdReturnsNullWhenNotFound() {
         when(recordDao.findById("999")).thenReturn(Optional.empty());
 
-        Record result = recordService.getRecordId("999");
+        assertThrows(RecordNotFoundException.class, () -> {
+            recordService.getRecordId("999");
+        });
 
-        assertEquals(null, result);
         verify(recordDao, times(1)).findById("999");
     }
 
