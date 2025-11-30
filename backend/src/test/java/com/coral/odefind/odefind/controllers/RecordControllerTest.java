@@ -14,7 +14,7 @@ import com.coral.odefind.odefind.records.RecordService;
 import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
-import com.coral.odefind.odefind.records.models.RecordSummary;
+import com.coral.odefind.odefind.records.models.RecordSummaryDTO;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +23,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import com.coral.odefind.odefind.exceptions.RecordNotFoundException;
-import com.coral.odefind.odefind.records.models.RecordSummaryTest;
+
 
 
 @WebMvcTest(RecordController.class)
@@ -95,7 +95,7 @@ class RecordControllerTest {
     // test for a list with one RecordSummary - no filters
     void getAllRecordsListReturn() throws Exception {
         
-        RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
+        RecordSummaryDTO record = new RecordSummaryDTO("12b", 3, 3, 
                     23.25, 43.54,"Kayla",true,true,true,false);
 
         when(recordService.getAllRecords(null, null, null, null, 
@@ -131,7 +131,7 @@ class RecordControllerTest {
     // test for a list with one RecordSummary with a filter
     void getAllRecordsListWithFilter() throws Exception {
 
-        RecordSummary record = new RecordSummaryTest("12b", 3, 3,
+        RecordSummaryDTO record = new RecordSummaryDTO("12b", 3, 3,
                     23.25, 43.54,"School name", true, true, true, false);
 
         when(recordService.getAllRecords("ON", null, null, null,
@@ -151,7 +151,7 @@ class RecordControllerTest {
     //Tests search endpoint response.
     void searchRecordResults() throws Exception {
 
-        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76,"Maya", 
+        RecordSummaryDTO resultRecord = new RecordSummaryDTO("123", 5, 6, 12.98, 36.76,"Maya", 
                 true, true, true, false);
         when(recordService.searchRecords("abc")).thenReturn(List.of(resultRecord));
         mockMvc.perform(get("/records/search")

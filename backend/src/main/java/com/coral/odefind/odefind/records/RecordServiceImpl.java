@@ -1,6 +1,8 @@
 package com.coral.odefind.odefind.records;
 
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,6 +13,7 @@ import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.exceptions.RecordNotFoundException;
+import com.coral.odefind.odefind.records.models.RecordSummaryDTO;
 
 @Service
 public class RecordServiceImpl implements RecordService {
@@ -23,7 +26,7 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public Iterable<RecordSummary> getAllRecords(String province, 
+    public Iterable<RecordSummaryDTO> getAllRecords(String province, 
             Boolean french, List<Integer> categories, Boolean hasCoords,
             Boolean validAddress, Boolean validIscedLevel, Boolean fiMissingFlag) {
 
@@ -39,9 +42,28 @@ public class RecordServiceImpl implements RecordService {
             catFive = categories.size() > 4 ? categories.get(4) : null;
         }
         
-        return this.recordDao.getAllRecords(province, french, catOne,
-            catTwo, catThree, catFour, catFive, hasCoords, validAddress,
-            validIscedLevel, fiMissingFlag);
+       Iterable<RecordSummary> results = recordDao.getAllRecords(
+            province, french, catOne, catTwo, catThree, catFour, catFive,
+            hasCoords, validAddress, validIscedLevel, fiMissingFlag
+        );
+
+         List<RecordSummaryDTO> dtoList =
+        StreamSupport.stream(results.spliterator(), false)
+            .map(r -> new RecordSummaryDTO(
+                r.getId(),
+                r.getIscedMin(),
+                r.getIscedMax(),
+                r.getxCoord(),
+                r.getyCoord(),
+                r.getName(),
+                r.getHasCoords(),
+                r.getValidAddress(),
+                r.getValidIscedLevel(),
+                r.getFiMissingFlag()
+            ))
+            .collect(Collectors.toList());
+
+    return dtoList;
     }
 
     @Override
@@ -50,9 +72,27 @@ public class RecordServiceImpl implements RecordService {
         .orElseThrow(() -> new RecordNotFoundException("Record not found: " + id));
     }
 
-    @Override
-    public Iterable<RecordSummary> searchRecords(String query) {
-        return recordDao.searchRecords(query);
+   @Override
+    public Iterable<RecordSummaryDTO> searchRecords(String query) {
+        Iterable<RecordSummary> results = recordDao.searchRecords(query);
+
+        List<RecordSummaryDTO> dtoList =
+        StreamSupport.stream(results.spliterator(), false)
+            .map(r -> new RecordSummaryDTO(
+                r.getId(),
+                r.getIscedMin(),
+                r.getIscedMax(),
+                r.getxCoord(),
+                r.getyCoord(),
+                r.getName(),
+                r.getHasCoords(),
+                r.getValidAddress(),
+                r.getValidIscedLevel(),
+                r.getFiMissingFlag()
+            ))
+            .collect(Collectors.toList());
+
+    return dtoList;
     }
 
     @Override

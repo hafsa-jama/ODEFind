@@ -2,11 +2,12 @@ package com.coral.odefind.odefind.controllers;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import com.coral.odefind.odefind.records.models.RecordSummary;
+
 import com.coral.odefind.odefind.records.RecordService;
 import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
+import com.coral.odefind.odefind.records.models.RecordSummaryDTO;
 
 import java.util.List;
 
@@ -33,7 +34,7 @@ public class RecordController {
     }
     
     @GetMapping("/all")
-    private @ResponseBody Iterable<RecordSummary> getAllRecords(
+    private @ResponseBody Iterable<RecordSummaryDTO> getAllRecords(
             @RequestParam(name = "province", required = false) String province,
             @RequestParam(name = "french", required = false) Boolean french,
             @RequestParam(name = "category", required = false) List<Integer> categories,
@@ -54,7 +55,7 @@ public class RecordController {
     }
 
     @GetMapping("/search")
-    private @ResponseBody Iterable<RecordSummary> searchRecords(@RequestParam String query) {
+    private @ResponseBody Iterable<RecordSummaryDTO> searchRecords(@RequestParam String query) {
         return recordService.searchRecords(query);
     }
 

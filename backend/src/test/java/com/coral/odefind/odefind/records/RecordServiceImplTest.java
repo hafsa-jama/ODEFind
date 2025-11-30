@@ -20,8 +20,8 @@ import com.coral.odefind.odefind.records.dao.RecordDao;
 import com.coral.odefind.odefind.records.models.Record;
 
 import java.util.List;
-import com.coral.odefind.odefind.records.models.RecordSummary;
 import static org.junit.jupiter.api.Assertions.fail;
+import com.coral.odefind.odefind.records.models.RecordSummaryDTO;
 
 
 
@@ -86,7 +86,7 @@ public class RecordServiceImplTest {
     void testSearchRecordsEmptyQuery() {
         when(recordDao.searchRecords("")).thenReturn(List.of());
 
-        Iterable<RecordSummary> result = recordService.searchRecords("");
+        Iterable<RecordSummaryDTO> result = recordService.searchRecords("");
 
         assertNotNull(result);
         verify(recordDao).searchRecords("");
