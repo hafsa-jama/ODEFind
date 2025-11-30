@@ -1,6 +1,7 @@
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import "./FilterPanel.css";
-import {iscedColors, iscedDisplayStrings, provinces} from "../types";
+import {iscedColors, iscedDisplayStrings} from "../types";
+import {ProvinceSelector} from "./ProvinceSelector";
 
 const languageOptions = [
     "Any",
@@ -9,9 +10,7 @@ const languageOptions = [
 ];
 
 const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void; numValues: number}) => {
-    const provinceOptions = useMemo(() => [["all", "All provinces"]].concat(Object.entries(provinces)), []);
     const facilityOptions: [number, string][] = useMemo(() => iscedDisplayStrings.map((val, i) => [i, val]), []);
-
     const [selectedProvince, setSelectedProvince] = useState<string>("all");
     const [selectedCats, setSelectedCats] = useState<number[]>(facilityOptions.map(f => f[0]));
     const [frenchImmersionOnly, setFrenchImmersionOnly] = useState<number>(0);
@@ -68,7 +67,6 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
     }, [
         facilityOptions.length,
         frenchImmersionOnly,
-        provinceOptions.length,
         selectedCats,
         selectedProvince,
         setFilter
@@ -90,27 +88,12 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
             <div className="panel-content">
                 {open && (
                     <div className="filter-inner">
-
                         <h3 className="filter-subtitle">{numValues} records displayed</h3>
-    
                         <h2 className="filter-title">Filter By</h2>
-    
                         <div className="filter-section">
                             <div className="filter-section-title">Province</div>
-                            <select
-                                className="filter-select"
-                                id="province-select"
-                                value={selectedProvince}
-                                onChange={(e) => setSelectedProvince(e.target.value)}
-                            >
-                                {provinceOptions.map((prov) => (
-                                    <option key={prov[0]} value={prov[0]}>
-                                        {prov[1]}
-                                    </option>
-                                ))}
-                            </select>
+                            <ProvinceSelector selectedProvince={selectedProvince} setSelectedProvince={setSelectedProvince}/>
                         </div>
-    
                         <div className="filter-section">
                             <div className="filter-section-title">Facility Type</div>
                             <div className="filter-checkbox-list">
@@ -125,7 +108,6 @@ const FilterPanel = ({setFilter, numValues}:{setFilter: (filter: string) => void
                                         />
                                     </label>
                                 ))}
-
                             </div>
                         </div>
     

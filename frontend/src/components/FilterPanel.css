@@ -78,16 +78,6 @@
     margin-bottom: 10px;
 }
 
-.filter-select {
-    width: 100%;
-    padding: 10px 12px;
-    font-size: 17px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    background: #fafafa;
-}
-
-
 /* Toggles */
 .filter-checkbox-list {
     display: flex;

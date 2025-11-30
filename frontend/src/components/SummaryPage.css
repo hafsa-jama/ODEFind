@@ -8,12 +8,11 @@
     top: 0;
     transform: translateX(100%);
 
-    min-width: 350px;
+    min-width: 400px;
     max-width: 600px;
     background-color: rgba(220, 255, 209, 0.78);
 
     animation: ease;
-
     transition: transform 0.2s ease-out;
 
     h4 {
@@ -21,6 +20,29 @@
         border-bottom-width: 5px;
         width: fit-content;
     }
+}
+
+.contentContainer {
+    height: 100vh;
+    width: 100%;
+    padding-right: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.contentContainer::-webkit-scrollbar {
+    width: 12px;
+    border-radius: 10px;
+}
+
+.contentContainer::-webkit-scrollbar-track {
+    background: rgba(44, 112, 0, 0.34);
+    border-radius: 10px;
+}
+
+.contentContainer::-webkit-scrollbar-thumb {
+    background: #193b05;
+    border-radius: 10px;
 }
 
 .open {
@@ -50,11 +72,24 @@
 }
 
 .graphContainer {
-    background-color: rgba(253, 255, 250, 0.78);
+    background-color: rgba(253, 255, 250);
     padding: 5px;
     border-width: 2px;
     border-style: solid;
-    border-color: rgba(46, 69, 38, 0.78);;
+    border-color: rgba(46, 69, 38, 0.78);
+}
+
+.rowLabelContainer {
+    flex: 1;
+    flex-direction: row;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 20px 0 20px;
+    align-items: center;
+
+    p, h3 {
+        margin: 10px 0 3px 0
+    }
 }
 
 .graphRow {
@@ -66,6 +101,7 @@
 
     h3 {
         line-height: 0;
+        margin-right: 20px;
     }
 }
 
@@ -75,11 +111,10 @@
     display: flex;
     flex-direction: row;
     justify-content: end;
-    margin-left: 20px;
 
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.45s ease-out;
+    transition: transform 0.45s ease-out,  width 0.45s ease-out, color 0.45s ease-out;
 
     div {
         height: 100%;
@@ -88,4 +123,14 @@
 
 .barContainer.open {
     transform: scaleX(1);
+}
+
+.barContainer.leftCurve {
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+}
+
+.barContainer.rightCurve {
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
 }

@@ -63,6 +63,15 @@ export type flawRecord = {
     province: keyof typeof provinces;
 };
 
+export type facilityCount = {
+    province: keyof typeof provinces;
+    earlyEducationCount: number;
+    elementaryCount: number;
+    middleCount: number;
+    secondaryCount: number;
+    postSecondaryCount: number;
+};
+
 export const flawColors = {
     isced: "#ffff00",
     coords: "#00ffd0",
