@@ -3,7 +3,8 @@ package com.coral.odefind.odefind.records.dao;
 import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
-import com.coral.odefind.odefind.records.models.RecordSummary;
+
+import com.coral.odefind.odefind.records.models.RecordSummaryDTO;
 
 import java.util.List;
 
@@ -12,46 +13,71 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
 
 public interface RecordDao extends CrudRepository<Record, String> {
-
+    
     @Query("""
-        SELECT r.id AS id, r.iscedMin as iscedMin, r.iscedMax AS iscedMax, 
-        r.xCoord AS xCoord, r.yCoord AS yCoord, r.hasCoords AS hasCoords,
-        r.validAddress AS validAddress, r.validIscedLevel AS validIscedLevel,
-        r.fiMissingFlag AS fiMissingFlag
+        SELECT new com.coral.odefind.odefind.records.models.RecordSummaryDTO(
+                r.id,
+                r.iscedMin,
+                r.iscedMax,
+                r.xCoord,
+                r.yCoord,
+                r.name,
+                r.hasCoords,
+                r.validAddress,
+                r.validIscedLevel,
+                r.fiMissingFlag
+        )
         FROM Record r
         WHERE (:province IS NULL OR r.province = :province)
-          AND (:french IS NULL OR r.french = :french)
-          AND (:hasCoords IS NULL OR r.hasCoords = :hasCoords)
-          AND (:validAddress IS NULL OR r.validAddress = :validAddress)
-          AND (:validIscedLevel IS NULL OR r.validIscedLevel = :validIscedLevel)
-          AND (:fiMissingFlag IS NULL OR r.fiMissingFlag = :fiMissingFlag)
-          AND (
+        AND (:french IS NULL OR r.french = :french)
+        AND (:hasCoords IS NULL OR r.hasCoords = :hasCoords)
+        AND (:validAddress IS NULL OR r.validAddress = :validAddress)
+        AND (:validIscedLevel IS NULL OR r.validIscedLevel = :validIscedLevel)
+        AND (:fiMissingFlag IS NULL OR r.fiMissingFlag = :fiMissingFlag)
+        AND (
                 (:catOne IS NOT NULL AND :catOne BETWEEN r.iscedMin AND r.iscedMax)
                 OR (:catTwo IS NOT NULL AND :catTwo BETWEEN r.iscedMin AND r.iscedMax)
                 OR (:catThree IS NOT NULL AND :catThree BETWEEN r.iscedMin AND r.iscedMax)
                 OR (:catFour IS NOT NULL AND :catFour BETWEEN r.iscedMin AND r.iscedMax)
                 OR (:catFive IS NOT NULL AND :catFive BETWEEN r.iscedMin AND r.iscedMax)
                 OR (:catOne IS NULL AND :catTwo IS NULL AND :catThree IS NULL 
-                    AND :catFour IS NULL AND :catFive IS NULL)
-            )
+                        AND :catFour IS NULL AND :catFive IS NULL)
+                )
             """)
-    Iterable<RecordSummary> getAllRecords (
-            @Param("province") String province,
-            @Param("french") Boolean french,
-            @Param("catOne") Integer catOne,
-            @Param("catTwo") Integer catTwo,
-            @Param("catThree") Integer catThree,
-            @Param("catFour") Integer catFour,
-            @Param("catFive") Integer catFive,
-            @Param("hasCoords") Boolean hasCoords,
-            @Param("validAddress") Boolean validAddress,
-            @Param("validIscedLevel") Boolean validIscedLevel,
-            @Param("fiMissingFlag") Boolean fiMissingFlag);
 
-    @Query("SELECT r.id AS id, r.iscedMin AS iscedMin, r.iscedMax as iscedMax, " + 
-            " r.xCoord AS xCoord, r.yCoord AS yCoord, r.name AS name FROM Record r " +
-            " WHERE LOWER(r.name) LIKE LOWER(CONCAT('%', :query, '%'))")
-    Iterable<RecordSummary> searchRecords(@Param("query") String query);
+
+    Iterable<RecordSummaryDTO> getAllRecords (
+                @Param("province") String province,
+                @Param("french") Boolean french,
+                @Param("catOne") Integer catOne,
+                @Param("catTwo") Integer catTwo,
+                @Param("catThree") Integer catThree,
+                @Param("catFour") Integer catFour,
+                @Param("catFive") Integer catFive,
+                @Param("hasCoords") Boolean hasCoords,
+                @Param("validAddress") Boolean validAddress,
+                @Param("validIscedLevel") Boolean validIscedLevel,
+                @Param("fiMissingFlag") Boolean fiMissingFlag);
+
+
+    @Query("""
+                SELECT new com.coral.odefind.odefind.records.models.RecordSummaryDTO(
+                        r.id,
+                        r.iscedMin,
+                        r.iscedMax,
+                        r.xCoord,
+                        r.yCoord,
+                        r.name,
+                        r.hasCoords,
+                        r.validAddress,
+                        r.validIscedLevel,
+                        r.fiMissingFlag
+                )
+                FROM Record r
+                WHERE LOWER(r.name) LIKE LOWER(CONCAT('%', :query, '%'))
+                    """)
+    
+    Iterable<RecordSummaryDTO> searchRecords(@Param("query") String query);
 
     @Query("""
         SELECT new com.coral.odefind.odefind.records.models.FlawCountDTO(

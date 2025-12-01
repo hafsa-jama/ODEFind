@@ -14,7 +14,7 @@ import com.coral.odefind.odefind.records.RecordService;
 import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
-import com.coral.odefind.odefind.records.models.RecordSummary;
+import com.coral.odefind.odefind.records.models.RecordSummaryDTO;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +24,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import com.coral.odefind.odefind.exceptions.RecordNotFoundException;
 
+
+
 @WebMvcTest(RecordController.class)
 class RecordControllerTest {
 
@@ -32,90 +34,6 @@ class RecordControllerTest {
 
     @MockBean
     private RecordService recordService;
-
-    // This class is needed for unit test involving RecordSummary since it is only an Interface
-    // and therefore can't be mocked on its own
-    private static class RecordSummaryTest implements RecordSummary {
-    
-        private final String id;
-        private final int iscedMin;
-        private final int iscedMax;
-        private final Double xCoord;
-        private final Double yCoord;
-        private final String name;
-        private final Boolean hasCoords;
-        private final Boolean validAddress;
-        private final Boolean validIscedLevel;
-        private final Boolean fiMissingFlag;
-
-        RecordSummaryTest (String id, int iscedMin, int iscedMax,
-                        Double xCoord, Double yCoord, String name,
-                        Boolean hasCoords, Boolean validAddress,
-                        Boolean validIscedLevel, Boolean fiMissingFlag) {
-            this.id = id;
-            this.iscedMin = iscedMin;
-            this.iscedMax = iscedMax;
-            this.xCoord = xCoord;
-            this.yCoord = yCoord;
-            this.name = name;
-            this.hasCoords = hasCoords;
-            this.validAddress = validAddress;
-            this.validIscedLevel = validIscedLevel;
-            this.fiMissingFlag = fiMissingFlag;
-        }
-
-        @Override
-        public String getId() {
-            return id;
-        }
-
-        @Override
-        public int getIscedMin() {
-            return iscedMin;
-        }
-
-        @Override
-        public int getIscedMax() {
-            return iscedMax;
-        }
-
-        @Override
-        public Double getxCoord() {
-            return xCoord;
-        }
-        
-        @Override
-        public Double getyCoord() {
-            return yCoord;
-        }
-
-        @Override
-        public String getName() {
-            return name;
-        }
-
-        @Override
-        public Boolean getHasCoords() {
-            return hasCoords;
-        }
-
-        @Override
-        public Boolean getValidAddress() {
-            return validAddress;
-        }
-
-        @Override
-        public Boolean getValidIscedLevel() {
-            return validIscedLevel;
-        }
-
-        @Override
-        public Boolean getFiMissingFlag() {
-            return fiMissingFlag;
-        }
-
-    }
-
     @Test
     //Returns record by Id
     void returnRecordId() throws Exception {
@@ -177,7 +95,7 @@ class RecordControllerTest {
     // test for a list with one RecordSummary - no filters
     void getAllRecordsListReturn() throws Exception {
         
-        RecordSummary record = new RecordSummaryTest("12b", 3, 3, 
+        RecordSummaryDTO record = new RecordSummaryDTO("12b", 3, 3, 
                     23.25, 43.54,"Kayla",true,true,true,false);
 
         when(recordService.getAllRecords(null, null, null, null, 
@@ -213,7 +131,7 @@ class RecordControllerTest {
     // test for a list with one RecordSummary with a filter
     void getAllRecordsListWithFilter() throws Exception {
 
-        RecordSummary record = new RecordSummaryTest("12b", 3, 3,
+        RecordSummaryDTO record = new RecordSummaryDTO("12b", 3, 3,
                     23.25, 43.54,"School name", true, true, true, false);
 
         when(recordService.getAllRecords("ON", null, null, null,
@@ -233,7 +151,7 @@ class RecordControllerTest {
     //Tests search endpoint response.
     void searchRecordResults() throws Exception {
 
-        RecordSummary resultRecord = new RecordSummaryTest("123", 5, 6, 12.98, 36.76,"Maya", 
+        RecordSummaryDTO resultRecord = new RecordSummaryDTO("123", 5, 6, 12.98, 36.76,"Maya", 
                 true, true, true, false);
         when(recordService.searchRecords("abc")).thenReturn(List.of(resultRecord));
         mockMvc.perform(get("/records/search")

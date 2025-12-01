@@ -2,15 +2,17 @@ package com.coral.odefind.odefind.records;
 
 import java.util.List;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.coral.odefind.odefind.records.models.RecordSummary;
+
 import com.coral.odefind.odefind.records.dao.RecordDao;
 import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.FacilityCountDTO;
 import com.coral.odefind.odefind.records.models.Record;
 import com.coral.odefind.odefind.exceptions.RecordNotFoundException;
+import com.coral.odefind.odefind.records.models.RecordSummaryDTO;
 
 @Service
 public class RecordServiceImpl implements RecordService {
@@ -23,7 +25,7 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public Iterable<RecordSummary> getAllRecords(String province, 
+    public Iterable<RecordSummaryDTO> getAllRecords(String province, 
             Boolean french, List<Integer> categories, Boolean hasCoords,
             Boolean validAddress, Boolean validIscedLevel, Boolean fiMissingFlag) {
 
@@ -38,10 +40,11 @@ public class RecordServiceImpl implements RecordService {
             catFour = categories.size() > 3 ? categories.get(3) : null;
             catFive = categories.size() > 4 ? categories.get(4) : null;
         }
+        return recordDao.getAllRecords(
+            province, french, catOne, catTwo, catThree, catFour, catFive,
+            hasCoords, validAddress, validIscedLevel, fiMissingFlag);
         
-        return this.recordDao.getAllRecords(province, french, catOne,
-            catTwo, catThree, catFour, catFive, hasCoords, validAddress,
-            validIscedLevel, fiMissingFlag);
+
     }
 
     @Override
@@ -51,7 +54,7 @@ public class RecordServiceImpl implements RecordService {
     }
 
     @Override
-    public Iterable<RecordSummary> searchRecords(String query) {
+    public Iterable<RecordSummaryDTO> searchRecords(String query) {
         return recordDao.searchRecords(query);
     }
 
