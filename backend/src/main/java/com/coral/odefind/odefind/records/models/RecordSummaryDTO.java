@@ -1,16 +1,16 @@
 package com.coral.odefind.odefind.records.models;
 
 public class RecordSummaryDTO {
-    private final String id;
-    private final int iscedMin;
-    private final int iscedMax;
-    private final Double xCoord;
-    private final Double yCoord;
-    private final String name;
-    private final Boolean hasCoords;
-    private final Boolean validAddress;
-    private final Boolean validIscedLevel;
-    private final Boolean fiMissingFlag;
+    String id;
+    int iscedMin;
+    int iscedMax;
+    Double xCoord;
+    Double yCoord;
+    String name;
+    Boolean hasCoords;
+    Boolean validAddress;
+    Boolean validIscedLevel;
+    Boolean fiMissingFlag;
 
     public RecordSummaryDTO (String id, int iscedMin, int iscedMax,
                     Double xCoord, Double yCoord, String name,

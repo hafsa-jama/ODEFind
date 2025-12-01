@@ -1,13 +1,12 @@
 package com.coral.odefind.odefind.records;
 
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.coral.odefind.odefind.records.models.RecordSummary;
+
 import com.coral.odefind.odefind.records.dao.RecordDao;
 import com.coral.odefind.odefind.records.models.FlawCountDTO;
 import com.coral.odefind.odefind.records.models.FacilityCountDTO;
@@ -41,29 +40,11 @@ public class RecordServiceImpl implements RecordService {
             catFour = categories.size() > 3 ? categories.get(3) : null;
             catFive = categories.size() > 4 ? categories.get(4) : null;
         }
+        return recordDao.getAllRecords(
+            province, french, catOne, catTwo, catThree, catFour, catFive,
+            hasCoords, validAddress, validIscedLevel, fiMissingFlag);
         
-        Iterable<RecordSummary> results = recordDao.getAllRecords(
-                province, french, catOne, catTwo, catThree, catFour, catFive,
-                hasCoords, validAddress, validIscedLevel, fiMissingFlag
-        );
 
-        List<RecordSummaryDTO> dtoList =
-                 StreamSupport.stream(results.spliterator(), false)
-                 .map(r -> new RecordSummaryDTO(
-                 r.getId(),
-                 r.getIscedMin(),
-                 r.getIscedMax(),
-                 r.getxCoord(),
-                 r.getyCoord(),
-                 r.getName(),
-                 r.getHasCoords(),
-                 r.getValidAddress(),
-                 r.getValidIscedLevel(),
-                 r.getFiMissingFlag()
-            ))
-                .collect(Collectors.toList());
-
-        return dtoList;
     }
 
     @Override
@@ -74,25 +55,7 @@ public class RecordServiceImpl implements RecordService {
 
     @Override
     public Iterable<RecordSummaryDTO> searchRecords(String query) {
-        Iterable<RecordSummary> results = recordDao.searchRecords(query);
-
-        List<RecordSummaryDTO> dtoList =
-                StreamSupport.stream(results.spliterator(), false)
-                .map(r -> new RecordSummaryDTO(
-                r.getId(),
-                r.getIscedMin(),
-                r.getIscedMax(),
-                r.getxCoord(),
-                r.getyCoord(),
-                r.getName(),
-                r.getHasCoords(),
-                r.getValidAddress(),
-                r.getValidIscedLevel(),
-                r.getFiMissingFlag()
-            ))
-                .collect(Collectors.toList());
-
-        return dtoList;
+        return recordDao.searchRecords(query);
     }
 
     @Override
